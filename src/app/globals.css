@@ -1,26 +1,98 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  --font-sans: var(--font-nunito), ui-rounded, system-ui, sans-serif;
+  --font-ipa: "Charis SIL", "Doulos SIL", "Lucida Sans Unicode", "Segoe UI", var(--font-nunito), sans-serif;
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-ink: #1c2039;
+  --color-ink-soft: #464c6e;
+  --color-muted: #7c819f;
+  --color-line: #e4e6f0;
+  --color-canvas: #f4f5fb;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  --color-brand: #4f5bff;
+  --color-brand-dark: #3540d4;
+  --color-brand-soft: #eceeff;
+
+  --color-good: #21c45d;
+  --color-good-dark: #15983f;
+  --color-good-soft: #e5f9ec;
+
+  --color-bad: #f43f5e;
+  --color-bad-dark: #c81e43;
+  --color-bad-soft: #ffe6eb;
+
+  --color-gold: #ffbe1a;
+  --color-gold-dark: #d99600;
+  --color-gold-soft: #fff4d6;
+
+  --color-flame: #ff7417;
+
+  --animate-pop: pop 0.4s cubic-bezier(0.2, 1.5, 0.4, 1);
+  --animate-shake: shake 0.42s ease-in-out;
+  --animate-rise: rise 0.45s cubic-bezier(0.2, 0.9, 0.3, 1) both;
+  --animate-bob: bob 2.4s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 1.6s ease-out infinite;
+
+  @keyframes pop {
+    0% { transform: scale(0.6); opacity: 0; }
+    100% { transform: scale(1); opacity: 1; }
+  }
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20% { transform: translateX(-8px); }
+    40% { transform: translateX(8px); }
+    60% { transform: translateX(-5px); }
+    80% { transform: translateX(5px); }
+  }
+  @keyframes rise {
+    0% { transform: translateY(14px); opacity: 0; }
+    100% { transform: translateY(0); opacity: 1; }
+  }
+  @keyframes bob {
+    0%, 100% { transform: translate(-50%, 0); }
+    50% { transform: translate(-50%, -6px); }
+  }
+  @keyframes pulse-ring {
+    0% { transform: scale(1); opacity: 0.55; }
+    100% { transform: scale(1.55); opacity: 0; }
   }
 }
 
+:root {
+  color-scheme: light;
+}
+
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Chunky, pressable buttons: the shadow is the "3D" edge, removed on press. */
+.btn3d {
+  box-shadow: 0 4px 0 var(--shade, rgba(0, 0, 0, 0.15));
+  transition: transform 0.08s ease, box-shadow 0.08s ease, filter 0.15s ease, background-color 0.15s ease;
+}
+.btn3d:hover:not(:disabled) {
+  filter: brightness(1.04);
+}
+.btn3d:active:not(:disabled) {
+  transform: translateY(4px);
+  box-shadow: 0 0 0 var(--shade, rgba(0, 0, 0, 0.15));
+}
+
+.ipa {
+  font-family: var(--font-ipa);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
 }

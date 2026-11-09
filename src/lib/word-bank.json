@@ -1,0 +1,1109 @@
+{
+ "version": 1,
+ "sounds": {
+  "tense-lax": [
+   {
+    "w": "each",
+    "c": "itch",
+    "pos": "start"
+   },
+   {
+    "w": "heat",
+    "c": "hit",
+    "pos": "mid"
+   },
+   {
+    "w": "itch",
+    "c": "each",
+    "pos": "start"
+   },
+   {
+    "w": "hit",
+    "c": "heat",
+    "pos": "mid"
+   },
+   {
+    "w": "easy",
+    "pos": "start"
+   },
+   {
+    "w": "peel",
+    "c": "pill",
+    "pos": "mid"
+   },
+   {
+    "w": "ink",
+    "pos": "start"
+   },
+   {
+    "w": "pill",
+    "c": "peel",
+    "pos": "mid"
+   },
+   {
+    "w": "ooze",
+    "pos": "start"
+   },
+   {
+    "w": "deep",
+    "c": "dip",
+    "pos": "mid"
+   },
+   {
+    "w": "dip",
+    "c": "deep",
+    "pos": "mid"
+   },
+   {
+    "w": "suit",
+    "pos": "mid"
+   },
+   {
+    "w": "wood",
+    "pos": "mid"
+   },
+   {
+    "w": "stewed",
+    "c": "stood",
+    "pos": "mid"
+   },
+   {
+    "w": "stood",
+    "c": "stewed",
+    "pos": "mid"
+   },
+   {
+    "w": "key",
+    "pos": "mid"
+   },
+   {
+    "w": "shoe",
+    "pos": "mid"
+   },
+   {
+    "w": "new",
+    "pos": "mid"
+   },
+   {
+    "w": "zoo",
+    "pos": "mid"
+   },
+   {
+    "w": "sugar",
+    "pos": "mid"
+   }
+  ],
+  "open-vowels": [
+   {
+    "w": "add",
+    "c": "odd",
+    "pos": "start"
+   },
+   {
+    "w": "man",
+    "c": "men",
+    "pos": "mid"
+   },
+   {
+    "w": "spa",
+    "pos": "end"
+   },
+   {
+    "w": "odd",
+    "c": "add",
+    "pos": "start"
+   },
+   {
+    "w": "ran",
+    "c": "run",
+    "pos": "mid"
+   },
+   {
+    "w": "apple",
+    "pos": "start"
+   },
+   {
+    "w": "ham",
+    "c": "hum",
+    "pos": "mid"
+   },
+   {
+    "w": "ant",
+    "pos": "start"
+   },
+   {
+    "w": "mad",
+    "c": "mud",
+    "pos": "mid"
+   },
+   {
+    "w": "act",
+    "pos": "start"
+   },
+   {
+    "w": "track",
+    "c": "truck",
+    "pos": "mid"
+   },
+   {
+    "w": "ox",
+    "pos": "start"
+   },
+   {
+    "w": "lack",
+    "c": "luck",
+    "pos": "mid"
+   },
+   {
+    "w": "egg",
+    "pos": "start"
+   },
+   {
+    "w": "map",
+    "c": "mop",
+    "pos": "mid"
+   },
+   {
+    "w": "edge",
+    "pos": "start"
+   },
+   {
+    "w": "sat",
+    "c": "set",
+    "pos": "mid"
+   },
+   {
+    "w": "enter",
+    "pos": "start"
+   },
+   {
+    "w": "sock",
+    "c": "sack",
+    "pos": "mid"
+   },
+   {
+    "w": "under",
+    "pos": "start"
+   },
+   {
+    "w": "top",
+    "c": "tap",
+    "pos": "mid"
+   },
+   {
+    "w": "pot",
+    "c": "pat",
+    "pos": "mid"
+   },
+   {
+    "w": "not",
+    "c": "nut",
+    "pos": "mid"
+   },
+   {
+    "w": "net",
+    "c": "nut",
+    "pos": "mid"
+   },
+   {
+    "w": "pet",
+    "c": "pot",
+    "pos": "mid"
+   },
+   {
+    "w": "duck",
+    "c": "dock",
+    "pos": "mid"
+   },
+   {
+    "w": "much",
+    "c": "match",
+    "pos": "mid"
+   },
+   {
+    "w": "rug",
+    "c": "rag",
+    "pos": "mid"
+   },
+   {
+    "w": "shut",
+    "c": "shot",
+    "pos": "mid"
+   },
+   {
+    "w": "hug",
+    "c": "hog",
+    "pos": "mid"
+   }
+  ],
+  "american-r": [
+   {
+    "w": "read",
+    "c": "lead",
+    "pos": "start"
+   },
+   {
+    "w": "brew",
+    "c": "blue",
+    "pos": "mid"
+   },
+   {
+    "w": "tire",
+    "c": "tile",
+    "pos": "end"
+   },
+   {
+    "w": "rice",
+    "c": "lice",
+    "pos": "start"
+   },
+   {
+    "w": "crash",
+    "c": "clash",
+    "pos": "mid"
+   },
+   {
+    "w": "bear",
+    "c": "bell",
+    "pos": "end"
+   },
+   {
+    "w": "rake",
+    "c": "lake",
+    "pos": "start"
+   },
+   {
+    "w": "grow",
+    "c": "glow",
+    "pos": "mid"
+   },
+   {
+    "w": "teacher",
+    "pos": "end"
+   },
+   {
+    "w": "race",
+    "c": "lace",
+    "pos": "start"
+   },
+   {
+    "w": "crime",
+    "c": "climb",
+    "pos": "mid"
+   },
+   {
+    "w": "door",
+    "pos": "end"
+   },
+   {
+    "w": "rate",
+    "c": "late",
+    "pos": "start"
+   },
+   {
+    "w": "fresh",
+    "c": "flesh",
+    "pos": "mid"
+   },
+   {
+    "w": "hair",
+    "pos": "end"
+   },
+   {
+    "w": "rid",
+    "c": "lid",
+    "pos": "start"
+   },
+   {
+    "w": "pirate",
+    "c": "pilot",
+    "pos": "mid"
+   },
+   {
+    "w": "fear",
+    "pos": "end"
+   },
+   {
+    "w": "rip",
+    "c": "lip",
+    "pos": "start"
+   },
+   {
+    "w": "carry",
+    "pos": "mid"
+   },
+   {
+    "w": "star",
+    "pos": "end"
+   },
+   {
+    "w": "rush",
+    "c": "lush",
+    "pos": "start"
+   },
+   {
+    "w": "marry",
+    "pos": "mid"
+   },
+   {
+    "w": "year",
+    "pos": "end"
+   },
+   {
+    "w": "row",
+    "c": "low",
+    "pos": "start"
+   },
+   {
+    "w": "story",
+    "pos": "mid"
+   },
+   {
+    "w": "floor",
+    "pos": "end"
+   },
+   {
+    "w": "rent",
+    "c": "lent",
+    "pos": "start"
+   },
+   {
+    "w": "orange",
+    "pos": "mid"
+   },
+   {
+    "w": "rug",
+    "pos": "start"
+   }
+  ],
+  "th-sounds": [
+   {
+    "w": "thing",
+    "c": "sing",
+    "pos": "start"
+   },
+   {
+    "w": "other",
+    "pos": "mid"
+   },
+   {
+    "w": "math",
+    "c": "mass",
+    "pos": "end"
+   },
+   {
+    "w": "theme",
+    "c": "seem",
+    "pos": "start"
+   },
+   {
+    "w": "feather",
+    "pos": "mid"
+   },
+   {
+    "w": "faith",
+    "c": "face",
+    "pos": "end"
+   },
+   {
+    "w": "thigh",
+    "c": "sigh",
+    "pos": "start"
+   },
+   {
+    "w": "leather",
+    "pos": "mid"
+   },
+   {
+    "w": "cloth",
+    "pos": "end"
+   },
+   {
+    "w": "thorn",
+    "c": "torn",
+    "pos": "start"
+   },
+   {
+    "w": "either",
+    "pos": "mid"
+   },
+   {
+    "w": "clothe",
+    "c": "close",
+    "pos": "end"
+   },
+   {
+    "w": "thread",
+    "c": "dread",
+    "pos": "start"
+   },
+   {
+    "w": "rather",
+    "pos": "mid"
+   },
+   {
+    "w": "bathe",
+    "pos": "end"
+   },
+   {
+    "w": "thirst",
+    "c": "first",
+    "pos": "start"
+   },
+   {
+    "w": "breathing",
+    "pos": "mid"
+   },
+   {
+    "w": "soothe",
+    "pos": "end"
+   },
+   {
+    "w": "though",
+    "c": "dough",
+    "pos": "start"
+   },
+   {
+    "w": "nothing",
+    "pos": "mid"
+   },
+   {
+    "w": "youth",
+    "c": "use",
+    "pos": "end"
+   },
+   {
+    "w": "their",
+    "c": "dare",
+    "pos": "start"
+   },
+   {
+    "w": "healthy",
+    "pos": "mid"
+   },
+   {
+    "w": "teeth",
+    "pos": "end"
+   },
+   {
+    "w": "throw",
+    "pos": "start"
+   },
+   {
+    "w": "method",
+    "pos": "mid"
+   },
+   {
+    "w": "tooth",
+    "pos": "end"
+   },
+   {
+    "w": "theater",
+    "pos": "start"
+   },
+   {
+    "w": "author",
+    "pos": "mid"
+   },
+   {
+    "w": "south",
+    "pos": "end"
+   }
+  ],
+  "endings": [
+   {
+    "w": "cars",
+    "c": "car",
+    "pos": "end"
+   },
+   {
+    "w": "buses",
+    "c": "bus",
+    "pos": "end"
+   },
+   {
+    "w": "cooked",
+    "c": "cook",
+    "pos": "end"
+   },
+   {
+    "w": "opened",
+    "c": "open",
+    "pos": "end"
+   },
+   {
+    "w": "cups",
+    "c": "cup",
+    "pos": "end"
+   },
+   {
+    "w": "trees",
+    "c": "tree",
+    "pos": "end"
+   },
+   {
+    "w": "visited",
+    "c": "visit",
+    "pos": "end"
+   },
+   {
+    "w": "hats",
+    "c": "hat",
+    "pos": "end"
+   },
+   {
+    "w": "bags",
+    "c": "bag",
+    "pos": "end"
+   },
+   {
+    "w": "glasses",
+    "c": "glass",
+    "pos": "end"
+   },
+   {
+    "w": "waited",
+    "c": "wait",
+    "pos": "end"
+   },
+   {
+    "w": "maps",
+    "c": "map",
+    "pos": "end"
+   },
+   {
+    "w": "pens",
+    "c": "pen",
+    "pos": "end"
+   },
+   {
+    "w": "classes",
+    "c": "class",
+    "pos": "end"
+   },
+   {
+    "w": "painted",
+    "c": "paint",
+    "pos": "end"
+   },
+   {
+    "w": "desks",
+    "c": "desk",
+    "pos": "end"
+   },
+   {
+    "w": "chairs",
+    "c": "chair",
+    "pos": "end"
+   },
+   {
+    "w": "rained",
+    "c": "rain",
+    "pos": "end"
+   },
+   {
+    "w": "planted",
+    "c": "plant",
+    "pos": "end"
+   },
+   {
+    "w": "shops",
+    "c": "shop",
+    "pos": "end"
+   },
+   {
+    "w": "days",
+    "c": "day",
+    "pos": "end"
+   },
+   {
+    "w": "places",
+    "c": "place",
+    "pos": "end"
+   },
+   {
+    "w": "looked",
+    "c": "look",
+    "pos": "end"
+   },
+   {
+    "w": "smiled",
+    "c": "smile",
+    "pos": "end"
+   },
+   {
+    "w": "added",
+    "c": "add",
+    "pos": "end"
+   },
+   {
+    "w": "socks",
+    "c": "sock",
+    "pos": "end"
+   },
+   {
+    "w": "faces",
+    "c": "face",
+    "pos": "end"
+   },
+   {
+    "w": "listened",
+    "c": "listen",
+    "pos": "end"
+   },
+   {
+    "w": "ended",
+    "c": "end",
+    "pos": "end"
+   },
+   {
+    "w": "plates",
+    "c": "plate",
+    "pos": "end"
+   }
+  ],
+  "v-w-b": [
+   {
+    "w": "vase",
+    "c": "base",
+    "pos": "start"
+   },
+   {
+    "w": "marble",
+    "c": "marvel",
+    "pos": "mid"
+   },
+   {
+    "w": "dove",
+    "c": "dub",
+    "pos": "end"
+   },
+   {
+    "w": "base",
+    "c": "vase",
+    "pos": "start"
+   },
+   {
+    "w": "marvel",
+    "c": "marble",
+    "pos": "mid"
+   },
+   {
+    "w": "robe",
+    "pos": "end"
+   },
+   {
+    "w": "veil",
+    "c": "whale",
+    "pos": "start"
+   },
+   {
+    "w": "oven",
+    "pos": "mid"
+   },
+   {
+    "w": "five",
+    "pos": "end"
+   },
+   {
+    "w": "whale",
+    "c": "veil",
+    "pos": "start"
+   },
+   {
+    "w": "never",
+    "pos": "mid"
+   },
+   {
+    "w": "glove",
+    "pos": "end"
+   },
+   {
+    "w": "vow",
+    "c": "wow",
+    "pos": "start"
+   },
+   {
+    "w": "travel",
+    "pos": "mid"
+   },
+   {
+    "w": "cab",
+    "pos": "end"
+   },
+   {
+    "w": "wow",
+    "c": "vow",
+    "pos": "start"
+   },
+   {
+    "w": "rover",
+    "pos": "mid"
+   },
+   {
+    "w": "bait",
+    "c": "wait",
+    "pos": "start"
+   },
+   {
+    "w": "cable",
+    "pos": "mid"
+   },
+   {
+    "w": "wall",
+    "c": "ball",
+    "pos": "start"
+   },
+   {
+    "w": "table",
+    "pos": "mid"
+   },
+   {
+    "w": "ball",
+    "c": "wall",
+    "pos": "start"
+   },
+   {
+    "w": "away",
+    "pos": "mid"
+   },
+   {
+    "w": "way",
+    "c": "bay",
+    "pos": "start"
+   },
+   {
+    "w": "sandwich",
+    "pos": "mid"
+   },
+   {
+    "w": "bay",
+    "c": "way",
+    "pos": "start"
+   },
+   {
+    "w": "forward",
+    "pos": "mid"
+   },
+   {
+    "w": "bolt",
+    "c": "volt",
+    "pos": "start"
+   },
+   {
+    "w": "volt",
+    "c": "bolt",
+    "pos": "start"
+   }
+  ]
+ },
+ "stress": [
+  {
+   "w": "photographer",
+   "syl": [
+    "pho",
+    "tog",
+    "ra",
+    "pher"
+   ],
+   "s": 1
+  },
+  {
+   "w": "event",
+   "syl": [
+    "e",
+    "vent"
+   ],
+   "s": 1
+  },
+  {
+   "w": "career",
+   "syl": [
+    "ca",
+    "reer"
+   ],
+   "s": 1
+  },
+  {
+   "w": "canal",
+   "syl": [
+    "ca",
+    "nal"
+   ],
+   "s": 1
+  },
+  {
+   "w": "guitar",
+   "syl": [
+    "gui",
+    "tar"
+   ],
+   "s": 1
+  },
+  {
+   "w": "balloon",
+   "syl": [
+    "bal",
+    "loon"
+   ],
+   "s": 1
+  },
+  {
+   "w": "cassette",
+   "syl": [
+    "cas",
+    "sette"
+   ],
+   "s": 1
+  },
+  {
+   "w": "advice",
+   "syl": [
+    "ad",
+    "vice"
+   ],
+   "s": 1
+  },
+  {
+   "w": "success",
+   "syl": [
+    "suc",
+    "cess"
+   ],
+   "s": 1
+  },
+  {
+   "w": "design",
+   "syl": [
+    "de",
+    "sign"
+   ],
+   "s": 1
+  },
+  {
+   "w": "degree",
+   "syl": [
+    "de",
+    "gree"
+   ],
+   "s": 1
+  },
+  {
+   "w": "police",
+   "syl": [
+    "po",
+    "lice"
+   ],
+   "s": 1
+  },
+  {
+   "w": "machine",
+   "syl": [
+    "ma",
+    "chine"
+   ],
+   "s": 1
+  },
+  {
+   "w": "museum",
+   "syl": [
+    "mu",
+    "se",
+    "um"
+   ],
+   "s": 1
+  },
+  {
+   "w": "tomato",
+   "syl": [
+    "to",
+    "ma",
+    "to"
+   ],
+   "s": 1
+  },
+  {
+   "w": "potato",
+   "syl": [
+    "po",
+    "ta",
+    "to"
+   ],
+   "s": 1
+  },
+  {
+   "w": "vanilla",
+   "syl": [
+    "va",
+    "nil",
+    "la"
+   ],
+   "s": 1
+  },
+  {
+   "w": "opinion",
+   "syl": [
+    "o",
+    "pin",
+    "ion"
+   ],
+   "s": 1
+  },
+  {
+   "w": "original",
+   "syl": [
+    "o",
+    "rig",
+    "i",
+    "nal"
+   ],
+   "s": 1
+  },
+  {
+   "w": "democracy",
+   "syl": [
+    "de",
+    "moc",
+    "ra",
+    "cy"
+   ],
+   "s": 1
+  },
+  {
+   "w": "category",
+   "syl": [
+    "cat",
+    "e",
+    "go",
+    "ry"
+   ],
+   "s": 0
+  },
+  {
+   "w": "necessary",
+   "syl": [
+    "nec",
+    "es",
+    "sar",
+    "y"
+   ],
+   "s": 0
+  },
+  {
+   "w": "interview",
+   "syl": [
+    "in",
+    "ter",
+    "view"
+   ],
+   "s": 0
+  },
+  {
+   "w": "character",
+   "syl": [
+    "char",
+    "ac",
+    "ter"
+   ],
+   "s": 0
+  }
+ ],
+ "melody": [
+  {
+   "t": "Do you want some coffee?",
+   "p": "rise"
+  },
+  {
+   "t": "Is the store open today?",
+   "p": "rise"
+  },
+  {
+   "t": "Can you help me with this?",
+   "p": "rise"
+  },
+  {
+   "t": "Are you ready to go?",
+   "p": "rise"
+  },
+  {
+   "t": "Did you sleep well last night?",
+   "p": "rise"
+  },
+  {
+   "t": "Is this seat taken?",
+   "p": "rise"
+  },
+  {
+   "t": "Could you close the window, please?",
+   "p": "rise"
+  },
+  {
+   "t": "Have you finished your homework yet?",
+   "p": "rise"
+  },
+  {
+   "t": "Does the bus stop here?",
+   "p": "rise"
+  },
+  {
+   "t": "Would you like some more tea?",
+   "p": "rise"
+  },
+  {
+   "t": "Is it going to rain today?",
+   "p": "rise"
+  },
+  {
+   "t": "Do you live near here?",
+   "p": "rise"
+  },
+  {
+   "t": "Where is the nearest bank?",
+   "p": "fall"
+  },
+  {
+   "t": "What time does the movie start?",
+   "p": "fall"
+  },
+  {
+   "t": "How was your weekend?",
+   "p": "fall"
+  },
+  {
+   "t": "Why are you so tired today?",
+   "p": "fall"
+  },
+  {
+   "t": "Who is coming to the party?",
+   "p": "fall"
+  },
+  {
+   "t": "When does the train leave?",
+   "p": "fall"
+  },
+  {
+   "t": "What would you like for lunch?",
+   "p": "fall"
+  },
+  {
+   "t": "How much does this jacket cost?",
+   "p": "fall"
+  },
+  {
+   "t": "Which bus goes to the airport?",
+   "p": "fall"
+  },
+  {
+   "t": "Where did you buy those shoes?",
+   "p": "fall"
+  },
+  {
+   "t": "What do you do for work?",
+   "p": "fall"
+  },
+  {
+   "t": "How long have you lived here?",
+   "p": "fall"
+  }
+ ]
+}

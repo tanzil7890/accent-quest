@@ -1,0 +1,6032 @@
+{
+  "00077c1158170d10.mp3": {
+    "text": "Describe your favorite place in your city.",
+    "heard": "Describe your favorite place in your city.",
+    "ok": true,
+    "tries": 1
+  },
+  "0035c23ce8b4eb70.mp3": {
+    "text": "machine",
+    "heard": "Machine",
+    "ok": true,
+    "tries": 1
+  },
+  "006ce0a60dabb5c3.mp3": {
+    "text": "My sister bought it on Saturday.",
+    "heard": "My sister bought it on Saturday.",
+    "ok": true,
+    "tries": 0
+  },
+  "00c89b7268937b2c.mp3": {
+    "text": "The problem is clear. Our customers wait too long. We're going to fix that this month.",
+    "heard": "The problem is clear. Our customers wait too long. We're going to fix that this month.",
+    "ok": true,
+    "tries": 1
+  },
+  "00d4c2f2544c4df8.mp3": {
+    "text": "The design is confusing. Here's where.",
+    "heard": "The design is confusing. Here's where.",
+    "ok": true,
+    "tries": 1
+  },
+  "012438d201b3ed0b.mp3": {
+    "text": "tent",
+    "heard": "tent",
+    "ok": true,
+    "tries": 1
+  },
+  "013c7089864ebb9a.mp3": {
+    "text": "dove",
+    "heard": "dove",
+    "ok": true,
+    "tries": 1
+  },
+  "014946bf26729012.mp3": {
+    "text": "bad",
+    "heard": "bad",
+    "ok": true,
+    "tries": 0
+  },
+  "01bbe7ccf6867a1c.mp3": {
+    "text": "What did you do last weekend?",
+    "heard": "What did you do last weekend?",
+    "ok": true,
+    "tries": 1
+  },
+  "01fe2885ec2c5dde.mp3": {
+    "text": "tooth",
+    "heard": "tooth",
+    "ok": true,
+    "tries": 1
+  },
+  "02fac4440c0f0632.mp3": {
+    "text": "democracy",
+    "heard": "Democracy.",
+    "ok": true,
+    "tries": 1
+  },
+  "02fd1e0a2f3ac32c.mp3": {
+    "text": "pilot",
+    "heard": "pilot",
+    "ok": true,
+    "tries": 1
+  },
+  "032b9b9dffefa889.mp3": {
+    "text": "seat",
+    "heard": "seat",
+    "ok": true,
+    "tries": 1
+  },
+  "034f4c68c52053c7.mp3": {
+    "text": "Why should someone choose your team or company?",
+    "heard": "Why should someone choose your team or company?",
+    "ok": true,
+    "tries": 1
+  },
+  "035769a79a165f74.mp3": {
+    "text": "led",
+    "heard": "Lead",
+    "ok": true,
+    "tries": 1
+  },
+  "03bd94b6d723bd10.mp3": {
+    "text": "path",
+    "heard": "path",
+    "ok": true,
+    "tries": 1
+  },
+  "03bfb46b2b6d25e9.mp3": {
+    "text": "seem",
+    "heard": "seam",
+    "ok": true,
+    "tries": 0
+  },
+  "040df6a854f12bcd.mp3": {
+    "text": "veil",
+    "heard": "Veil",
+    "ok": true,
+    "tries": 1
+  },
+  "04339861a1aedf8e.mp3": {
+    "text": "Can you lead the new client account?",
+    "heard": "Can you lead the new client account?",
+    "ok": true,
+    "tries": 1
+  },
+  "0435e3819162c320.mp3": {
+    "text": "crime, climb, crime, climb.",
+    "heard": "crime, climb, crime, climb",
+    "ok": true,
+    "tries": 1
+  },
+  "043662e05ea0188a.mp3": {
+    "text": "hug, hog, hug, hog.",
+    "heard": "hug, hog, hug, hog",
+    "ok": true,
+    "tries": 1
+  },
+  "04829edf272b1465.mp3": {
+    "text": "I'll text you when I get there.",
+    "heard": "I'll text you when I get there.",
+    "ok": true,
+    "tries": 0
+  },
+  "04961a1cd2db3ae2.mp3": {
+    "text": "The budget is tight this year. What would you suggest?",
+    "heard": "The budget is tight this year. What would you suggest?",
+    "ok": true,
+    "tries": 1
+  },
+  "04db999c7c8e6b25.mp3": {
+    "text": "Yes, but shorter. Twenty-five minutes with an agenda keeps everyone aligned without wasting the morning.",
+    "heard": "Yes, but shorter. 25 minutes with an agenda keeps everyone aligned without wasting the morning.",
+    "ok": true,
+    "tries": 1
+  },
+  "0535fe0f3a50d61c.mp3": {
+    "text": "weather",
+    "heard": "Weather",
+    "ok": true,
+    "tries": 1
+  },
+  "05440ee1597f7633.mp3": {
+    "text": "I'm not asking for more time. I'm asking for more people.",
+    "heard": "I'm not asking for more time, I'm asking for more people.",
+    "ok": true,
+    "tries": 1
+  },
+  "0644af9100728d1f.mp3": {
+    "text": "What do you like to do on weekends?",
+    "heard": "What do you like to do on weekends?",
+    "ok": true,
+    "tries": 1
+  },
+  "06ced621dddc1c9a.mp3": {
+    "text": "either",
+    "heard": "Either.",
+    "ok": true,
+    "tries": 1
+  },
+  "07a3ea1427fcd692.mp3": {
+    "text": "Thirty three thirsty thinkers.",
+    "heard": "Thirty-three thirsty thinkers.",
+    "ok": true,
+    "tries": 2
+  },
+  "0849d8fa6afa8430.mp3": {
+    "text": "We've made our decision. We're moving to the new system in June. Training starts next week.",
+    "heard": "We've made our decision. We're moving to the new system in June. Training starts next week.",
+    "ok": true,
+    "tries": 1
+  },
+  "08876e7ecb432c14.mp3": {
+    "text": "egg",
+    "heard": "egg",
+    "ok": true,
+    "tries": 1
+  },
+  "08955005111701ae.mp3": {
+    "text": "The doctor got a lot of calls.",
+    "heard": "The doctor got a lot of calls.",
+    "ok": true,
+    "tries": 1
+  },
+  "08be5fff5155022a.mp3": {
+    "text": "Have you been here before?",
+    "heard": "Have you been here before?",
+    "ok": true,
+    "tries": 1
+  },
+  "08f7b5d892eedcbd.mp3": {
+    "text": "rid",
+    "heard": "Rid",
+    "ok": true,
+    "tries": 1
+  },
+  "09031e5c85af837d.mp3": {
+    "text": "base",
+    "heard": "Base.",
+    "ok": true,
+    "tries": 1
+  },
+  "091f14ada058ad6e.mp3": {
+    "text": "rock",
+    "heard": "rock",
+    "ok": true,
+    "tries": 0
+  },
+  "09993516c80fa5c0.mp3": {
+    "text": "vase",
+    "heard": "Vase",
+    "ok": true,
+    "tries": 1
+  },
+  "0a1dcd78edef4707.mp3": {
+    "text": "In two sentences: why should someone join your team?",
+    "heard": "In two sentences, why should someone join your team?",
+    "ok": true,
+    "tries": 1
+  },
+  "0aa2691a5441b0c5.mp3": {
+    "text": "What's the biggest risk this quarter?",
+    "heard": "What's the biggest risk this quarter?",
+    "ok": true,
+    "tries": 1
+  },
+  "0ad5ee98aede8a90.mp3": {
+    "text": "lake",
+    "heard": "Lake",
+    "ok": true,
+    "tries": 1
+  },
+  "0b9c54b596db95c8.mp3": {
+    "text": "We'll launch next month.",
+    "heard": "We'll launch next month.",
+    "ok": true,
+    "tries": 1
+  },
+  "0d1f9d5a88233151.mp3": {
+    "text": "Can I get a bottle of water?",
+    "heard": "Can I get a bottle of water?",
+    "ok": true,
+    "tries": 0
+  },
+  "0d21511e1db23d72.mp3": {
+    "text": "capital",
+    "heard": "Capital",
+    "ok": true,
+    "tries": 1
+  },
+  "0d353bade89fc6d6.mp3": {
+    "text": "Are you coming?",
+    "heard": "Are you coming?",
+    "ok": true,
+    "tries": 0
+  },
+  "0d74b17b7ce02821.mp3": {
+    "text": "Yes. I know their industry, and I can start next week once I hand over my current project.",
+    "heard": "Yes, I know their industry, and I can start next week, once I hand over my current project.",
+    "ok": true,
+    "tries": 1
+  },
+  "0dab743a7a3a83d7.mp3": {
+    "text": "My dad has a black cat.",
+    "heard": "My dad has a black cat.",
+    "ok": true,
+    "tries": 0
+  },
+  "0dd8a94e7a42ac0e.mp3": {
+    "text": "rake, lake, rake, lake.",
+    "heard": "rake, lake, rake, lake",
+    "ok": true,
+    "tries": 1
+  },
+  "0e8897030bf24e66.mp3": {
+    "text": "interview",
+    "heard": "interview",
+    "ok": true,
+    "tries": 1
+  },
+  "0ea3dc0138dbda87.mp3": {
+    "text": "buses, bus, buses, bus.",
+    "heard": "Buses, bus, buses, bus",
+    "ok": true,
+    "tries": 1
+  },
+  "0ec0d48a92f88e0f.mp3": {
+    "text": "said",
+    "heard": "Said",
+    "ok": true,
+    "tries": 1
+  },
+  "0eefe693c4388e43.mp3": {
+    "text": "Have you finished your homework yet?",
+    "heard": "Have you finished your homework yet?",
+    "ok": true,
+    "tries": 1
+  },
+  "0f1e6be6b2cad491.mp3": {
+    "text": "We didn't lose one client. We lost three.",
+    "heard": "We didn't lose one client, we lost three.",
+    "ok": true,
+    "tries": 1
+  },
+  "0f2a24bf470d59b8.mp3": {
+    "text": "I recommend the second option.",
+    "heard": "I recommend the second option.",
+    "ok": true,
+    "tries": 1
+  },
+  "0f850bb335625fcd.mp3": {
+    "text": "ended",
+    "heard": "ended",
+    "ok": true,
+    "tries": 1
+  },
+  "1022c9f602cae510.mp3": {
+    "text": "read, lead, read, lead.",
+    "heard": "Read, lead. Read, lead.",
+    "ok": true,
+    "tries": 4
+  },
+  "105d3cd4e7e88441.mp3": {
+    "text": "brew",
+    "heard": "Brew.",
+    "ok": true,
+    "tries": 1
+  },
+  "108c6f7658907db6.mp3": {
+    "text": "pot",
+    "heard": "pot",
+    "ok": true,
+    "tries": 4
+  },
+  "1098d8c2451ea8cf.mp3": {
+    "text": "She's looking for her keys.",
+    "heard": "She's looking for her keys.",
+    "ok": true,
+    "tries": 0
+  },
+  "10b5bbbc076aa144.mp3": {
+    "text": "Are you ready to go?",
+    "heard": "Are you ready to go?",
+    "ok": true,
+    "tries": 1
+  },
+  "10e83448d1e7fe74.mp3": {
+    "text": "Tell me about a tool or app you use every day.",
+    "heard": "Tell me about a tool or app you use every day.",
+    "ok": true,
+    "tries": 1
+  },
+  "111d5435f163f3f7.mp3": {
+    "text": "How long have you lived here?",
+    "heard": "How long have you lived here?",
+    "ok": true,
+    "tries": 1
+  },
+  "11d9dbd258f2e4cc.mp3": {
+    "text": "important",
+    "heard": "Important",
+    "ok": true,
+    "tries": 0
+  },
+  "11ea64c9e831d631.mp3": {
+    "text": "The bus was stuck in traffic.",
+    "heard": "The bus was stuck in traffic.",
+    "ok": true,
+    "tries": 0
+  },
+  "12190200ffcade4a.mp3": {
+    "text": "successful",
+    "heard": "Successful",
+    "ok": true,
+    "tries": 1
+  },
+  "123ae4b9e8e88845.mp3": {
+    "text": "rain",
+    "heard": "rain",
+    "ok": true,
+    "tries": 1
+  },
+  "123c78f5d33793e8.mp3": {
+    "text": "use",
+    "heard": "Use",
+    "ok": true,
+    "tries": 1
+  },
+  "1259a0e5c277e85b.mp3": {
+    "text": "No, we're about ten percent over. Testing took longer than planned, and we'll recover most of it next month.",
+    "heard": "No, we're about 10% over. Testing took longer than planned, and we'll recover most of it next month.",
+    "ok": true,
+    "tries": 1
+  },
+  "1276d1f8d3610b39.mp3": {
+    "text": "What are you working on?",
+    "heard": "What are you working on?",
+    "ok": true,
+    "tries": 1
+  },
+  "12801e6e1791b471.mp3": {
+    "text": "fit",
+    "heard": "Fit",
+    "ok": true,
+    "tries": 1
+  },
+  "1345015820fb43fa.mp3": {
+    "text": "My friend asked a good question.",
+    "heard": "My friend asked a good question.",
+    "ok": true,
+    "tries": 0
+  },
+  "138c87b462353534.mp3": {
+    "text": "Can we meet this week? I need thirty minutes.",
+    "heard": "Can we meet this week? I need 30 minutes.",
+    "ok": true,
+    "tries": 1
+  },
+  "13fe6e8fc28003b9.mp3": {
+    "text": "The view from the window was very wide.",
+    "heard": "The view from the window was very wide.",
+    "ok": true,
+    "tries": 1
+  },
+  "140d989d9425938e.mp3": {
+    "text": "correct",
+    "heard": "Correct.",
+    "ok": true,
+    "tries": 1
+  },
+  "145e56d03a534c8a.mp3": {
+    "text": "Come on in.",
+    "heard": "Come on in.",
+    "ok": true,
+    "tries": 0
+  },
+  "14b6c33f2eb2906f.mp3": {
+    "text": "they",
+    "heard": "they",
+    "ok": true,
+    "tries": 1
+  },
+  "14c63827258a638b.mp3": {
+    "text": "look",
+    "heard": "Look.",
+    "ok": true,
+    "tries": 1
+  },
+  "14f461430abd1e5f.mp3": {
+    "text": "verse",
+    "heard": "verse",
+    "ok": true,
+    "tries": 1
+  },
+  "152afdb7c977f21b.mp3": {
+    "text": "We failed because I set the scope too wide. We tried to build three things at once. Next time I'll ship one thing first, and I've already changed the plan for the next project.",
+    "heard": "We failed because I set the scope too wide. We tried to build three things at once. Next time, I'll ship one thing first, and I've already changed the plan for the next project.",
+    "ok": true,
+    "tries": 1
+  },
+  "15bcfba8b901b578.mp3": {
+    "text": "mad, mud, mad, mud.",
+    "heard": "mad, mud, mad, mud",
+    "ok": true,
+    "tries": 1
+  },
+  "15dfe9eeaced62ab.mp3": {
+    "text": "We're stopping work on the mobile app for this quarter. Our customers use the web version ninety percent of the time, so that's where our effort goes. The mobile team joins the web team on Monday.",
+    "heard": "We're stopping work on the mobile app for this quarter. Our customers use the web version 90% of the time, so that's where our effort goes. The mobile team joins the web team on Monday.",
+    "ok": true,
+    "tries": 0
+  },
+  "1643c663f02eadd7.mp3": {
+    "text": "My mother and father are together.",
+    "heard": "My mother and father are together.",
+    "ok": true,
+    "tries": 0
+  },
+  "164a0144861b6ffc.mp3": {
+    "text": "thirst",
+    "heard": "Thirst",
+    "ok": true,
+    "tries": 1
+  },
+  "16f1b5277561f240.mp3": {
+    "text": "Did you sleep well last night?",
+    "heard": "Did you sleep well last night?",
+    "ok": true,
+    "tries": 1
+  },
+  "16f4bbcec5476404.mp3": {
+    "text": "Did you eat yet?",
+    "heard": "Did you eat yet?",
+    "ok": true,
+    "tries": 0
+  },
+  "176f19b9f16cc805.mp3": {
+    "text": "Let's review the budget this week.",
+    "heard": "Let's review the budget this week.",
+    "ok": true,
+    "tries": 1
+  },
+  "17f549cb08687ce0.mp3": {
+    "text": "An investor asks: “Why won't a big company just copy you?”",
+    "heard": "An investor asks, why won't a big company just copy you?",
+    "ok": true,
+    "tries": 1
+  },
+  "1808a4b064b4db74.mp3": {
+    "text": "shut, shot, shut, shot.",
+    "heard": "shut, shot, shut, shot",
+    "ok": true,
+    "tries": 1
+  },
+  "181b799fa1b6fc55.mp3": {
+    "text": "police",
+    "heard": "police",
+    "ok": true,
+    "tries": 1
+  },
+  "18aac1957a65a166.mp3": {
+    "text": "though",
+    "heard": "though",
+    "ok": true,
+    "tries": 1
+  },
+  "18e90748520fbc91.mp3": {
+    "text": "Are you working from home today?",
+    "heard": "Are you working from home today?",
+    "ok": true,
+    "tries": 1
+  },
+  "19180cb571f7aaba.mp3": {
+    "text": "pray",
+    "heard": "pray",
+    "ok": true,
+    "tries": 1
+  },
+  "193b431be74d9d4f.mp3": {
+    "text": "manager",
+    "heard": "Manager",
+    "ok": true,
+    "tries": 1
+  },
+  "196af6794df98249.mp3": {
+    "text": "leap",
+    "heard": "leap",
+    "ok": true,
+    "tries": 1
+  },
+  "196b8720ec80d364.mp3": {
+    "text": "wet",
+    "heard": "wet",
+    "ok": true,
+    "tries": 0
+  },
+  "1975a597687d9dfb.mp3": {
+    "text": "thank",
+    "heard": "Thank",
+    "ok": true,
+    "tries": 2
+  },
+  "19d4aa9ccfa6dbe0.mp3": {
+    "text": "design",
+    "heard": "Design.",
+    "ok": true,
+    "tries": 1
+  },
+  "19ee6c9eaebc64c5.mp3": {
+    "text": "vegetable",
+    "heard": "Vegetable",
+    "ok": true,
+    "tries": 0
+  },
+  "1a3bc758f0856f36.mp3": {
+    "text": "Would you like some more tea?",
+    "heard": "Would you like some more tea?",
+    "ok": true,
+    "tries": 1
+  },
+  "1a779b3c64543f50.mp3": {
+    "text": "rid, lid, rid, lid.",
+    "heard": "rid, lid, rid, lid",
+    "ok": true,
+    "tries": 1
+  },
+  "1a9f84bcdba7b712.mp3": {
+    "text": "Breakfast is from seven to ten. Any other questions?",
+    "heard": "Breakfast is from 7 to 10. Any other questions?",
+    "ok": true,
+    "tries": 1
+  },
+  "1affb6324f0aed8b.mp3": {
+    "text": "classes",
+    "heard": "Classes",
+    "ok": true,
+    "tries": 1
+  },
+  "1b31d73b767eaef8.mp3": {
+    "text": "shops, shop, shops, shop.",
+    "heard": "shops, shop, shops, shop",
+    "ok": true,
+    "tries": 1
+  },
+  "1b59601c1e0236ea.mp3": {
+    "text": "Let it go.",
+    "heard": "Let it go.",
+    "ok": true,
+    "tries": 0
+  },
+  "1b96bae9990f70ad.mp3": {
+    "text": "A client says: “Your price is too high.” Respond.",
+    "heard": "A client says, your price is too high. Respond.",
+    "ok": true,
+    "tries": 1
+  },
+  "1bc382cbb7f336e5.mp3": {
+    "text": "Could we push the meeting to Thursday afternoon?",
+    "heard": "Could we push the meeting to Thursday afternoon?",
+    "ok": true,
+    "tries": 0
+  },
+  "1bde88f252bcbe5d.mp3": {
+    "text": "Let's try a different approach.",
+    "heard": "Let's try a different approach.",
+    "ok": true,
+    "tries": 1
+  },
+  "1c431fdc38eebce1.mp3": {
+    "text": "pet, pot, pet, pot.",
+    "heard": "pet pot pet pot",
+    "ok": true,
+    "tries": 1
+  },
+  "1c49649feef8a5b5.mp3": {
+    "text": "event",
+    "heard": "Event",
+    "ok": true,
+    "tries": 1
+  },
+  "1c521536fb4c8779.mp3": {
+    "text": "What's the next step?",
+    "heard": "What's the next step?",
+    "ok": true,
+    "tries": 1
+  },
+  "1c8651cab622ab95.mp3": {
+    "text": "We have a berry nice view.",
+    "heard": "We have a berry nice view.",
+    "ok": true,
+    "tries": 1
+  },
+  "1ca2e4c611270ef4.mp3": {
+    "text": "stood",
+    "heard": "stood",
+    "ok": true,
+    "tries": 1
+  },
+  "1d3c077d6452ce59.mp3": {
+    "text": "wave",
+    "heard": "Wave",
+    "ok": true,
+    "tries": 1
+  },
+  "1d6c44a711690ff9.mp3": {
+    "text": "Will you wear the velvet vest tonight?",
+    "heard": "Will you wear the velvet vest tonight?",
+    "ok": true,
+    "tries": 1
+  },
+  "1daeb047f3a3f68d.mp3": {
+    "text": "under",
+    "heard": "under",
+    "ok": true,
+    "tries": 1
+  },
+  "1db7cac4e9d10fbc.mp3": {
+    "text": "I've gotta go now.",
+    "heard": "I've got to go now.",
+    "ok": true,
+    "tries": 0
+  },
+  "1db823853b9dbf70.mp3": {
+    "text": "ran",
+    "heard": "Ran",
+    "ok": true,
+    "tries": 1
+  },
+  "1dc26b64804d6805.mp3": {
+    "text": "wanted",
+    "heard": "Wanted",
+    "ok": true,
+    "tries": 0
+  },
+  "1eccce895cf20e5d.mp3": {
+    "text": "This is our top priority.",
+    "heard": "This is our top priority.",
+    "ok": true,
+    "tries": 1
+  },
+  "1eef9f8869bc8080.mp3": {
+    "text": "Turn it off.",
+    "heard": "Turn it off.",
+    "ok": true,
+    "tries": 0
+  },
+  "1f5a4301a3b13086.mp3": {
+    "text": "Our biggest problem is slow hiring. It takes us three months to fill a role, so the team is stretched and projects slip.",
+    "heard": "Our biggest problem is slow hiring. It takes us three months to fill a role, so the team is stretched and projects slip.",
+    "ok": true,
+    "tries": 1
+  },
+  "1f73d7014b0f53e9.mp3": {
+    "text": "She studies photography at the university.",
+    "heard": "She studies photography at the university.",
+    "ok": true,
+    "tries": 0
+  },
+  "1fef3aae56482824.mp3": {
+    "text": "clash",
+    "heard": "Clash",
+    "ok": true,
+    "tries": 1
+  },
+  "204aae334e7af59f.mp3": {
+    "text": "The best view is very beautiful.",
+    "heard": "The best view is very beautiful.",
+    "ok": true,
+    "tries": 1
+  },
+  "206767811bb296fe.mp3": {
+    "text": "books",
+    "heard": "Books",
+    "ok": true,
+    "tries": 1
+  },
+  "206ec47814f59d87.mp3": {
+    "text": "We stayed at two hotels last week.",
+    "heard": "We stayed at two hotels last week.",
+    "ok": true,
+    "tries": 1
+  },
+  "20a5acec76d026ac.mp3": {
+    "text": "That's helpful. What's the biggest risk you see right now?",
+    "heard": "That's helpful. What's the biggest risk you see right now?",
+    "ok": true,
+    "tries": 1
+  },
+  "20f803cd078c928e.mp3": {
+    "text": "Thank you all for coming. I'll keep this short. We hit our goal, and I want to tell you how.",
+    "heard": "Thank you all for coming. I'll keep this short: we hit our goal, and I want to tell you how.",
+    "ok": true,
+    "tries": 1
+  },
+  "2104af929b956f51.mp3": {
+    "text": "lid",
+    "heard": "lid",
+    "ok": true,
+    "tries": 1
+  },
+  "21052c86fbc6b5e3.mp3": {
+    "text": "Japanese",
+    "heard": "Japanese",
+    "ok": true,
+    "tries": 1
+  },
+  "211c6469a9e94ddc.mp3": {
+    "text": "Tell your team about a decision you made that some people won't like.",
+    "heard": "Tell your team about a decision you made that some people won't like.",
+    "ok": true,
+    "tries": 1
+  },
+  "212f507ca7f1a3b0.mp3": {
+    "text": "carry",
+    "heard": "carry",
+    "ok": true,
+    "tries": 3
+  },
+  "21b8fa4561c6b74b.mp3": {
+    "text": "The price is too high.",
+    "heard": "The price is too high.",
+    "ok": true,
+    "tries": 1
+  },
+  "22425925cd8c189d.mp3": {
+    "text": "The meeting starts at eight thirty.",
+    "heard": "The meeting starts at 8:30.",
+    "ok": true,
+    "tries": 0
+  },
+  "2252e86bb0c4f592.mp3": {
+    "text": "climb",
+    "heard": "Climb",
+    "ok": true,
+    "tries": 1
+  },
+  "225a63a1d4447c1a.mp3": {
+    "text": "I'm gonna grab some coffee.",
+    "heard": "I'm gonna grab some coffee.",
+    "ok": true,
+    "tries": 0
+  },
+  "227dabedf8fe782e.mp3": {
+    "text": "lack, luck, lack, luck.",
+    "heard": "lack, luck, lack, luck",
+    "ok": true,
+    "tries": 1
+  },
+  "229712920b166eec.mp3": {
+    "text": "added",
+    "heard": "Added",
+    "ok": true,
+    "tries": 1
+  },
+  "229f2bdb3981be4a.mp3": {
+    "text": "vent",
+    "heard": "vent",
+    "ok": true,
+    "tries": 1
+  },
+  "22fa6483fa8f8153.mp3": {
+    "text": "We're launching next month.",
+    "heard": "We are launching next month.",
+    "ok": true,
+    "tries": 1
+  },
+  "2336ac16be7c5b46.mp3": {
+    "text": "bit",
+    "heard": "bit",
+    "ok": true,
+    "tries": 1
+  },
+  "2348e394b5a60cd0.mp3": {
+    "text": "I understand. Our price is higher because we save you ten hours a week. If that's not worth it to you, we're not the right fit — but most clients find it pays for itself in a month.",
+    "heard": "I understand. Our price is higher because we save you 10 hours a week. If that's not worth it to you, we're not the right fit. But most clients find it pays for itself in a month.",
+    "ok": true,
+    "tries": 1
+  },
+  "235f6d4c09c0ba9f.mp3": {
+    "text": "door",
+    "heard": "door.",
+    "ok": true,
+    "tries": 1
+  },
+  "23a235d27942cacd.mp3": {
+    "text": "theater",
+    "heard": "Theater",
+    "ok": true,
+    "tries": 1
+  },
+  "2432b23ea49098fc.mp3": {
+    "text": "Dad had a bad bag.",
+    "heard": "Dad had a bad bag.",
+    "ok": true,
+    "tries": 1
+  },
+  "2464c0d071b396f5.mp3": {
+    "text": "listened, listen, listened, listen.",
+    "heard": "listened, listen, listened, listen",
+    "ok": true,
+    "tries": 2
+  },
+  "246bb32a67d28e04.mp3": {
+    "text": "Are you free on Friday?",
+    "heard": "Are you free on Friday?",
+    "ok": true,
+    "tries": 1
+  },
+  "24ed2576f73eeee8.mp3": {
+    "text": "The bus was stuck at the back of the lot.",
+    "heard": "The bus was stuck at the back of the lot.",
+    "ok": true,
+    "tries": 1
+  },
+  "2547edd5f3b222c2.mp3": {
+    "text": "What exactly do we get that the cheaper option doesn't give us?",
+    "heard": "What exactly do we get that the cheaper option doesn't give us?",
+    "ok": true,
+    "tries": 1
+  },
+  "2564c0bbe0886669.mp3": {
+    "text": "city",
+    "heard": "City",
+    "ok": true,
+    "tries": 0
+  },
+  "2597283c271e9ffe.mp3": {
+    "text": "load",
+    "heard": "Load",
+    "ok": true,
+    "tries": 0
+  },
+  "25d1349ea4edf5e6.mp3": {
+    "text": "What's the biggest problem your team faces right now? Under 30 seconds.",
+    "heard": "What's the biggest problem your team faces right now? Under 30 seconds.",
+    "ok": true,
+    "tries": 1
+  },
+  "25ec27aee6f3ebf7.mp3": {
+    "text": "spa",
+    "heard": "spa",
+    "ok": true,
+    "tries": 1
+  },
+  "2614f9e3e25c3775.mp3": {
+    "text": "watches",
+    "heard": "watches",
+    "ok": true,
+    "tries": 0
+  },
+  "2689edb6535b3518.mp3": {
+    "text": "cooked, cook, cooked, cook.",
+    "heard": "cooked, cook, cooked, cook",
+    "ok": true,
+    "tries": 1
+  },
+  "26e4c0f4b9d41b1e.mp3": {
+    "text": "The sheep left at noon.",
+    "heard": "The sheep left at noon.",
+    "ok": true,
+    "tries": 1
+  },
+  "26eda9796cee3c9e.mp3": {
+    "text": "Revenue grew, costs stayed flat, and we hired five people.",
+    "heard": "Revenue grew, costs stayed flat, and we hired five people.",
+    "ok": true,
+    "tries": 1
+  },
+  "2754a13721d5d5ab.mp3": {
+    "text": "What does your team or company do?",
+    "heard": "What does your team or company do?",
+    "ok": true,
+    "tries": 1
+  },
+  "27667fc4c32674f8.mp3": {
+    "text": "peel",
+    "heard": "Peel.",
+    "ok": true,
+    "tries": 1
+  },
+  "27d413990d058c1d.mp3": {
+    "text": "advice",
+    "heard": "advice",
+    "ok": true,
+    "tries": 1
+  },
+  "280548a663aaad73.mp3": {
+    "text": "pot, pat, pot, pat.",
+    "heard": "Pot, pat, pot, pat.",
+    "ok": true,
+    "tries": 1
+  },
+  "2853dde3e08be4c1.mp3": {
+    "text": "Is there anything you're worried about?",
+    "heard": "Is there anything you're worried about?",
+    "ok": true,
+    "tries": 1
+  },
+  "2856297e0a3be08c.mp3": {
+    "text": "ball, wall, ball, wall.",
+    "heard": "Ball, wall, ball, wall.",
+    "ok": true,
+    "tries": 1
+  },
+  "285e84b1d8a75b39.mp3": {
+    "text": "close",
+    "heard": "close",
+    "ok": true,
+    "tries": 1
+  },
+  "2889a673200aabe1.mp3": {
+    "text": "throw",
+    "heard": "Throw",
+    "ok": true,
+    "tries": 2
+  },
+  "2895b5323fe62029.mp3": {
+    "text": "What's the biggest challenge we're facing right now?",
+    "heard": "What's the biggest challenge we're facing right now?",
+    "ok": true,
+    "tries": 1
+  },
+  "28a409772bdb054e.mp3": {
+    "text": "foot",
+    "heard": "foot",
+    "ok": true,
+    "tries": 2
+  },
+  "2957733d52fe6a37.mp3": {
+    "text": "“What's your biggest weakness?”",
+    "heard": "What's your biggest weakness?",
+    "ok": true,
+    "tries": 1
+  },
+  "298f93cedf1bc510.mp3": {
+    "text": "The glass is wet.",
+    "heard": "The glass is wet.",
+    "ok": true,
+    "tries": 1
+  },
+  "29a398052bf2d333.mp3": {
+    "text": "I can go.",
+    "heard": "I can go.",
+    "ok": true,
+    "tries": 0
+  },
+  "29c4e2eb50050081.mp3": {
+    "text": "director",
+    "heard": "Director",
+    "ok": true,
+    "tries": 1
+  },
+  "29de7c704cc2d7aa.mp3": {
+    "text": "floor",
+    "heard": "Floor",
+    "ok": true,
+    "tries": 1
+  },
+  "2a21b8d654d0bf35.mp3": {
+    "text": "cats",
+    "heard": "Cats",
+    "ok": true,
+    "tries": 1
+  },
+  "2a539e0d5c532126.mp3": {
+    "text": "reach",
+    "heard": "Reach",
+    "ok": true,
+    "tries": 1
+  },
+  "2a7ef99d59168c10.mp3": {
+    "text": "pens, pen, pens, pen.",
+    "heard": "pens, pen, pens, pen",
+    "ok": true,
+    "tries": 1
+  },
+  "2a85d7732d005c55.mp3": {
+    "text": "Tell me about your job or your studies.",
+    "heard": "Tell me about your job or your studies.",
+    "ok": true,
+    "tries": 1
+  },
+  "2ad187123d86c4ca.mp3": {
+    "text": "light",
+    "heard": "light",
+    "ok": true,
+    "tries": 1
+  },
+  "2b29991528f268ff.mp3": {
+    "text": "Did he eat the fish?",
+    "heard": "Did he eat the fish?",
+    "ok": true,
+    "tries": 0
+  },
+  "2b5725c0e7bb731f.mp3": {
+    "text": "track",
+    "heard": "Track",
+    "ok": true,
+    "tries": 1
+  },
+  "2b59347ae290af94.mp3": {
+    "text": "She walked fast past the parks.",
+    "heard": "She walked fast past the parks.",
+    "ok": true,
+    "tries": 1
+  },
+  "2beb9c9619089261.mp3": {
+    "text": "visited",
+    "heard": "Visited",
+    "ok": true,
+    "tries": 1
+  },
+  "2c0e0458d55228ae.mp3": {
+    "text": "The price is fixed. It includes support. There are no extra fees.",
+    "heard": "The price is fixed. It includes support. There are no extra fees.",
+    "ok": true,
+    "tries": 1
+  },
+  "2cb1691c2756000a.mp3": {
+    "text": "cleaned",
+    "heard": "cleaned",
+    "ok": true,
+    "tries": 0
+  },
+  "2cf9ebad46e6eaaa.mp3": {
+    "text": "match",
+    "heard": "match",
+    "ok": true,
+    "tries": 1
+  },
+  "2cfe10c99a1a4176.mp3": {
+    "text": "faces",
+    "heard": "Faces",
+    "ok": true,
+    "tries": 1
+  },
+  "2da2dec1447e8953.mp3": {
+    "text": "She should choose a good book soon.",
+    "heard": "She should choose a good book soon.",
+    "ok": true,
+    "tries": 1
+  },
+  "2da56b08aabddcf1.mp3": {
+    "text": "shut",
+    "heard": "shut",
+    "ok": true,
+    "tries": 1
+  },
+  "2da6fdc113036363.mp3": {
+    "text": "row, low, row, low.",
+    "heard": "Row, low, row, low.",
+    "ok": true,
+    "tries": 1
+  },
+  "2ddb1f3a250eb03f.mp3": {
+    "text": "pet",
+    "heard": "pet",
+    "ok": true,
+    "tries": 1
+  },
+  "2e69ab9b04a92b2b.mp3": {
+    "text": "sheep",
+    "heard": "Sheep",
+    "ok": true,
+    "tries": 0
+  },
+  "2f0e96f3613db6e3.mp3": {
+    "text": "Here's what happened, we launched on Monday, sales doubled, and support kept up.",
+    "heard": "Here's what happened: We launched on Monday, sales doubled, and support kept up.",
+    "ok": true,
+    "tries": 1
+  },
+  "2f18efdd77eade9c.mp3": {
+    "text": "Thank you for the question. Let me think for a second. Here's my answer.",
+    "heard": "Thank you for the question. Let me think for a second. Here's my answer.",
+    "ok": true,
+    "tries": 1
+  },
+  "2f4dd863b4e9ea11.mp3": {
+    "text": "bear",
+    "heard": "Bear.",
+    "ok": true,
+    "tries": 1
+  },
+  "300f19225c48b471.mp3": {
+    "text": "How will we decide what to stop doing?",
+    "heard": "How will we decide what to stop doing?",
+    "ok": true,
+    "tries": 1
+  },
+  "306955aec5d3c415.mp3": {
+    "text": "thigh",
+    "heard": "thigh",
+    "ok": true,
+    "tries": 1
+  },
+  "3099d697308d71e7.mp3": {
+    "text": "Is there anything else I can help with?",
+    "heard": "Is there anything else I can help with?",
+    "ok": true,
+    "tries": 1
+  },
+  "309da8f6fa5e8d73.mp3": {
+    "text": "We should move our weekly meeting to Monday morning. Everyone is fresh, and we plan the week together.",
+    "heard": "We should move our weekly meeting to Monday morning. Everyone is fresh and we plan the week together.",
+    "ok": true,
+    "tries": 1
+  },
+  "30d11d506639e23d.mp3": {
+    "text": "Give a one-sentence update on your week.",
+    "heard": "Give a one-sentence update on your week.",
+    "ok": true,
+    "tries": 1
+  },
+  "30d2d75560ce425e.mp3": {
+    "text": "success",
+    "heard": "Success.",
+    "ok": true,
+    "tries": 1
+  },
+  "30dd21552dad7687.mp3": {
+    "text": "I have good news and bad news. The good news is, we won the client.",
+    "heard": "I have good news and bad news. The good news is, we won the client.",
+    "ok": true,
+    "tries": 1
+  },
+  "30f8a36bf3c37e91.mp3": {
+    "text": "rover",
+    "heard": "Rover",
+    "ok": true,
+    "tries": 1
+  },
+  "31924bab9657ac48.mp3": {
+    "text": "cap",
+    "heard": "cap",
+    "ok": true,
+    "tries": 0
+  },
+  "31a0e4505d7ce735.mp3": {
+    "text": "smiled, smile, smiled, smile.",
+    "heard": "smiled, smile, smiled, smile",
+    "ok": true,
+    "tries": 1
+  },
+  "31ff3ad32a266121.mp3": {
+    "text": "necessary",
+    "heard": "Necessary",
+    "ok": true,
+    "tries": 1
+  },
+  "32326f924160329d.mp3": {
+    "text": "The library opens at four.",
+    "heard": "The library opens at four.",
+    "ok": true,
+    "tries": 1
+  },
+  "324985a957de4dd2.mp3": {
+    "text": "economy",
+    "heard": "economy",
+    "ok": true,
+    "tries": 0
+  },
+  "32a0aedb85b01cfe.mp3": {
+    "text": "I heard the weather report this morning.",
+    "heard": "I heard the weather report this morning.",
+    "ok": true,
+    "tries": 0
+  },
+  "32c5d8f9fc186fa6.mp3": {
+    "text": "I want to buy a car.",
+    "heard": "I want to buy a car.",
+    "ok": true,
+    "tries": 0
+  },
+  "331351ae723cf0f2.mp3": {
+    "text": "leather",
+    "heard": "Leather",
+    "ok": true,
+    "tries": 1
+  },
+  "3383007ee7d77454.mp3": {
+    "text": "feet",
+    "heard": "feet",
+    "ok": true,
+    "tries": 2
+  },
+  "34023de5eab37b47.mp3": {
+    "text": "party",
+    "heard": "party",
+    "ok": true,
+    "tries": 2
+  },
+  "342fde3b4c9b58fd.mp3": {
+    "text": "Bob's got a lot of jobs.",
+    "heard": "Bob's got a lot of jobs.",
+    "ok": true,
+    "tries": 0
+  },
+  "3477ba1991f82814.mp3": {
+    "text": "chairs",
+    "heard": "Chairs",
+    "ok": true,
+    "tries": 2
+  },
+  "350d8feed32e08c8.mp3": {
+    "text": "veil, whale, veil, whale.",
+    "heard": "Veil, wail, veil, wail",
+    "ok": true,
+    "tries": 0
+  },
+  "360660ecd065f6f6.mp3": {
+    "text": "math, mass, math, mass.",
+    "heard": "Math, mass, math, mass",
+    "ok": true,
+    "tries": 2
+  },
+  "360756de74accb11.mp3": {
+    "text": "Our goal is simple, grow revenue, keep our customers, and build a great team.",
+    "heard": "Our goal is simple: grow revenue, keep our customers, and build a great team.",
+    "ok": true,
+    "tries": 1
+  },
+  "36e993c36b570e63.mp3": {
+    "text": "teacher",
+    "heard": "Teacher",
+    "ok": true,
+    "tries": 1
+  },
+  "36ea921e17baa297.mp3": {
+    "text": "determine",
+    "heard": "Determine",
+    "ok": true,
+    "tries": 1
+  },
+  "37103b07f02cb552.mp3": {
+    "text": "red",
+    "heard": "Red.",
+    "ok": true,
+    "tries": 1
+  },
+  "37166955a6f532bf.mp3": {
+    "text": "When I don't know the next word, I stop. I breathe. Then I keep going.",
+    "heard": "When I don't know the next word, I stop, I breathe, then I keep going.",
+    "ok": true,
+    "tries": 1
+  },
+  "3718b3f017bf9977.mp3": {
+    "text": "Can you help me?",
+    "heard": "Can you help me?",
+    "ok": true,
+    "tries": 0
+  },
+  "375ed67552245af5.mp3": {
+    "text": "shops",
+    "heard": "shops",
+    "ok": true,
+    "tries": 1
+  },
+  "381d28448d3552d3.mp3": {
+    "text": "Your boss asks: “Why did this project fail?”",
+    "heard": "Your boss asks, why did this project fail?",
+    "ok": true,
+    "tries": 1
+  },
+  "38446e452aee5121.mp3": {
+    "text": "tomato",
+    "heard": "tomato",
+    "ok": true,
+    "tries": 1
+  },
+  "3855937a4bff9b8c.mp3": {
+    "text": "vow",
+    "heard": "vow",
+    "ok": true,
+    "tries": 1
+  },
+  "38e85e22cf1714eb.mp3": {
+    "text": "trees, tree, trees, tree.",
+    "heard": "trees, tree, trees, tree",
+    "ok": true,
+    "tries": 1
+  },
+  "392db991270b31bb.mp3": {
+    "text": "low",
+    "heard": "low",
+    "ok": true,
+    "tries": 1
+  },
+  "3944ccd95fef684e.mp3": {
+    "text": "These things are worth more than those things.",
+    "heard": "These things are worth more than those things.",
+    "ok": true,
+    "tries": 1
+  },
+  "3993f3c39325957d.mp3": {
+    "text": "stood, stewed, stood, stewed.",
+    "heard": "stood, stewed, stood, stewed",
+    "ok": true,
+    "tries": 1
+  },
+  "399b4c822f3e0d2d.mp3": {
+    "text": "healthy",
+    "heard": "Healthy",
+    "ok": true,
+    "tries": 1
+  },
+  "39d7089941cb2141.mp3": {
+    "text": "Could you send me the file?",
+    "heard": "Could you send me the file?",
+    "ok": true,
+    "tries": 1
+  },
+  "3a13a441204de047.mp3": {
+    "text": "Can I get the check, please?",
+    "heard": "Can I get the check, please?",
+    "ok": true,
+    "tries": 0
+  },
+  "3a475f00d131dd40.mp3": {
+    "text": "We really need this extra report by next Friday, and we'd expect it at no extra cost. Can you make that happen?",
+    "heard": "We really need this extra report by next Friday, and we'd expect it at no extra cost. Can you make that happen?",
+    "ok": true,
+    "tries": 1
+  },
+  "3a905fb080347d4f.mp3": {
+    "text": "ink",
+    "heard": "ink",
+    "ok": true,
+    "tries": 3
+  },
+  "3aa3d7c7c78ffab4.mp3": {
+    "text": "desks, desk, desks, desk.",
+    "heard": "desks, desk, desks, desk",
+    "ok": true,
+    "tries": 1
+  },
+  "3acc4450e3f532dc.mp3": {
+    "text": "Nice to meet you. I'm from out of town.",
+    "heard": "Nice to meet you. I'm from out of town.",
+    "ok": true,
+    "tries": 0
+  },
+  "3b01125048761ce1.mp3": {
+    "text": "That's amazing.",
+    "heard": "That's amazing!",
+    "ok": true,
+    "tries": 0
+  },
+  "3b2a4a17d094f1d5.mp3": {
+    "text": "Make a recommendation to your team about something you believe in. No softeners.",
+    "heard": "Make a recommendation to your team about something you believe in. No softeners.",
+    "ok": true,
+    "tries": 1
+  },
+  "3b77a2fc5ad01c86.mp3": {
+    "text": "their, dare, their, dare.",
+    "heard": "There, dare, their, dare",
+    "ok": true,
+    "tries": 2
+  },
+  "3b77e5dac99abc17.mp3": {
+    "text": "trees",
+    "heard": "trees",
+    "ok": true,
+    "tries": 1
+  },
+  "3b982d62b3d72e8c.mp3": {
+    "text": "Come on in! What would you like to talk about today?",
+    "heard": "Come on in. What would you like to talk about today?",
+    "ok": true,
+    "tries": 1
+  },
+  "3ba827daee691a09.mp3": {
+    "text": "This is our best quarter. Thank you all.",
+    "heard": "This is our best quarter. Thank you all.",
+    "ok": true,
+    "tries": 1
+  },
+  "3bd6a15612214d34.mp3": {
+    "text": "What do you do for work?",
+    "heard": "What do you do for work?",
+    "ok": true,
+    "tries": 0
+  },
+  "3c09dfb663db15db.mp3": {
+    "text": "We should say no. Here's why.",
+    "heard": "We should say no. Here's why.",
+    "ok": true,
+    "tries": 1
+  },
+  "3c0aa7640ae94d27.mp3": {
+    "text": "five",
+    "heard": "5.",
+    "ok": true,
+    "tries": 1
+  },
+  "3c7799cac153fd80.mp3": {
+    "text": "much, match, much, match.",
+    "heard": "much, match, much, match",
+    "ok": true,
+    "tries": 1
+  },
+  "3c9119b6bc176eb0.mp3": {
+    "text": "waited",
+    "heard": "Waited.",
+    "ok": true,
+    "tries": 2
+  },
+  "3ca2959351f86aaf.mp3": {
+    "text": "dub",
+    "heard": "dub",
+    "ok": true,
+    "tries": 1
+  },
+  "3ca654e44030eb63.mp3": {
+    "text": "brew, blue, brew, blue.",
+    "heard": "Brew, blue, brew, blue",
+    "ok": true,
+    "tries": 1
+  },
+  "3cd13b482f384067.mp3": {
+    "text": "their",
+    "heard": "There.",
+    "ok": true,
+    "tries": 1
+  },
+  "3cd182dab4a50e1d.mp3": {
+    "text": "Describe your job in 15 seconds.",
+    "heard": "Describe your job in 15 seconds.",
+    "ok": true,
+    "tries": 1
+  },
+  "3e16d036a158cf26.mp3": {
+    "text": "How much does this jacket cost?",
+    "heard": "How much does this jacket cost?",
+    "ok": true,
+    "tries": 1
+  },
+  "3e82767b7526609d.mp3": {
+    "text": "I don't know.",
+    "heard": "I don't know.",
+    "ok": true,
+    "tries": 0
+  },
+  "3eed5195dbcc594e.mp3": {
+    "text": "Have you tried anything that helps?",
+    "heard": "Have you tried anything that helps?",
+    "ok": true,
+    "tries": 1
+  },
+  "3f12b219a17cf24e.mp3": {
+    "text": "He watched the last two matches.",
+    "heard": "He watched the last two matches.",
+    "ok": true,
+    "tries": 1
+  },
+  "3f16207e89b7638d.mp3": {
+    "text": "This isn't a small change. It's a completely new way of working.",
+    "heard": "This isn't a small change, it's a completely new way of working.",
+    "ok": true,
+    "tries": 1
+  },
+  "3f3c0d37c64e2da2.mp3": {
+    "text": "What would you like for lunch?",
+    "heard": "What would you like for lunch?",
+    "ok": true,
+    "tries": 1
+  },
+  "3f63631cee66c0fd.mp3": {
+    "text": "thick",
+    "heard": "Thick",
+    "ok": true,
+    "tries": 2
+  },
+  "3f69b5edeb2b8d14.mp3": {
+    "text": "places, place, places, place.",
+    "heard": "places, place, places, place",
+    "ok": true,
+    "tries": 1
+  },
+  "3f8b26c95d0920a6.mp3": {
+    "text": "We drove a very big van to the beach.",
+    "heard": "We drove a very big van to the beach.",
+    "ok": true,
+    "tries": 1
+  },
+  "3fbda777cb63f6ad.mp3": {
+    "text": "Okay. When could we realistically have it?",
+    "heard": "Okay, when could we realistically have it?",
+    "ok": true,
+    "tries": 1
+  },
+  "4061dfbfa41a6dfe.mp3": {
+    "text": "thread, dread, thread, dread.",
+    "heard": "Thread, dread. Thread, dread.",
+    "ok": true,
+    "tries": 1
+  },
+  "40639e9b80dd59ec.mp3": {
+    "text": "How can the rest of the team help with that?",
+    "heard": "How can the rest of the team help with that?",
+    "ok": true,
+    "tries": 1
+  },
+  "40ac68408437f333.mp3": {
+    "text": "dough",
+    "heard": "Dough",
+    "ok": true,
+    "tries": 1
+  },
+  "40b8f3f5d0fdd909.mp3": {
+    "text": "What did you do yesterday at work? Fifteen seconds.",
+    "heard": "What did you do yesterday at work? 15 seconds.",
+    "ok": true,
+    "tries": 1
+  },
+  "40c6f9e8686992e4.mp3": {
+    "text": "days, day, days, day.",
+    "heard": "days, day, days, day",
+    "ok": true,
+    "tries": 2
+  },
+  "40f9866e4e751195.mp3": {
+    "text": "volt",
+    "heard": "volt",
+    "ok": true,
+    "tries": 1
+  },
+  "40fdb08b56262c1e.mp3": {
+    "text": "lip",
+    "heard": "lip",
+    "ok": true,
+    "tries": 2
+  },
+  "4103292ba2a387c2.mp3": {
+    "text": "When does the store close?",
+    "heard": "When does the store close?",
+    "ok": true,
+    "tries": 1
+  },
+  "4144b5295d476ca6.mp3": {
+    "text": "Sixteen sheep sleep on the ship.",
+    "heard": "Sixteen sheep sleep on the ship.",
+    "ok": true,
+    "tries": 1
+  },
+  "418b71f7e2830235.mp3": {
+    "text": "vat",
+    "heard": "vat",
+    "ok": true,
+    "tries": 4
+  },
+  "418d35b5a9c8fda0.mp3": {
+    "text": "Red leather, yellow leather.",
+    "heard": "Red leather, yellow leather.",
+    "ok": true,
+    "tries": 1
+  },
+  "41a91e87ad144103.mp3": {
+    "text": "clothe, close, clothe, close.",
+    "heard": "Clothe, close, clothe, close",
+    "ok": true,
+    "tries": 1
+  },
+  "41c1eb4416fe45f5.mp3": {
+    "text": "rip",
+    "heard": "rip",
+    "ok": true,
+    "tries": 2
+  },
+  "41f811a8add80d1a.mp3": {
+    "text": "butter",
+    "heard": "Butter",
+    "ok": true,
+    "tries": 0
+  },
+  "42176a61f2c1321d.mp3": {
+    "text": "The tests, the texts and the desks.",
+    "heard": "The tests, the texts, and the desks.",
+    "ok": true,
+    "tries": 1
+  },
+  "421858a52a7f8a05.mp3": {
+    "text": "degree",
+    "heard": "degree",
+    "ok": true,
+    "tries": 1
+  },
+  "42378873a443f044.mp3": {
+    "text": "Our first meeting is on Thursday morning.",
+    "heard": "Our first meeting is on Thursday morning.",
+    "ok": true,
+    "tries": 1
+  },
+  "424149ab7cdca8e5.mp3": {
+    "text": "The numbers are better than last month.",
+    "heard": "The numbers are better than last month.",
+    "ok": true,
+    "tries": 1
+  },
+  "42a5141dbfc2e578.mp3": {
+    "text": "Thanks for coming in today. To start, could you tell me a little about yourself?",
+    "heard": "Thanks for coming in today. To start, could you tell me a little about yourself?",
+    "ok": true,
+    "tries": 1
+  },
+  "43a47da277c9bd13.mp3": {
+    "text": "Thirty three thousand people were there.",
+    "heard": "Thirty-three thousand people were there.",
+    "ok": true,
+    "tries": 1
+  },
+  "43ad1c9c98af9886.mp3": {
+    "text": "duck, dock, duck, dock.",
+    "heard": "Duck, dock, duck, dock.",
+    "ok": true,
+    "tries": 1
+  },
+  "43bac86eae16ec2d.mp3": {
+    "text": "committee",
+    "heard": "Committee",
+    "ok": true,
+    "tries": 1
+  },
+  "44affc1e2b775edd.mp3": {
+    "text": "They rented two bikes, rode through the woods, and stopped for hot soup at a small cafe.",
+    "heard": "They rented two bikes, rode through the woods, and stopped for hot soup at a small cafe.",
+    "ok": true,
+    "tries": 1
+  },
+  "44ed7ea1ec87fe8d.mp3": {
+    "text": "maps, map, maps, map.",
+    "heard": "maps, map, maps, map",
+    "ok": true,
+    "tries": 1
+  },
+  "4520446f0b59a05b.mp3": {
+    "text": "a cup of coffee",
+    "heard": "A cup of coffee.",
+    "ok": true,
+    "tries": 0
+  },
+  "45633c9d4ccf0622.mp3": {
+    "text": "work",
+    "heard": "work",
+    "ok": true,
+    "tries": 1
+  },
+  "4575f01b2cb8533b.mp3": {
+    "text": "zoo",
+    "heard": "zoo",
+    "ok": true,
+    "tries": 1
+  },
+  "45bc91ba4b14387d.mp3": {
+    "text": "We should launch in March.",
+    "heard": "We should launch in March.",
+    "ok": true,
+    "tries": 1
+  },
+  "464f9c237304874f.mp3": {
+    "text": "dread",
+    "heard": "Dread",
+    "ok": true,
+    "tries": 2
+  },
+  "46ef7d3bcb387cee.mp3": {
+    "text": "though, dough, though, dough.",
+    "heard": "Though, dough, though, dough",
+    "ok": true,
+    "tries": 1
+  },
+  "46fd1d5dab5f3698.mp3": {
+    "text": "rather",
+    "heard": "Rather,",
+    "ok": true,
+    "tries": 1
+  },
+  "471bec22f4d9b3ee.mp3": {
+    "text": "What can each of us do to help?",
+    "heard": "What can each of us do to help?",
+    "ok": true,
+    "tries": 1
+  },
+  "47420ecb6c28da32.mp3": {
+    "text": "Which bus goes to the airport?",
+    "heard": "Which bus goes to the airport?",
+    "ok": true,
+    "tries": 1
+  },
+  "47474fc979927dc2.mp3": {
+    "text": "Last weekend, Rachel and her father went to a village near the beach.",
+    "heard": "Last weekend, Rachel and her father went to a village near the beach.",
+    "ok": true,
+    "tries": 1
+  },
+  "476699670c781213.mp3": {
+    "text": "thought",
+    "heard": "Thought.",
+    "ok": true,
+    "tries": 1
+  },
+  "47964d4dd9827cc2.mp3": {
+    "text": "bay, way, bay, way.",
+    "heard": "Bay. Way. Bay. Way.",
+    "ok": true,
+    "tries": 1
+  },
+  "4839e38540d04752.mp3": {
+    "text": "Give your team a 30-second update on a project.",
+    "heard": "Give your team a 30-second update on a project.",
+    "ok": true,
+    "tries": 1
+  },
+  "48b8559f91d205f1.mp3": {
+    "text": "cups",
+    "heard": "Cups",
+    "ok": true,
+    "tries": 1
+  },
+  "48dc692925e40265.mp3": {
+    "text": "wall, ball, wall, ball.",
+    "heard": "wall, ball, wall, ball",
+    "ok": true,
+    "tries": 1
+  },
+  "4919286d354bc080.mp3": {
+    "text": "visited, visit, visited, visit.",
+    "heard": "visited, visit, visited, visit",
+    "ok": true,
+    "tries": 1
+  },
+  "496a9df51719204e.mp3": {
+    "text": "chair",
+    "heard": "chair",
+    "ok": true,
+    "tries": 1
+  },
+  "4990c2f8b206f89a.mp3": {
+    "text": "Your proposal looks good, but your price is thirty percent higher than the other offer. Why should we pay more?",
+    "heard": "Your proposal looks good, but your price is 30% higher than the other offer. Why should we pay more?",
+    "ok": true,
+    "tries": 0
+  },
+  "49bcbc60669fd41c.mp3": {
+    "text": "What do you need from us now?",
+    "heard": "What do you need from us now?",
+    "ok": true,
+    "tries": 1
+  },
+  "49c469c298ab4ebf.mp3": {
+    "text": "ship",
+    "heard": "Ship",
+    "ok": true,
+    "tries": 0
+  },
+  "49cfd1e779f3bc45.mp3": {
+    "text": "lice",
+    "heard": "Lice.",
+    "ok": true,
+    "tries": 1
+  },
+  "49ddbb3bbfb0d367.mp3": {
+    "text": "Explain what your company sells to a new hire, in fifteen seconds.",
+    "heard": "Explain what your company sells to a new hire in 15 seconds.",
+    "ok": true,
+    "tries": 1
+  },
+  "49e09bc1490daad5.mp3": {
+    "text": "ball",
+    "heard": "ball",
+    "ok": true,
+    "tries": 1
+  },
+  "4a1e7c920e1ef496.mp3": {
+    "text": "table",
+    "heard": "table",
+    "ok": true,
+    "tries": 1
+  },
+  "4a39d3b97aa9c310.mp3": {
+    "text": "Option B. It costs a little more, but it's faster and easier to support.",
+    "heard": "Option B, it costs a little more, but it's faster and easier to support.",
+    "ok": true,
+    "tries": 1
+  },
+  "4a51b31fa2765d21.mp3": {
+    "text": "lent",
+    "heard": "Lent",
+    "ok": true,
+    "tries": 1
+  },
+  "4a8794a6fc557ed0.mp3": {
+    "text": "right",
+    "heard": "Right.",
+    "ok": true,
+    "tries": 0
+  },
+  "4aeebb1db9bb2eab.mp3": {
+    "text": "Send the plan to everyone on Monday.",
+    "heard": "Send the plan to everyone on Monday.",
+    "ok": true,
+    "tries": 1
+  },
+  "4affdabadda0968e.mp3": {
+    "text": "classes, class, classes, class.",
+    "heard": "classes, class, classes, class",
+    "ok": true,
+    "tries": 1
+  },
+  "4b5a55d0c62aaf15.mp3": {
+    "text": "Please look at this by Thursday.",
+    "heard": "Please look at this by Thursday.",
+    "ok": true,
+    "tries": 1
+  },
+  "4b865c76df1a9c3f.mp3": {
+    "text": "orange",
+    "heard": "Orange",
+    "ok": true,
+    "tries": 1
+  },
+  "4bd256ee32f2ae3a.mp3": {
+    "text": "tenth",
+    "heard": "Tenth",
+    "ok": true,
+    "tries": 1
+  },
+  "4c8e77ec89e54e0a.mp3": {
+    "text": "went",
+    "heard": "went",
+    "ok": true,
+    "tries": 1
+  },
+  "4cb597c11a9e2cdc.mp3": {
+    "text": "stewed",
+    "heard": "Stewed",
+    "ok": true,
+    "tries": 1
+  },
+  "4cde0142b307a5da.mp3": {
+    "text": "Thank the other three.",
+    "heard": "Thank the other three.",
+    "ok": true,
+    "tries": 1
+  },
+  "4d0711778bc51476.mp3": {
+    "text": "Are you hungry?",
+    "heard": "Are you hungry?",
+    "ok": true,
+    "tries": 0
+  },
+  "4d2714aa3e63f7a1.mp3": {
+    "text": "Put the cookies in a blue box.",
+    "heard": "Put the cookies in a blue box.",
+    "ok": true,
+    "tries": 1
+  },
+  "4d59b5d7397fd323.mp3": {
+    "text": "dare",
+    "heard": "dare",
+    "ok": true,
+    "tries": 1
+  },
+  "4da17ee0c16f578b.mp3": {
+    "text": "Tell me a little about yourself, and why you want to sound more American.",
+    "heard": "Tell me a little about yourself and why you want to sound more American.",
+    "ok": true,
+    "tries": 1
+  },
+  "4da9186444e19371.mp3": {
+    "text": "Is this your bag?",
+    "heard": "Is this your bag?",
+    "ok": true,
+    "tries": 0
+  },
+  "4dc20a83b4cf9fa1.mp3": {
+    "text": "live",
+    "heard": "live",
+    "ok": true,
+    "tries": 0
+  },
+  "4dd97ed8013c4a29.mp3": {
+    "text": "What makes you feel you're ready for that?",
+    "heard": "What makes you feel you're ready for that?",
+    "ok": true,
+    "tries": 1
+  },
+  "4e5df3a011948c2e.mp3": {
+    "text": "What would you do differently if you started again?",
+    "heard": "What would you do differently if you started again?",
+    "ok": true,
+    "tries": 1
+  },
+  "4e8ae24e9b2757ed.mp3": {
+    "text": "cat",
+    "heard": "cat",
+    "ok": true,
+    "tries": 0
+  },
+  "4ebb948209c67bfd.mp3": {
+    "text": "Put it on the computer.",
+    "heard": "Put it on the computer.",
+    "ok": true,
+    "tries": 0
+  },
+  "4ecea88db4d013b9.mp3": {
+    "text": "marry",
+    "heard": "Marry",
+    "ok": true,
+    "tries": 5
+  },
+  "4ed648278cb40e9f.mp3": {
+    "text": "Hi! Thanks for joining. Can you give me a quick update on where the project stands?",
+    "heard": "Hi, thanks for joining. Can you give me a quick update on where the project stands?",
+    "ok": true,
+    "tries": 1
+  },
+  "4f9cbe7e9922dd38.mp3": {
+    "text": "bath",
+    "heard": "Bath",
+    "ok": true,
+    "tries": 1
+  },
+  "505f457763988cf3.mp3": {
+    "text": "hit",
+    "heard": "hit",
+    "ok": true,
+    "tries": 1
+  },
+  "5084ae7d5fe1ad60.mp3": {
+    "text": "sleep",
+    "heard": "Sleep.",
+    "ok": true,
+    "tries": 1
+  },
+  "50cda5adeadf6cef.mp3": {
+    "text": "itch",
+    "heard": "Itch.",
+    "ok": true,
+    "tries": 2
+  },
+  "514fc178ca811431.mp3": {
+    "text": "hotel",
+    "heard": "hotel",
+    "ok": true,
+    "tries": 0
+  },
+  "51b4471f8aa8986c.mp3": {
+    "text": "Should we hire one more person this quarter? Give your recommendation.",
+    "heard": "Should we hire one more person this quarter? Give your recommendation.",
+    "ok": true,
+    "tries": 1
+  },
+  "51b5e3c2f906cc9c.mp3": {
+    "text": "Which part of the course feels hardest so far?",
+    "heard": "Which part of the course feels hardest so far?",
+    "ok": true,
+    "tries": 1
+  },
+  "51e76996335fc1a0.mp3": {
+    "text": "Today, I want to talk about one thing.",
+    "heard": "Today, I want to talk about one thing.",
+    "ok": true,
+    "tries": 1
+  },
+  "52275231efe94a16.mp3": {
+    "text": "I ate a lot of potatoes.",
+    "heard": "I ate a lot of potatoes.",
+    "ok": true,
+    "tries": 0
+  },
+  "527c8fa5efd50dc0.mp3": {
+    "text": "We live here, but we leave tomorrow.",
+    "heard": "We live here, but we leave tomorrow.",
+    "ok": true,
+    "tries": 0
+  },
+  "52d2ef2507b9a565.mp3": {
+    "text": "dip",
+    "heard": "Dip",
+    "ok": true,
+    "tries": 1
+  },
+  "52e3bfa047484166.mp3": {
+    "text": "Could you close the window, please?",
+    "heard": "Could you close the window, please?",
+    "ok": true,
+    "tries": 1
+  },
+  "5392ca93bd67c877.mp3": {
+    "text": "What can you do for us, then?",
+    "heard": "What can you do for us, then?",
+    "ok": true,
+    "tries": 1
+  },
+  "539ca06b684a5300.mp3": {
+    "text": "hug",
+    "heard": "hug",
+    "ok": true,
+    "tries": 1
+  },
+  "539df74386f45b73.mp3": {
+    "text": "Do you want some coffee?",
+    "heard": "Do you want some coffee?",
+    "ok": true,
+    "tries": 1
+  },
+  "53e74efa973a772b.mp3": {
+    "text": "On Wednesday, my brother Victor worked late at the bank.",
+    "heard": "On Wednesday, my brother Victor worked late at the bank.",
+    "ok": true,
+    "tries": 1
+  },
+  "54169bd46921df12.mp3": {
+    "text": "We hit our goal this quarter. Sales grew twenty percent. Next, we expand to two new cities.",
+    "heard": "We hit our goal this quarter. Sales grew 20%. Next, we expand to two new cities.",
+    "ok": true,
+    "tries": 0
+  },
+  "544a95276002e7dd.mp3": {
+    "text": "glasses, glass, glasses, glass.",
+    "heard": "glasses, glass, glasses, glass",
+    "ok": true,
+    "tries": 1
+  },
+  "547ab91172273386.mp3": {
+    "text": "Our goal this year is simple. Grow revenue. Keep our customers. And build a team we're proud of.",
+    "heard": "Our goal this year is simple: grow revenue, keep our customers, and build a team we're proud of.",
+    "ok": true,
+    "tries": 1
+  },
+  "54bac5b59bb2e1ee.mp3": {
+    "text": "van",
+    "heard": "van",
+    "ok": true,
+    "tries": 0
+  },
+  "55007cdfa0b578fd.mp3": {
+    "text": "Thank you for thinking of three things.",
+    "heard": "Thank you for thinking of three things.",
+    "ok": true,
+    "tries": 1
+  },
+  "554e4a7c0a0785b6.mp3": {
+    "text": "worked",
+    "heard": "worked",
+    "ok": true,
+    "tries": 0
+  },
+  "5572a84606a62a9c.mp3": {
+    "text": "glasses",
+    "heard": "glasses",
+    "ok": true,
+    "tries": 1
+  },
+  "55a992e8b10f9aa9.mp3": {
+    "text": "Try to remember the right number.",
+    "heard": "Try to remember the right number.",
+    "ok": true,
+    "tries": 1
+  },
+  "55f88b73ffd21737.mp3": {
+    "text": "helped",
+    "heard": "helped",
+    "ok": true,
+    "tries": 1
+  },
+  "566a45cc7766fdce.mp3": {
+    "text": "marvel, marble, marvel, marble.",
+    "heard": "marvel, marble, marvel, marble",
+    "ok": true,
+    "tries": 1
+  },
+  "56789b04df91a37c.mp3": {
+    "text": "I'm coming.",
+    "heard": "I'm coming.",
+    "ok": true,
+    "tries": 0
+  },
+  "569ace468d719023.mp3": {
+    "text": "Last Thursday, Vivian walked with her brother along the river.",
+    "heard": "Last Thursday, Vivian walked with her brother along the river.",
+    "ok": true,
+    "tries": 1
+  },
+  "56d83a544463c128.mp3": {
+    "text": "Your project is two weeks late. Tell your manager.",
+    "heard": "Your project is two weeks late. Tell your manager.",
+    "ok": true,
+    "tries": 1
+  },
+  "5716d357308c859a.mp3": {
+    "text": "We arrived early for the party.",
+    "heard": "We arrived early for the party.",
+    "ok": true,
+    "tries": 1
+  },
+  "5722ca03df2c49ca.mp3": {
+    "text": "thigh, sigh, thigh, sigh.",
+    "heard": "Thigh, sigh, thigh, sigh.",
+    "ok": true,
+    "tries": 1
+  },
+  "57b1089384347031.mp3": {
+    "text": "computer",
+    "heard": "Computer.",
+    "ok": true,
+    "tries": 0
+  },
+  "57c6c15bdf6ea922.mp3": {
+    "text": "fill",
+    "heard": "Fill",
+    "ok": true,
+    "tries": 1
+  },
+  "583deaf0921b1ee9.mp3": {
+    "text": "Yes, we should hire one engineer now. We're turning away work, and the hire pays for itself in three months.",
+    "heard": "Yes, we should hire one engineer now. We're turning away work, and the hire pays for itself in three months.",
+    "ok": true,
+    "tries": 1
+  },
+  "58d06e34facd5c72.mp3": {
+    "text": "Option A or option B — which do you prefer?",
+    "heard": "Option A or Option B, which do you prefer?",
+    "ok": true,
+    "tries": 1
+  },
+  "59355f62465ab3e0.mp3": {
+    "text": "bus",
+    "heard": "Bus",
+    "ok": true,
+    "tries": 1
+  },
+  "595e91ed1937dbe3.mp3": {
+    "text": "Here's where we are. We're two weeks behind. The cause is testing. The plan is to add two people, and we'll be back on track by May.",
+    "heard": "Here's where we are: we're two weeks behind. The cause is testing. The plan is to add two people, and we'll be back on track by May.",
+    "ok": true,
+    "tries": 1
+  },
+  "5963888f99d925cc.mp3": {
+    "text": "A colleague disagrees with your plan in a meeting. Respond.",
+    "heard": "A colleague disagrees with your plan in a meeting. Respond.",
+    "ok": true,
+    "tries": 1
+  },
+  "59b573c27abd7179.mp3": {
+    "text": "Is the store open today?",
+    "heard": "Is the store open today?",
+    "ok": true,
+    "tries": 1
+  },
+  "59b7729620937c67.mp3": {
+    "text": "bug",
+    "heard": "bug",
+    "ok": true,
+    "tries": 0
+  },
+  "59d02cf7a761f934.mp3": {
+    "text": "Give me a minute.",
+    "heard": "Give me a minute.",
+    "ok": true,
+    "tries": 0
+  },
+  "59eea25968455dd8.mp3": {
+    "text": "thin",
+    "heard": "Thin",
+    "ok": true,
+    "tries": 0
+  },
+  "5a0b619db7d40366.mp3": {
+    "text": "He fixed the lights and the doors.",
+    "heard": "He fixed the lights and the doors.",
+    "ok": true,
+    "tries": 1
+  },
+  "5a4191270b0cb034.mp3": {
+    "text": "We tested two options. The first was cheaper. The second was faster. We chose speed.",
+    "heard": "We tested two options. The first was cheaper. The second was faster. We chose speed.",
+    "ok": true,
+    "tries": 1
+  },
+  "5a9a01c5ad29c513.mp3": {
+    "text": "faith",
+    "heard": "Faith",
+    "ok": true,
+    "tries": 1
+  },
+  "5af3045dcba90d24.mp3": {
+    "text": "It's kinda cold outside.",
+    "heard": "It's kinda cold outside.",
+    "ok": true,
+    "tries": 0
+  },
+  "5af416617c9d9764.mp3": {
+    "text": "Their dream car is red and very rare.",
+    "heard": "Their dream car is red and very rare.",
+    "ok": true,
+    "tries": 1
+  },
+  "5c1413172b335894.mp3": {
+    "text": "You asked for this meeting — what did you want to talk about?",
+    "heard": "You asked for this meeting. What did you want to talk about?",
+    "ok": true,
+    "tries": 1
+  },
+  "5c485281a4ad0372.mp3": {
+    "text": "Could you put the food in the cooler?",
+    "heard": "Could you put the food in the cooler?",
+    "ok": true,
+    "tries": 0
+  },
+  "5c5d08f6e755f363.mp3": {
+    "text": "net",
+    "heard": "net",
+    "ok": true,
+    "tries": 1
+  },
+  "5cc1e683730e047f.mp3": {
+    "text": "Please record it.",
+    "heard": "Please record it.",
+    "ok": true,
+    "tries": 0
+  },
+  "5cca9ba78dcfc056.mp3": {
+    "text": "lace",
+    "heard": "Lace",
+    "ok": true,
+    "tries": 1
+  },
+  "5cd178acd2d5d70a.mp3": {
+    "text": "opened, open, opened, open.",
+    "heard": "opened, open, opened, open",
+    "ok": true,
+    "tries": 3
+  },
+  "5d69e5a92c0bec66.mp3": {
+    "text": "The weather was very windy.",
+    "heard": "The weather was very windy.",
+    "ok": true,
+    "tries": 1
+  },
+  "5d705afa00adf457.mp3": {
+    "text": "mirror",
+    "heard": "Mirror",
+    "ok": true,
+    "tries": 1
+  },
+  "5dd35547a0b20d39.mp3": {
+    "text": "Let me explain three things, the problem, the fix, and what it costs.",
+    "heard": "Let me explain three things: the problem, the fix, and what it costs.",
+    "ok": true,
+    "tries": 1
+  },
+  "5e0cc75091f68489.mp3": {
+    "text": "bait, wait, bait, wait.",
+    "heard": "bait, wait, bait, wait",
+    "ok": true,
+    "tries": 1
+  },
+  "5e68d578542514c9.mp3": {
+    "text": "robe",
+    "heard": "Robe",
+    "ok": true,
+    "tries": 1
+  },
+  "5ef0c2635e4123fe.mp3": {
+    "text": "When will the report be ready?",
+    "heard": "When will the report be ready?",
+    "ok": true,
+    "tries": 1
+  },
+  "5f69271a90f0244c.mp3": {
+    "text": "Do you like coffee?",
+    "heard": "Do you like coffee?",
+    "ok": true,
+    "tries": 0
+  },
+  "5f97a0131d9df045.mp3": {
+    "text": "thing",
+    "heard": "thing",
+    "ok": true,
+    "tries": 3
+  },
+  "5fa3acbc28a808e8.mp3": {
+    "text": "How did last week go?",
+    "heard": "How did last week go?",
+    "ok": true,
+    "tries": 1
+  },
+  "5fb401591ef68e87.mp3": {
+    "text": "potato",
+    "heard": "potato",
+    "ok": true,
+    "tries": 1
+  },
+  "6028b9d33c1e6fec.mp3": {
+    "text": "photographer",
+    "heard": "Photographer",
+    "ok": true,
+    "tries": 1
+  },
+  "603a36c2ba28e211.mp3": {
+    "text": "Turn right at the third corner.",
+    "heard": "Turn right at the third corner.",
+    "ok": true,
+    "tries": 0
+  },
+  "60c824d52d2c671e.mp3": {
+    "text": "breathing",
+    "heard": "Breathing",
+    "ok": true,
+    "tries": 1
+  },
+  "60e35f9a97ff4b6e.mp3": {
+    "text": "Last week went well: we shipped the new dashboard on time. One risk is open — the data import is slow, and we're fixing it this week.",
+    "heard": "Last week went well. We shipped the new dashboard on time. One risk is open: the data import is slow, and we're fixing it this week.",
+    "ok": true,
+    "tries": 1
+  },
+  "60fb8bcf240bc795.mp3": {
+    "text": "dogs",
+    "heard": "Dogs",
+    "ok": true,
+    "tries": 1
+  },
+  "6161e93f28bfcd19.mp3": {
+    "text": "sandwich",
+    "heard": "Sandwich",
+    "ok": true,
+    "tries": 1
+  },
+  "61f02aed4e8b78dc.mp3": {
+    "text": "I lead the product team. Today, I'll show you what we built, and what comes next.",
+    "heard": "I lead the product team. Today, I'll show you what we built and what comes next.",
+    "ok": true,
+    "tries": 1
+  },
+  "621bf3f3fe8a5246.mp3": {
+    "text": "faces, face, faces, face.",
+    "heard": "faces, face, faces, face",
+    "ok": true,
+    "tries": 1
+  },
+  "6229cfa767776070.mp3": {
+    "text": "ended, end, ended, end.",
+    "heard": "Ended, end, ended, end.",
+    "ok": true,
+    "tries": 2
+  },
+  "62df6f5ccdf333f7.mp3": {
+    "text": "How would you measure whether it's working?",
+    "heard": "How would you measure whether it's working?",
+    "ok": true,
+    "tries": 1
+  },
+  "63159cd82d419183.mp3": {
+    "text": "We missed the target by five percent. The cause was late hiring. We've fixed it, and next month we'll be back on track.",
+    "heard": "We missed the target by 5%. The cause was late hiring. We've fixed it, and next month, we'll be back on track.",
+    "ok": true,
+    "tries": 1
+  },
+  "6317ad0e55a662a8.mp3": {
+    "text": "I like the tin one.",
+    "heard": "I like the tin one.",
+    "ok": true,
+    "tries": 1
+  },
+  "6386d5c5994613fb.mp3": {
+    "text": "read",
+    "heard": "Read.",
+    "ok": true,
+    "tries": 1
+  },
+  "639b428e00e6a9b3.mp3": {
+    "text": "They think the theater is over there.",
+    "heard": "They think the theater is over there.",
+    "ok": true,
+    "tries": 1
+  },
+  "63fe30f2aa62008b.mp3": {
+    "text": "rush, lush, rush, lush.",
+    "heard": "Rush, lush, rush, lush.",
+    "ok": true,
+    "tries": 1
+  },
+  "64ca078fb48a95df.mp3": {
+    "text": "feel",
+    "heard": "Feel",
+    "ok": true,
+    "tries": 1
+  },
+  "657ae7f8bada8a18.mp3": {
+    "text": "sing",
+    "heard": "Sing",
+    "ok": true,
+    "tries": 1
+  },
+  "657e0a9d0ad2edcd.mp3": {
+    "text": "road",
+    "heard": "Road",
+    "ok": true,
+    "tries": 0
+  },
+  "65b827b65cf477f4.mp3": {
+    "text": "theme, seem, theme, seem.",
+    "heard": "Theme, seam, theme, seam",
+    "ok": true,
+    "tries": 1
+  },
+  "65b912b824d73eac.mp3": {
+    "text": "Explain one number that matters in your work, and why.",
+    "heard": "Explain one number that matters in your work, and why.",
+    "ok": true,
+    "tries": 1
+  },
+  "65e9b7bb1928fa91.mp3": {
+    "text": "bags",
+    "heard": "Bags",
+    "ok": true,
+    "tries": 1
+  },
+  "65f89943704047d5.mp3": {
+    "text": "pull",
+    "heard": "Pull",
+    "ok": true,
+    "tries": 1
+  },
+  "660ff7237f6e03b3.mp3": {
+    "text": "hands",
+    "heard": "hands",
+    "ok": true,
+    "tries": 1
+  },
+  "66a97bfe96c01497.mp3": {
+    "text": "this",
+    "heard": "This",
+    "ok": true,
+    "tries": 5
+  },
+  "66c888e6c4c22ac8.mp3": {
+    "text": "Both of them are over there.",
+    "heard": "Both of them are over there.",
+    "ok": true,
+    "tries": 0
+  },
+  "66e3d523b26f8fdc.mp3": {
+    "text": "add, odd, add, odd.",
+    "heard": "Add, odd, add, odd",
+    "ok": true,
+    "tries": 1
+  },
+  "67054f3a437ee1f7.mp3": {
+    "text": "What would you change about how your team runs meetings? 20 seconds.",
+    "heard": "What would you change about how your team runs meetings? 20 seconds.",
+    "ok": true,
+    "tries": 1
+  },
+  "673e9bb7bb254062.mp3": {
+    "text": "bent",
+    "heard": "Bent",
+    "ok": true,
+    "tries": 1
+  },
+  "6759075f7ee276eb.mp3": {
+    "text": "man, men, man, men.",
+    "heard": "Man, men, man, men",
+    "ok": true,
+    "tries": 1
+  },
+  "675bce06e5ff1c02.mp3": {
+    "text": "socks, sock, socks, sock.",
+    "heard": "socks, sock, socks, sock",
+    "ok": true,
+    "tries": 4
+  },
+  "680d4190ee9c722a.mp3": {
+    "text": "I'd cut every meeting to twenty-five minutes with a written agenda. We'd decide faster and get our afternoons back.",
+    "heard": "I'd cut every meeting to 25 minutes with a written agenda. We'd decide faster and get our afternoons back.",
+    "ok": true,
+    "tries": 0
+  },
+  "6852de78f1baaac6.mp3": {
+    "text": "south",
+    "heard": "South",
+    "ok": true,
+    "tries": 2
+  },
+  "688b1e527f730b1c.mp3": {
+    "text": "How have you been preparing for the exam?",
+    "heard": "How have you been preparing for the exam?",
+    "ok": true,
+    "tries": 1
+  },
+  "68eaa1c977347fbb.mp3": {
+    "text": "The answer is yes, but only if, we can hire two people first.",
+    "heard": "The answer is yes, but only if we can hire two people first.",
+    "ok": true,
+    "tries": 1
+  },
+  "68f576b0e1010fec.mp3": {
+    "text": "When will we know the new date for sure?",
+    "heard": "When will we know the new date for sure?",
+    "ok": true,
+    "tries": 1
+  },
+  "691d5a4699ca3fcc.mp3": {
+    "text": "shoe",
+    "heard": "Shoe",
+    "ok": true,
+    "tries": 1
+  },
+  "6926a548c9d81ff5.mp3": {
+    "text": "When does the train leave?",
+    "heard": "When does the train leave?",
+    "ok": true,
+    "tries": 1
+  },
+  "692b07ed0cb3da98.mp3": {
+    "text": "“Why should we trust your numbers?”",
+    "heard": "Why should we trust your numbers?",
+    "ok": true,
+    "tries": 1
+  },
+  "69379f1e4668c9e1.mp3": {
+    "text": "full",
+    "heard": "Full",
+    "ok": true,
+    "tries": 3
+  },
+  "698bc956fcdf207f.mp3": {
+    "text": "ant",
+    "heard": "ant",
+    "ok": true,
+    "tries": 1
+  },
+  "6a4f47adbae4bccc.mp3": {
+    "text": "The decision is made. We start on Monday. I'll lead it.",
+    "heard": "The decision is made. We start on Monday. I'll lead it.",
+    "ok": true,
+    "tries": 1
+  },
+  "6aeb9088472abc14.mp3": {
+    "text": "walked",
+    "heard": "walked",
+    "ok": true,
+    "tries": 0
+  },
+  "6af933611fb20561.mp3": {
+    "text": "soothe",
+    "heard": " soothe",
+    "ok": true,
+    "tries": 1
+  },
+  "6b01430cf2a78619.mp3": {
+    "text": "glass",
+    "heard": "glass",
+    "ok": true,
+    "tries": 1
+  },
+  "6b033649bd528841.mp3": {
+    "text": "odd, add, odd, add.",
+    "heard": "Odd, add, odd, add.",
+    "ok": true,
+    "tries": 1
+  },
+  "6b5048e711d2345c.mp3": {
+    "text": "crash",
+    "heard": "Crash.",
+    "ok": true,
+    "tries": 1
+  },
+  "6b9de5e701367e94.mp3": {
+    "text": "wow, vow, wow, vow.",
+    "heard": "Wow, vow, wow, vow.",
+    "ok": true,
+    "tries": 1
+  },
+  "6bc51ff9b11e96ce.mp3": {
+    "text": "Tell a client their request will take two extra weeks.",
+    "heard": "Tell a client their request will take two extra weeks.",
+    "ok": true,
+    "tries": 1
+  },
+  "6be19b742bd4537e.mp3": {
+    "text": "Big vans and white vests.",
+    "heard": "big vans and white vests.",
+    "ok": true,
+    "tries": 1
+  },
+  "6c585ea90f1f4b90.mp3": {
+    "text": "Did you finish the report?",
+    "heard": "Did you finish the report?",
+    "ok": true,
+    "tries": 0
+  },
+  "6ccacf8cd34791a2.mp3": {
+    "text": "sad",
+    "heard": "sad",
+    "ok": true,
+    "tries": 1
+  },
+  "6ccafab3fb0f37f7.mp3": {
+    "text": "canal",
+    "heard": "Canal",
+    "ok": true,
+    "tries": 1
+  },
+  "6d2cef425ed9190f.mp3": {
+    "text": "I need to take this to my boss. What should I tell her?",
+    "heard": "I need to take this to my boss. What should I tell her?",
+    "ok": true,
+    "tries": 1
+  },
+  "6d62901ea50eaede.mp3": {
+    "text": "Pitch a new way of working that would save your team time.",
+    "heard": "Pitch a new way of working that would save your team time.",
+    "ok": true,
+    "tries": 1
+  },
+  "6d6d07bfcda65905.mp3": {
+    "text": "hog",
+    "heard": "hog",
+    "ok": true,
+    "tries": 1
+  },
+  "6d6fed2f629b4055.mp3": {
+    "text": "wine",
+    "heard": "wine",
+    "ok": true,
+    "tries": 0
+  },
+  "6d87fe1bab1e1bf1.mp3": {
+    "text": "tap",
+    "heard": "Tap.",
+    "ok": true,
+    "tries": 1
+  },
+  "6d894ea2c52be5ba.mp3": {
+    "text": "dove, dub, dove, dub.",
+    "heard": "dove, dub, dove, dub",
+    "ok": true,
+    "tries": 1
+  },
+  "6d9005a4455f36bc.mp3": {
+    "text": "I have twelve video calls.",
+    "heard": "I have twelve video calls.",
+    "ok": true,
+    "tries": 1
+  },
+  "6dcbe495f3c7ba86.mp3": {
+    "text": "day",
+    "heard": "day",
+    "ok": true,
+    "tries": 2
+  },
+  "6e6f0cf1d52aff5b.mp3": {
+    "text": "Luke",
+    "heard": "Luke",
+    "ok": true,
+    "tries": 1
+  },
+  "6ece169b5c8b715e.mp3": {
+    "text": "bell",
+    "heard": "Bell.",
+    "ok": true,
+    "tries": 1
+  },
+  "6ee4463bbe8efe83.mp3": {
+    "text": "car",
+    "heard": "car",
+    "ok": true,
+    "tries": 1
+  },
+  "6f271aa41d6e6ae3.mp3": {
+    "text": "luck",
+    "heard": "luck",
+    "ok": true,
+    "tries": 0
+  },
+  "6f30e511cef4b4a6.mp3": {
+    "text": "hum",
+    "heard": "Hum",
+    "ok": true,
+    "tries": 1
+  },
+  "6f5e17f1064b6dad.mp3": {
+    "text": "Where is the nearest bank?",
+    "heard": "Where is the nearest bank?",
+    "ok": true,
+    "tries": 1
+  },
+  "701577b6b275dc35.mp3": {
+    "text": "man",
+    "heard": "man",
+    "ok": true,
+    "tries": 1
+  },
+  "702247a7edd1b324.mp3": {
+    "text": "blue",
+    "heard": "Blue",
+    "ok": true,
+    "tries": 1
+  },
+  "703cbbfad0874a2e.mp3": {
+    "text": "They could try, but they'd be two years behind. We own the relationships with four hundred clinics, and our data gets better with every booking. Big companies build for big hospitals, not small clinics.",
+    "heard": "They could try, but they'd be two years behind. We own the relationships with 400 clinics, and our data gets better with every booking. Big companies build for big hospitals, not small clinics.",
+    "ok": true,
+    "tries": 0
+  },
+  "7081a3babb3d7f5b.mp3": {
+    "text": "I'm a product manager who ships. In two years I launched four features that doubled weekly users. I want to do that for a company that helps people stay healthy.",
+    "heard": "I'm a product manager who ships. In two years, I launched four features that doubled weekly users. I want to do that for a company that helps people stay healthy.",
+    "ok": true,
+    "tries": 1
+  },
+  "709ef9cd433e2bcc.mp3": {
+    "text": "curve",
+    "heard": "curve",
+    "ok": true,
+    "tries": 1
+  },
+  "712792b89b4d358d.mp3": {
+    "text": "hats",
+    "heard": "hats",
+    "ok": true,
+    "tries": 1
+  },
+  "714aa0b206975347.mp3": {
+    "text": "Will these little kids eat the cheese they keep?",
+    "heard": "Will these little kids eat the cheese they keep?",
+    "ok": true,
+    "tries": 1
+  },
+  "71d7df34eec9f7f6.mp3": {
+    "text": "viper",
+    "heard": "Viper",
+    "ok": true,
+    "tries": 1
+  },
+  "71dfbab002b3381a.mp3": {
+    "text": "vet",
+    "heard": "Vet",
+    "ok": true,
+    "tries": 0
+  },
+  "71ec6c5966788b3c.mp3": {
+    "text": "What would you do with an extra hour every day?",
+    "heard": "What would you do with an extra hour every day?",
+    "ok": true,
+    "tries": 1
+  },
+  "720ca00f29add7d9.mp3": {
+    "text": "First, we listen to customers, then we build, then we measure.",
+    "heard": "First, we listen to customers, then we build, then we measure.",
+    "ok": true,
+    "tries": 1
+  },
+  "72217643e5f0306f.mp3": {
+    "text": "friends",
+    "heard": "Friends.",
+    "ok": true,
+    "tries": 1
+  },
+  "722a9c95d2b7a1ba.mp3": {
+    "text": "animal",
+    "heard": "animal",
+    "ok": true,
+    "tries": 1
+  },
+  "723f0780c026149e.mp3": {
+    "text": "key",
+    "heard": "key",
+    "ok": true,
+    "tries": 2
+  },
+  "72804dc031147e59.mp3": {
+    "text": "Who's your customer, exactly?",
+    "heard": "Who's your customer, exactly?",
+    "ok": true,
+    "tries": 1
+  },
+  "72862541e78d111a.mp3": {
+    "text": "Is it going to rain today?",
+    "heard": "Is it going to rain today?",
+    "ok": true,
+    "tries": 1
+  },
+  "72e922e5cfbf0a12.mp3": {
+    "text": "very",
+    "heard": "very",
+    "ok": true,
+    "tries": 0
+  },
+  "7352de6caaf82cc5.mp3": {
+    "text": "It's a little bit better.",
+    "heard": "It's a little bit better.",
+    "ok": true,
+    "tries": 0
+  },
+  "735cee514bd4ce32.mp3": {
+    "text": "Do you live near here?",
+    "heard": "Do you live near here?",
+    "ok": true,
+    "tries": 1
+  },
+  "73d20e60bee6bb15.mp3": {
+    "text": "vine",
+    "heard": "Vine",
+    "ok": true,
+    "tries": 0
+  },
+  "73e73263c4935efa.mp3": {
+    "text": "enter",
+    "heard": "Enter.",
+    "ok": true,
+    "tries": 1
+  },
+  "7432f665aa6bbe4b.mp3": {
+    "text": "vest",
+    "heard": "Vest",
+    "ok": true,
+    "tries": 0
+  },
+  "74585c66ff322069.mp3": {
+    "text": "arrive",
+    "heard": "Arrive",
+    "ok": true,
+    "tries": 0
+  },
+  "74e1740aba0172a0.mp3": {
+    "text": "What's the one thing you need from me?",
+    "heard": "What's the one thing you need from me?",
+    "ok": true,
+    "tries": 1
+  },
+  "74f7a290333c07ee.mp3": {
+    "text": "crowd",
+    "heard": "crowd",
+    "ok": true,
+    "tries": 0
+  },
+  "752553caf39cfd48.mp3": {
+    "text": "Please sit in this seat.",
+    "heard": "Please sit in this seat.",
+    "ok": true,
+    "tries": 0
+  },
+  "7569dc52e6415362.mp3": {
+    "text": "Hey, I don't think we've met — are you new around here?",
+    "heard": "Hey, I don't think we've met. Are you new around here?",
+    "ok": true,
+    "tries": 1
+  },
+  "7584ad5d3733f569.mp3": {
+    "text": "set",
+    "heard": "Set.",
+    "ok": true,
+    "tries": 1
+  },
+  "75c84b5d92639a34.mp3": {
+    "text": "looked",
+    "heard": "Looked",
+    "ok": true,
+    "tries": 1
+  },
+  "75d93b95f785c991.mp3": {
+    "text": "suit",
+    "heard": "suit",
+    "ok": true,
+    "tries": 1
+  },
+  "766a52331ceb50ae.mp3": {
+    "text": "water",
+    "heard": "water",
+    "ok": true,
+    "tries": 0
+  },
+  "76e5dc147ddf6263.mp3": {
+    "text": "It's an important economic decision.",
+    "heard": "It's an important economic decision.",
+    "ok": true,
+    "tries": 0
+  },
+  "776eddf58c6167c6.mp3": {
+    "text": "Your growth looks slow. Why should I believe it speeds up?",
+    "heard": "Your growth looks slow. Why should I believe it speeds up?",
+    "ok": true,
+    "tries": 1
+  },
+  "7863a615d509ee45.mp3": {
+    "text": "Both of these are worth it.",
+    "heard": "Both of these are worth it.",
+    "ok": true,
+    "tries": 1
+  },
+  "78ac7708fa63140a.mp3": {
+    "text": "called",
+    "heard": "called.",
+    "ok": true,
+    "tries": 1
+  },
+  "78c4e207c85172d0.mp3": {
+    "text": "What time is it?",
+    "heard": "What time is it?",
+    "ok": true,
+    "tries": 0
+  },
+  "794fdec4ec24aad3.mp3": {
+    "text": "torn",
+    "heard": " torn",
+    "ok": true,
+    "tries": 1
+  },
+  "7954c83a676d06ba.mp3": {
+    "text": "calendar",
+    "heard": "Calendar",
+    "ok": true,
+    "tries": 1
+  },
+  "79cef39252211ac0.mp3": {
+    "text": "way, bay, way, bay.",
+    "heard": "Way, bay, way, bay.",
+    "ok": true,
+    "tries": 1
+  },
+  "79d8405d26997b77.mp3": {
+    "text": "away",
+    "heard": "Away",
+    "ok": true,
+    "tries": 1
+  },
+  "7a268c4f074396f0.mp3": {
+    "text": "Who do you think would benefit most from this?",
+    "heard": "Who do you think would benefit most from this?",
+    "ok": true,
+    "tries": 1
+  },
+  "7a61b29c21585833.mp3": {
+    "text": "I'll be honest: I've seen ten companies like yours this month. Why are you different?",
+    "heard": "I'll be honest, I've seen 10 companies like yours this month. Why are you different?",
+    "ok": true,
+    "tries": 1
+  },
+  "7a7d23b60f88bb9d.mp3": {
+    "text": "rained",
+    "heard": "rained",
+    "ok": true,
+    "tries": 2
+  },
+  "7a9e7b72b139acd2.mp3": {
+    "text": "Let's get started with the first item on the agenda.",
+    "heard": "Let's get started with the first item on the agenda.",
+    "ok": true,
+    "tries": 0
+  },
+  "7aa7ee1c23925446.mp3": {
+    "text": "talked",
+    "heard": "Talked",
+    "ok": true,
+    "tries": 1
+  },
+  "7ab1b9b5e70f5cbf.mp3": {
+    "text": "I need a cap of coffee.",
+    "heard": "I need a cap of coffee.",
+    "ok": true,
+    "tries": 1
+  },
+  "7b3e6d0facdf1fa8.mp3": {
+    "text": "odd",
+    "heard": "Odd.",
+    "ok": true,
+    "tries": 1
+  },
+  "7b6284303dcedce5.mp3": {
+    "text": "way",
+    "heard": "way.",
+    "ok": true,
+    "tries": 1
+  },
+  "7ba54d4241e71414.mp3": {
+    "text": "oven",
+    "heard": "oven",
+    "ok": true,
+    "tries": 1
+  },
+  "7bafd10012afda0e.mp3": {
+    "text": "We need a decision by Friday.",
+    "heard": "We need a decision by Friday.",
+    "ok": true,
+    "tries": 1
+  },
+  "7bc1a44c1a2582db.mp3": {
+    "text": "sink",
+    "heard": "sink",
+    "ok": true,
+    "tries": 0
+  },
+  "7c14a466f11c7cfc.mp3": {
+    "text": "Summarize your last project in three sentences.",
+    "heard": "Summarize your last project in three sentences.",
+    "ok": true,
+    "tries": 1
+  },
+  "7c4853d0b77ed350.mp3": {
+    "text": "The kids washed the dishes.",
+    "heard": "The kids washed the dishes.",
+    "ok": true,
+    "tries": 0
+  },
+  "7ce8a23a9402c456.mp3": {
+    "text": "Would you like a room with a view of the city?",
+    "heard": "Would you like a room with a view of the city?",
+    "ok": true,
+    "tries": 1
+  },
+  "7d42069a007db614.mp3": {
+    "text": "each, itch, each, itch.",
+    "heard": "each itch, each itch.",
+    "ok": true,
+    "tries": 1
+  },
+  "7d5b7e485c5a89c7.mp3": {
+    "text": "What if we signed for two years instead of one?",
+    "heard": "What if we signed for two years instead of one?",
+    "ok": true,
+    "tries": 1
+  },
+  "7ddb41eb44be67de.mp3": {
+    "text": "What topic are you thinking about for your project?",
+    "heard": "What topic are you thinking about for your project?",
+    "ok": true,
+    "tries": 1
+  },
+  "7e5b3b4446da3407.mp3": {
+    "text": "race, lace, race, lace.",
+    "heard": "Race, lace, race, lace.",
+    "ok": true,
+    "tries": 1
+  },
+  "7e7250abf01f14b9.mp3": {
+    "text": "Stop the clock at ten.",
+    "heard": "Stop the clock at 10.",
+    "ok": true,
+    "tries": 0
+  },
+  "7e92ee7d4ca918bf.mp3": {
+    "text": "We're launching in March.",
+    "heard": "We're launching in March.",
+    "ok": true,
+    "tries": 1
+  },
+  "7e9999f217861b33.mp3": {
+    "text": "What would you do with the money you're raising?",
+    "heard": "What would you do with the money you're raising?",
+    "ok": true,
+    "tries": 1
+  },
+  "7ead943501a87b48.mp3": {
+    "text": "glow",
+    "heard": "glow",
+    "ok": true,
+    "tries": 1
+  },
+  "7efa591477238789.mp3": {
+    "text": "ox",
+    "heard": "Ox.",
+    "ok": true,
+    "tries": 1
+  },
+  "7f2734a3bd556751.mp3": {
+    "text": "Where did you buy those shoes?",
+    "heard": "Where did you buy those shoes?",
+    "ok": true,
+    "tries": 1
+  },
+  "7f95f2cdcd44df7f.mp3": {
+    "text": "They thought about it the whole month.",
+    "heard": "They thought about it the whole month.",
+    "ok": true,
+    "tries": 0
+  },
+  "7fbce2b5be6ecf5b.mp3": {
+    "text": "lack",
+    "heard": "Lack",
+    "ok": true,
+    "tries": 1
+  },
+  "801c0744326a447d.mp3": {
+    "text": "How do you make money?",
+    "heard": "How do you make money?",
+    "ok": true,
+    "tries": 1
+  },
+  "8117e6d662e06e0f.mp3": {
+    "text": "A really rare rainbow appeared after the storm.",
+    "heard": "A really rare rainbow appeared after the storm.",
+    "ok": true,
+    "tries": 1
+  },
+  "81270e7f14703ae2.mp3": {
+    "text": "The problem is simple. Clinics lose money on empty appointments. We fill those appointments.",
+    "heard": "The problem is simple: clinics lose money on empty appointments. We fill those appointments.",
+    "ok": true,
+    "tries": 1
+  },
+  "817ef317ae70a236.mp3": {
+    "text": "tree",
+    "heard": "tree",
+    "ok": true,
+    "tries": 0
+  },
+  "817f37b41af840e4.mp3": {
+    "text": "rush",
+    "heard": "rush",
+    "ok": true,
+    "tries": 1
+  },
+  "81a2ffcdf13335fd.mp3": {
+    "text": "Hi, I'd like a medium latte with oat milk, please.",
+    "heard": "Hi, I'd like a medium latte with oat milk, please.",
+    "ok": true,
+    "tries": 0
+  },
+  "81edf868ef4f408c.mp3": {
+    "text": "What are you up to?",
+    "heard": "What are you up to?",
+    "ok": true,
+    "tries": 0
+  },
+  "8289d6c0b0c6ab69.mp3": {
+    "text": "sugar",
+    "heard": "sugar",
+    "ok": true,
+    "tries": 1
+  },
+  "82a7402d0a916c62.mp3": {
+    "text": "She broke the record.",
+    "heard": "She broke the record.",
+    "ok": true,
+    "tries": 0
+  },
+  "82f516bad3df1bd7.mp3": {
+    "text": "base, vase, base, vase.",
+    "heard": "base, vase, base, vase",
+    "ok": true,
+    "tries": 1
+  },
+  "8363fda9de435b6a.mp3": {
+    "text": "Check it out.",
+    "heard": "Check it out!",
+    "ok": true,
+    "tries": 1
+  },
+  "840d62f4b6c2cc90.mp3": {
+    "text": "plates, plate, plates, plate.",
+    "heard": "Plates, plate, plates, plate.",
+    "ok": true,
+    "tries": 1
+  },
+  "84a4771e8a75e5eb.mp3": {
+    "text": "fresh",
+    "heard": "Fresh",
+    "ok": true,
+    "tries": 1
+  },
+  "85224147f461e90d.mp3": {
+    "text": "original",
+    "heard": "Original",
+    "ok": true,
+    "tries": 1
+  },
+  "853cbc8413a3add8.mp3": {
+    "text": "I will visit the village in November.",
+    "heard": "I will visit the village in November.",
+    "ok": true,
+    "tries": 0
+  },
+  "8542a6d2c565f0c2.mp3": {
+    "text": "Why are you the right person to build this?",
+    "heard": "Why are you the right person to build this?",
+    "ok": true,
+    "tries": 1
+  },
+  "85897a34c120161d.mp3": {
+    "text": "bolt",
+    "heard": "bolt",
+    "ok": true,
+    "tries": 1
+  },
+  "867090578166378a.mp3": {
+    "text": "plate",
+    "heard": "plate",
+    "ok": true,
+    "tries": 1
+  },
+  "86fd0d0c2632c965.mp3": {
+    "text": "edge",
+    "heard": "Edge",
+    "ok": true,
+    "tries": 1
+  },
+  "873eeb3c7f8c51d6.mp3": {
+    "text": "Park the car in the yard.",
+    "heard": "Park the car in the yard.",
+    "ok": true,
+    "tries": 0
+  },
+  "874a47fc526a6099.mp3": {
+    "text": "chairs, chair, chairs, chair.",
+    "heard": "chairs, chair, chairs, chair",
+    "ok": true,
+    "tries": 1
+  },
+  "8772facd5483a90c.mp3": {
+    "text": "Seven violins played very well.",
+    "heard": "Seven violins played very well.",
+    "ok": true,
+    "tries": 0
+  },
+  "8785f7e324b3bf84.mp3": {
+    "text": "lead",
+    "heard": "lead",
+    "ok": true,
+    "tries": 1
+  },
+  "8820acd436e2a173.mp3": {
+    "text": "What didn't go to plan?",
+    "heard": "What didn't go to plan.",
+    "ok": true,
+    "tries": 1
+  },
+  "882abbdcf740cd44.mp3": {
+    "text": "sock, sack, sock, sack.",
+    "heard": "sock, sack, sock, sack",
+    "ok": true,
+    "tries": 1
+  },
+  "88d007f2cb6db8c5.mp3": {
+    "text": "rip, lip, rip, lip.",
+    "heard": "rip, lip, rip, lip",
+    "ok": true,
+    "tries": 2
+  },
+  "8a7a375b972ba0fc.mp3": {
+    "text": "Can you record this for me?",
+    "heard": "Can you record this for me?",
+    "ok": true,
+    "tries": 0
+  },
+  "8aa67122c1739424.mp3": {
+    "text": "technology",
+    "heard": "Technology",
+    "ok": true,
+    "tries": 1
+  },
+  "8b52e88103e336a6.mp3": {
+    "text": "My brother works for a car rental company.",
+    "heard": "My brother works for a car rental company.",
+    "ok": true,
+    "tries": 0
+  },
+  "8b57cdaa219e9221.mp3": {
+    "text": "Why is the report late?",
+    "heard": "Why is the report late?",
+    "ok": true,
+    "tries": 1
+  },
+  "8b7db04bdfa0176e.mp3": {
+    "text": "How do you handle disagreements with a colleague?",
+    "heard": "How do you handle disagreements with a colleague?",
+    "ok": true,
+    "tries": 1
+  },
+  "8bd11c079f7e2793.mp3": {
+    "text": "opinion",
+    "heard": "Opinion",
+    "ok": true,
+    "tries": 2
+  },
+  "8c11aab373a3bd3d.mp3": {
+    "text": "wait",
+    "heard": "Wait.",
+    "ok": true,
+    "tries": 1
+  },
+  "8c5fee2cef5575a5.mp3": {
+    "text": "What happens if a big company builds the same thing?",
+    "heard": "What happens if a big company builds the same thing?",
+    "ok": true,
+    "tries": 1
+  },
+  "8c60a9d04753c8b2.mp3": {
+    "text": "Describe a meal you love and how it's made.",
+    "heard": "Describe a meal you love and how it's made.",
+    "ok": true,
+    "tries": 1
+  },
+  "8c97441b23896be1.mp3": {
+    "text": "Sorry, could you say that one more time?",
+    "heard": "Sorry, could you say that one more time?",
+    "ok": true,
+    "tries": 0
+  },
+  "8cb7644c06468cdf.mp3": {
+    "text": "This quarter, we focus on one thing, speed.",
+    "heard": "This quarter, we focus on one thing: speed.",
+    "ok": true,
+    "tries": 1
+  },
+  "8d5c6f200f59f0bc.mp3": {
+    "text": "Can you send it today?",
+    "heard": "Can you send it today?",
+    "ok": true,
+    "tries": 1
+  },
+  "8d767128517d59aa.mp3": {
+    "text": "easy",
+    "heard": "Easy.",
+    "ok": true,
+    "tries": 1
+  },
+  "8d86686e051fb12a.mp3": {
+    "text": "Thank you, that was so thoughtful.",
+    "heard": "Thank you. That was so thoughtful.",
+    "ok": true,
+    "tries": 0
+  },
+  "8d94aa28bb007b80.mp3": {
+    "text": "Why is the train late?",
+    "heard": "Why is the train late?",
+    "ok": true,
+    "tries": 1
+  },
+  "8d9eb509df10c511.mp3": {
+    "text": "apple",
+    "heard": "Apple",
+    "ok": true,
+    "tries": 1
+  },
+  "8de36074a987994a.mp3": {
+    "text": "Thanks for the update. A lot of us are wondering — where do you see the company a year from now?",
+    "heard": "Thanks for the update. A lot of us are wondering, where do you see the company a year from now?",
+    "ok": true,
+    "tries": 1
+  },
+  "8dea2d3edf90bfcc.mp3": {
+    "text": "And if we went to another company instead?",
+    "heard": "And if we went to another company instead?",
+    "ok": true,
+    "tries": 1
+  },
+  "8e0c2d3dbbcd423f.mp3": {
+    "text": "Is this seat taken?",
+    "heard": "Is this seat taken?",
+    "ok": true,
+    "tries": 1
+  },
+  "8e459b29f18e859a.mp3": {
+    "text": "Last month we signed four new clients. This month we want six. Here's how we get there.",
+    "heard": "Last month, we signed four new clients. This month, we want six. Here's how we get there.",
+    "ok": true,
+    "tries": 1
+  },
+  "8eaa12d5b8124796.mp3": {
+    "text": "thirst, first, thirst, first.",
+    "heard": "Thirst, first, thirst, first.",
+    "ok": true,
+    "tries": 1
+  },
+  "8ee126f8671ddf29.mp3": {
+    "text": "row",
+    "heard": "Row.",
+    "ok": true,
+    "tries": 1
+  },
+  "8fa1168888a118b9.mp3": {
+    "text": "Last year, we had three customers. Today, we have three hundred. Next year, we'll have three thousand.",
+    "heard": "Last year, we had three customers. Today, we have three hundred. Next year, we'll have three thousand.",
+    "ok": true,
+    "tries": 2
+  },
+  "8fb82e7c38514376.mp3": {
+    "text": "vary",
+    "heard": "vary.",
+    "ok": true,
+    "tries": 2
+  },
+  "8fe4306d15064ef7.mp3": {
+    "text": "Who is coming to the party?",
+    "heard": "Who is coming to the party?",
+    "ok": true,
+    "tries": 1
+  },
+  "912926af3780da4c.mp3": {
+    "text": "Should we keep the weekly team meeting?",
+    "heard": "Should we keep the weekly team meeting?",
+    "ok": true,
+    "tries": 1
+  },
+  "9201a325f2ba22e9.mp3": {
+    "text": "She asked about the tasks we finished.",
+    "heard": "She asked about the tasks we finished.",
+    "ok": true,
+    "tries": 1
+  },
+  "9217bd17f390fa39.mp3": {
+    "text": "cars, car, cars, car.",
+    "heard": "Cars, car, cars, car.",
+    "ok": true,
+    "tries": 1
+  },
+  "9237ac791d12de38.mp3": {
+    "text": "Costs rose eight percent. Here's why.",
+    "heard": "Costs rose 8%. Here's why.",
+    "ok": true,
+    "tries": 0
+  },
+  "92515d34d3320bea.mp3": {
+    "text": "Don't you like it?",
+    "heard": "Don't you like it?",
+    "ok": true,
+    "tries": 0
+  },
+  "92bf9b0378629011.mp3": {
+    "text": "mouth",
+    "heard": "mouth",
+    "ok": true,
+    "tries": 0
+  },
+  "9305399b93a82cc4.mp3": {
+    "text": "hat",
+    "heard": "hat",
+    "ok": true,
+    "tries": 1
+  },
+  "9364bbf7e461f6e8.mp3": {
+    "text": "What's the one number that shows this is working?",
+    "heard": "What's the one number that shows this is working?",
+    "ok": true,
+    "tries": 1
+  },
+  "944ba051b1ff5b15.mp3": {
+    "text": "Is there anything else you need?",
+    "heard": "Is there anything else you need?",
+    "ok": true,
+    "tries": 1
+  },
+  "945d0596b48ee039.mp3": {
+    "text": "We should offer a yearly plan. Customers keep asking for it, and it would bring cash in up front. Can I have two weeks to test it with ten customers?",
+    "heard": "We should offer a yearly plan. Customers keep asking for it, and it would bring cash in up front. Can I have two weeks to test it with 10 customers?",
+    "ok": true,
+    "tries": 1
+  },
+  "946bfcbf0dcaeb7b.mp3": {
+    "text": "those",
+    "heard": "Those",
+    "ok": true,
+    "tries": 1
+  },
+  "94bb1acc22b8aef7.mp3": {
+    "text": "Tell me about a trip you'd like to take one day.",
+    "heard": "Tell me about a trip you'd like to take one day.",
+    "ok": true,
+    "tries": 1
+  },
+  "94bc1132d3c9e8da.mp3": {
+    "text": "This team will meet in the big room.",
+    "heard": "This team will meet in the big room.",
+    "ok": true,
+    "tries": 1
+  },
+  "94f3ec691afa5193.mp3": {
+    "text": "men",
+    "heard": "Men",
+    "ok": true,
+    "tries": 1
+  },
+  "95cbc21477d452a0.mp3": {
+    "text": "The load was long.",
+    "heard": "The load was long.",
+    "ok": true,
+    "tries": 1
+  },
+  "95eac47d1f498368.mp3": {
+    "text": "face",
+    "heard": "Face",
+    "ok": true,
+    "tries": 1
+  },
+  "95fa90f5fcbe1e48.mp3": {
+    "text": "Let's start with the headline. How was the quarter?",
+    "heard": "Let's start with the headline. How was the quarter?",
+    "ok": true,
+    "tries": 1
+  },
+  "9668c1ec9f76aefe.mp3": {
+    "text": "Describe your morning routine, with no “um” or “uh”. Pause silently instead.",
+    "heard": "Describe your morning routine with no um or uh. Pause silently instead.",
+    "ok": true,
+    "tries": 1
+  },
+  "966e59d11e76b6de.mp3": {
+    "text": "but",
+    "heard": "but",
+    "ok": true,
+    "tries": 1
+  },
+  "96d7a7d13eceec4f.mp3": {
+    "text": "What's the biggest risk to this business?",
+    "heard": "What's the biggest risk to this business?",
+    "ok": true,
+    "tries": 1
+  },
+  "96f78e8df7b0b7ff.mp3": {
+    "text": "painted",
+    "heard": "Painted",
+    "ok": true,
+    "tries": 1
+  },
+  "97b7c0780e1953b9.mp3": {
+    "text": "sat, set, sat, set.",
+    "heard": "sat, set, sat, set",
+    "ok": true,
+    "tries": 1
+  },
+  "97dc5fc28a6844ab.mp3": {
+    "text": "It was a pretty long day at work.",
+    "heard": "It was a pretty long day at work.",
+    "ok": true,
+    "tries": 0
+  },
+  "98ef9c00be586754.mp3": {
+    "text": "duck",
+    "heard": "Duck",
+    "ok": true,
+    "tries": 1
+  },
+  "995dcdd9b7a62984.mp3": {
+    "text": "Hi there, what brings you in today?",
+    "heard": "Hi there, what brings you in today?",
+    "ok": true,
+    "tries": 1
+  },
+  "99f55804c3be3cbd.mp3": {
+    "text": "We lost our biggest client today. They chose a cheaper option. That's twenty percent of our revenue, and here's the plan: we pause hiring, and we focus sales on the six clients most like them.",
+    "heard": "We lost our biggest client today. They chose a cheaper option. That's 20% of our revenue. And here's the plan: we pause hiring and we focus sales on the six clients most like them.",
+    "ok": true,
+    "tries": 0
+  },
+  "9a15cc04f367b68a.mp3": {
+    "text": "sack",
+    "heard": "Sack",
+    "ok": true,
+    "tries": 1
+  },
+  "9a84ac8765ad7b4a.mp3": {
+    "text": "We went west in a van.",
+    "heard": "We went west in a van.",
+    "ok": true,
+    "tries": 0
+  },
+  "9a87a294d9668349.mp3": {
+    "text": "voice",
+    "heard": "Voice",
+    "ok": true,
+    "tries": 1
+  },
+  "9ae1dec29486f8b7.mp3": {
+    "text": "never",
+    "heard": "Never.",
+    "ok": true,
+    "tries": 1
+  },
+  "9afd0ac1766cc066.mp3": {
+    "text": "hospital",
+    "heard": "hospital",
+    "ok": true,
+    "tries": 1
+  },
+  "9b5202b5d459b83a.mp3": {
+    "text": "Open a meeting: say why everyone is here and what you'll decide.",
+    "heard": "Open a meeting, say why everyone is here, and what you'll decide.",
+    "ok": true,
+    "tries": 1
+  },
+  "9b6f1f0341eba4c4.mp3": {
+    "text": "How was your weekend?",
+    "heard": "How was your weekend?",
+    "ok": true,
+    "tries": 0
+  },
+  "9b7d56768758456c.mp3": {
+    "text": "opened",
+    "heard": "opened",
+    "ok": true,
+    "tries": 1
+  },
+  "9b8dff336eaf5fdd.mp3": {
+    "text": "engineer",
+    "heard": "engineer",
+    "ok": true,
+    "tries": 1
+  },
+  "9b9172cb595d0557.mp3": {
+    "text": "Pick it up.",
+    "heard": "Pick it up.",
+    "ok": true,
+    "tries": 2
+  },
+  "9b9f7c3e2ce49a53.mp3": {
+    "text": "His coworkers laughed when he arrived with very wet shoes and a broken umbrella.",
+    "heard": "His co-workers laughed when he arrived with very wet shoes and a broken umbrella.",
+    "ok": true,
+    "tries": 1
+  },
+  "9bf8324f2b0382b7.mp3": {
+    "text": "They watched big ships leave the busy port.",
+    "heard": "They watched big ships leave the busy port.",
+    "ok": true,
+    "tries": 1
+  },
+  "9c12a237022c8953.mp3": {
+    "text": "dip, deep, dip, deep.",
+    "heard": "Dip, deep, dip, deep.",
+    "ok": true,
+    "tries": 1
+  },
+  "9c95862f03887638.mp3": {
+    "text": "Why should we choose your idea? You have 20 seconds.",
+    "heard": "Why should we choose your idea? You have 20 seconds.",
+    "ok": true,
+    "tries": 1
+  },
+  "9dc2a0299eec5919.mp3": {
+    "text": "clothe",
+    "heard": "clothe",
+    "ok": true,
+    "tries": 3
+  },
+  "9e6f1a01250f00d5.mp3": {
+    "text": "Are you taking any medicine at the moment?",
+    "heard": "Are you taking any medicine at the moment?",
+    "ok": true,
+    "tries": 1
+  },
+  "9ed5a6e2cce33097.mp3": {
+    "text": "wrong",
+    "heard": "Wrong.",
+    "ok": true,
+    "tries": 1
+  },
+  "9f17800dc5805367.mp3": {
+    "text": "What time does the movie start?",
+    "heard": "What time does the movie start?",
+    "ok": true,
+    "tries": 1
+  },
+  "9f2f4d5d0646bcca.mp3": {
+    "text": "Why are you so tired today?",
+    "heard": "Why are you so tired today?",
+    "ok": true,
+    "tries": 1
+  },
+  "9f582d3a91ccd292.mp3": {
+    "text": "sigh",
+    "heard": "Sigh.",
+    "ok": true,
+    "tries": 1
+  },
+  "9f625fd66f65be4c.mp3": {
+    "text": "thumb",
+    "heard": "thumb",
+    "ok": true,
+    "tries": 1
+  },
+  "9f9683f8b536707c.mp3": {
+    "text": "Do you wanna come with us?",
+    "heard": "Do you wanna come with us?",
+    "ok": true,
+    "tries": 0
+  },
+  "9f9a959916ea0ff8.mp3": {
+    "text": "career",
+    "heard": "Career",
+    "ok": true,
+    "tries": 1
+  },
+  "a15cd0f0ec8d294b.mp3": {
+    "text": "author",
+    "heard": "Author",
+    "ok": true,
+    "tries": 1
+  },
+  "a1847842bbcda4cd.mp3": {
+    "text": "Would you like some?",
+    "heard": "Would you like some?",
+    "ok": true,
+    "tries": 0
+  },
+  "a1cbf041c361b4ac.mp3": {
+    "text": "Where do you work?",
+    "heard": "Where do you work?",
+    "ok": true,
+    "tries": 1
+  },
+  "a1d22b7a54884c8d.mp3": {
+    "text": "Did you get my message?",
+    "heard": "Did you get my message?",
+    "ok": true,
+    "tries": 1
+  },
+  "a21319319e017744.mp3": {
+    "text": "listened",
+    "heard": "listened",
+    "ok": true,
+    "tries": 1
+  },
+  "a2274977cbf71495.mp3": {
+    "text": "math",
+    "heard": "Math",
+    "ok": true,
+    "tries": 1
+  },
+  "a284a2b430c9b3f1.mp3": {
+    "text": "end",
+    "heard": "end",
+    "ok": true,
+    "tries": 1
+  },
+  "a297c0356eb733b8.mp3": {
+    "text": "race",
+    "heard": "Race.",
+    "ok": true,
+    "tries": 1
+  },
+  "a29b55ce7272aea0.mp3": {
+    "text": "peel, pill, peel, pill.",
+    "heard": "peel, pill, peel, pill",
+    "ok": true,
+    "tries": 1
+  },
+  "a2e1e011919738e9.mp3": {
+    "text": "They gathered there on Thursday.",
+    "heard": "They gathered there on Thursday.",
+    "ok": true,
+    "tries": 1
+  },
+  "a2e938ae26ea8a0b.mp3": {
+    "text": "wood",
+    "heard": "wood",
+    "ok": true,
+    "tries": 1
+  },
+  "a31c524e3379c925.mp3": {
+    "text": "I took a photograph of the hotel.",
+    "heard": "I took a photograph of the hotel.",
+    "ok": true,
+    "tries": 0
+  },
+  "a39fa15703b3647f.mp3": {
+    "text": "How many nights will you be staying?",
+    "heard": "How many nights will you be staying?",
+    "ok": true,
+    "tries": 1
+  },
+  "a3ad042d4fe56f92.mp3": {
+    "text": "I think we should wrap this up and talk again next week.",
+    "heard": "I think we should wrap this up and talk again next week.",
+    "ok": true,
+    "tries": 1
+  },
+  "a3e56b1f55cdabc5.mp3": {
+    "text": "develop",
+    "heard": "develop",
+    "ok": true,
+    "tries": 1
+  },
+  "a45eccd1176d2dc3.mp3": {
+    "text": "Come back and have some lunch.",
+    "heard": "Come back and have some lunch.",
+    "ok": true,
+    "tries": 1
+  },
+  "a4c99401b595c3b6.mp3": {
+    "text": "I think this is the third Thursday.",
+    "heard": "I think this is the third Thursday.",
+    "ok": true,
+    "tries": 0
+  },
+  "a528ee5af6394f79.mp3": {
+    "text": "I don't know yet, and I won't guess. Leadership decides next week. I'll tell you as soon as I know — before you hear it anywhere else.",
+    "heard": "I don't know yet, and I won't guess. Leadership decides next week. I'll tell you as soon as I know, before you hear it anywhere else.",
+    "ok": true,
+    "tries": 1
+  },
+  "a56db298688eeeff.mp3": {
+    "text": "Small clinics lose a fifth of their income to empty appointments. We fill those slots automatically. Forty clinics use us today, and none have left. We're raising to reach four hundred.",
+    "heard": "Small clinics lose a fifth of their income to empty appointments. We fill those slots automatically. 40 clinics use us today, and none have left. We're raising to reach 400.",
+    "ok": true,
+    "tries": 0
+  },
+  "a5a86de64a12e19f.mp3": {
+    "text": "What's one change your company should make, and why?",
+    "heard": "What's one change your company should make, and why?",
+    "ok": true,
+    "tries": 1
+  },
+  "a5e24e6bbf9aa2e3.mp3": {
+    "text": "Three free throws for the third round.",
+    "heard": "Three free throws for the third round.",
+    "ok": true,
+    "tries": 1
+  },
+  "a6348761b2b441d0.mp3": {
+    "text": "marble, marvel, marble, marvel.",
+    "heard": "Marble, marvel, marble, marvel.",
+    "ok": true,
+    "tries": 1
+  },
+  "a6769b06c32deb04.mp3": {
+    "text": "tire, tile, tire, tile.",
+    "heard": "tire, tile, tire, tile",
+    "ok": true,
+    "tries": 1
+  },
+  "a699ab3cd90aece8.mp3": {
+    "text": "whale",
+    "heard": "whale",
+    "ok": true,
+    "tries": 1
+  },
+  "a6bde9d7ecbf76b7.mp3": {
+    "text": "We are not changing the plan. We are changing the order. Security comes first.",
+    "heard": "We are not changing the plan. We are changing the order. Security comes first.",
+    "ok": true,
+    "tries": 1
+  },
+  "a719b81700f59a02.mp3": {
+    "text": "rice, lice, rice, lice.",
+    "heard": "Rice, lice, rice, lice.",
+    "ok": true,
+    "tries": 1
+  },
+  "a7436ce9d1931cfe.mp3": {
+    "text": "buses",
+    "heard": "Buses.",
+    "ok": true,
+    "tries": 1
+  },
+  "a74aa7b448dccfcc.mp3": {
+    "text": "plates",
+    "heard": "plates",
+    "ok": true,
+    "tries": 1
+  },
+  "a7bb8ceeb9b2129e.mp3": {
+    "text": "pirate",
+    "heard": "Pirate",
+    "ok": true,
+    "tries": 1
+  },
+  "a8800a8017ec91fe.mp3": {
+    "text": "cooks",
+    "heard": "cooks",
+    "ok": true,
+    "tries": 1
+  },
+  "a8a59e57cd12de3c.mp3": {
+    "text": "rice",
+    "heard": "rice",
+    "ok": true,
+    "tries": 1
+  },
+  "a8e9094339cbc9f9.mp3": {
+    "text": "Is there anything you need from our side?",
+    "heard": "Is there anything you need from our side?",
+    "ok": true,
+    "tries": 1
+  },
+  "a8eb2420d9afa77f.mp3": {
+    "text": "pretty",
+    "heard": "Pretty.",
+    "ok": true,
+    "tries": 0
+  },
+  "a9dc9247a7d8216d.mp3": {
+    "text": "We have a very good view.",
+    "heard": "We have a very good view.",
+    "ok": true,
+    "tries": 0
+  },
+  "aa112f96d214e116.mp3": {
+    "text": "faith, face, faith, face.",
+    "heard": "Faith, face, faith, face",
+    "ok": true,
+    "tries": 1
+  },
+  "aa27dad8a31d20fd.mp3": {
+    "text": "feather",
+    "heard": "feather",
+    "ok": true,
+    "tries": 1
+  },
+  "aa32ae242be37c09.mp3": {
+    "text": "rained, rain, rained, rain.",
+    "heard": "rained, rain, rained, rain",
+    "ok": true,
+    "tries": 1
+  },
+  "aae0ae95146b3c75.mp3": {
+    "text": "rug, rag, rug, rag.",
+    "heard": "rug, rag, rug, rag",
+    "ok": true,
+    "tries": 1
+  },
+  "aaf718e882e93da5.mp3": {
+    "text": "new",
+    "heard": "knew",
+    "ok": true,
+    "tries": 1
+  },
+  "ab009331a701b285.mp3": {
+    "text": "Look at the full moon over the pool.",
+    "heard": "Look at the full moon over the pool.",
+    "ok": true,
+    "tries": 0
+  },
+  "ab24fd9982aa8177.mp3": {
+    "text": "rent, lent, rent, lent.",
+    "heard": "rent, lent, rent, lent",
+    "ok": true,
+    "tries": 1
+  },
+  "ab463487c3c8901c.mp3": {
+    "text": "Hi! This is the voice you'll be practicing with.",
+    "heard": "Hi, this is the voice you'll be practicing with.",
+    "ok": true,
+    "tries": 0
+  },
+  "abf067b264a2ef61.mp3": {
+    "text": "Is the project on budget?",
+    "heard": "Is the project on budget?",
+    "ok": true,
+    "tries": 1
+  },
+  "ac59e1645bb015a1.mp3": {
+    "text": "What a beautiful city!",
+    "heard": "What a beautiful city!",
+    "ok": true,
+    "tries": 0
+  },
+  "ac670158850a3816.mp3": {
+    "text": "This morning, Ben missed the early bus, so he walked to work in the rain.",
+    "heard": "This morning, Ben missed the early bus, so he walked to work in the rain.",
+    "ok": true,
+    "tries": 1
+  },
+  "ac91f354276c1187.mp3": {
+    "text": "year",
+    "heard": "year",
+    "ok": true,
+    "tries": 1
+  },
+  "ad1c56ae99d87b3e.mp3": {
+    "text": "bird",
+    "heard": "Bird",
+    "ok": true,
+    "tries": 0
+  },
+  "ad33d6c8df3e0b20.mp3": {
+    "text": "What have you been up to lately?",
+    "heard": "What have you been up to lately?",
+    "ok": true,
+    "tries": 0
+  },
+  "ad640371cdb52391.mp3": {
+    "text": "school",
+    "heard": "School.",
+    "ok": true,
+    "tries": 1
+  },
+  "ad7f918d82d3f41b.mp3": {
+    "text": "Do you want to grab lunch later?",
+    "heard": "Do you want to grab lunch later?",
+    "ok": true,
+    "tries": 0
+  },
+  "aed65ada9643e0d1.mp3": {
+    "text": "Introduce yourself as if you're opening an important meeting.",
+    "heard": "Introduce yourself as if you're opening an important meeting.",
+    "ok": true,
+    "tries": 1
+  },
+  "aed7711a334767db.mp3": {
+    "text": "Our customers told us one thing. They want it faster. So this quarter, speed is our only goal.",
+    "heard": "Our customers told us one thing: they want it faster. So this quarter, speed is our only goal.",
+    "ok": true,
+    "tries": 1
+  },
+  "af089d047ce72fcf.mp3": {
+    "text": "The data shows growth.",
+    "heard": "The data shows growth.",
+    "ok": true,
+    "tries": 1
+  },
+  "af51ccaa8e4444f9.mp3": {
+    "text": "Explain how to make your favorite meal.",
+    "heard": "Explain how to make your favorite meal.",
+    "ok": true,
+    "tries": 1
+  },
+  "af787182a9ef7cc0.mp3": {
+    "text": "boat",
+    "heard": "boat",
+    "ok": true,
+    "tries": 0
+  },
+  "afa2c50d89aa53ef.mp3": {
+    "text": "bags, bag, bags, bag.",
+    "heard": "bags - bag, bags - bag",
+    "ok": true,
+    "tries": 1
+  },
+  "afe9b69621691295.mp3": {
+    "text": "She asked, he laughed, they jumped.",
+    "heard": "She asked, he laughed, they jumped.",
+    "ok": true,
+    "tries": 1
+  },
+  "aff02ef930c4d363.mp3": {
+    "text": "Is there anything we can help you plan while you're here?",
+    "heard": "Is there anything we can help you plan while you're here?",
+    "ok": true,
+    "tries": 1
+  },
+  "b02c029b05be7aae.mp3": {
+    "text": "I lead a team of five engineers building our payments app. My job is to ship fast without breaking anything.",
+    "heard": "I lead a team of five engineers building our payments app. My job is to ship fast without breaking anything.",
+    "ok": true,
+    "tries": 1
+  },
+  "b08fa96afff2f215.mp3": {
+    "text": "Hold on a second.",
+    "heard": "Hold on a second.",
+    "ok": true,
+    "tries": 0
+  },
+  "b0c672957101ad8e.mp3": {
+    "text": "cloth",
+    "heard": "cloth",
+    "ok": true,
+    "tries": 1
+  },
+  "b1709b18ac7b255a.mp3": {
+    "text": "mass",
+    "heard": "Mass.",
+    "ok": true,
+    "tries": 1
+  },
+  "b1d3f2f369b946cb.mp3": {
+    "text": "bathe",
+    "heard": "bathe",
+    "ok": true,
+    "tries": 1
+  },
+  "b1e3c20d2e3fe498.mp3": {
+    "text": "He watched two movies last night.",
+    "heard": "He watched two movies last night.",
+    "ok": true,
+    "tries": 0
+  },
+  "b20e4cbe9ee7db32.mp3": {
+    "text": "top, tap, top, tap.",
+    "heard": "top, tap, top, tap",
+    "ok": true,
+    "tries": 1
+  },
+  "b234ba928ffa336f.mp3": {
+    "text": "cooked",
+    "heard": "Cooked",
+    "ok": true,
+    "tries": 1
+  },
+  "b266b7bff2457b56.mp3": {
+    "text": "sit",
+    "heard": "Sit.",
+    "ok": true,
+    "tries": 0
+  },
+  "b2c3116278aba259.mp3": {
+    "text": "first",
+    "heard": "First",
+    "ok": true,
+    "tries": 1
+  },
+  "b2e0bfa7e9b7664d.mp3": {
+    "text": "vanilla",
+    "heard": "Vanilla.",
+    "ok": true,
+    "tries": 1
+  },
+  "b2e1ae2e7dbd479e.mp3": {
+    "text": "Great. Could you send me a short summary after this call?",
+    "heard": "Great. Could you send me a short summary after this call?",
+    "ok": true,
+    "tries": 1
+  },
+  "b316f533861fb030.mp3": {
+    "text": "truck",
+    "heard": "Truck",
+    "ok": true,
+    "tries": 1
+  },
+  "b345159a94648376.mp3": {
+    "text": "thing, sing, thing, sing.",
+    "heard": "thing, sing, thing, sing.",
+    "ok": true,
+    "tries": 2
+  },
+  "b34873f3775a02e5.mp3": {
+    "text": "nothing",
+    "heard": "Nothing.",
+    "ok": true,
+    "tries": 1
+  },
+  "b3590f33d0319ac8.mp3": {
+    "text": "glove",
+    "heard": "Glove",
+    "ok": true,
+    "tries": 1
+  },
+  "b37512f1acb13f79.mp3": {
+    "text": "bait",
+    "heard": "bait",
+    "ok": true,
+    "tries": 1
+  },
+  "b43e6a559f4ca46d.mp3": {
+    "text": "deep, dip, deep, dip.",
+    "heard": "deep, dip, deep, dip",
+    "ok": true,
+    "tries": 1
+  },
+  "b44f736693731c71.mp3": {
+    "text": "grass",
+    "heard": "grass",
+    "ok": true,
+    "tries": 0
+  },
+  "b50e28606627a8c0.mp3": {
+    "text": "Anything else you'd like to raise before we move on?",
+    "heard": "Anything else you'd like to raise before we move on?",
+    "ok": true,
+    "tries": 1
+  },
+  "b56f54d02fff74a6.mp3": {
+    "text": "Can you help me with this?",
+    "heard": "Can you help me with this?",
+    "ok": true,
+    "tries": 1
+  },
+  "b5d0ceb80634fa5e.mp3": {
+    "text": "Share one surprising fact about your industry.",
+    "heard": "Share one surprising fact about your industry.",
+    "ok": true,
+    "tries": 1
+  },
+  "b5eb211c8d2e0793.mp3": {
+    "text": "Small clinics lose a fifth of their income to empty appointments. We fill those slots automatically. Forty clinics use us today, and none have left.",
+    "heard": "Small clinics lose a fifth of their income to empty appointments. We fill those slots automatically. Forty clinics use us today, and none have left.",
+    "ok": true,
+    "tries": 2
+  },
+  "b5fa94083ea46781.mp3": {
+    "text": "Does this affect our jobs?",
+    "heard": "Does this affect our jobs?",
+    "ok": true,
+    "tries": 1
+  },
+  "b6d9e7b0ffde486e.mp3": {
+    "text": "Thank your team for a hard month. Make it specific.",
+    "heard": "Thank your team for a hard month. Make it specific.",
+    "ok": true,
+    "tries": 2
+  },
+  "b700e97ccbe93798.mp3": {
+    "text": "I need a little more time.",
+    "heard": "I need a little more time.",
+    "ok": true,
+    "tries": 0
+  },
+  "b75e107edf83f79b.mp3": {
+    "text": "I'll see you tomorrow.",
+    "heard": "I'll see you tomorrow.",
+    "ok": true,
+    "tries": 0
+  },
+  "b7889998b0c37c07.mp3": {
+    "text": "crash, clash, crash, clash.",
+    "heard": "Crash, clash, crash, clash",
+    "ok": true,
+    "tries": 1
+  },
+  "b8093d0639cea4c5.mp3": {
+    "text": "thorn",
+    "heard": "Thorn",
+    "ok": true,
+    "tries": 1
+  },
+  "b86c18d5fd3d18b8.mp3": {
+    "text": "Then we both took a quick walk by the river and drank warm tea with three friends.",
+    "heard": "Then, we both took a quick walk by the river and drank warm tea with three friends.",
+    "ok": true,
+    "tries": 1
+  },
+  "b8a8e354275830b2.mp3": {
+    "text": "leave",
+    "heard": "leave",
+    "ok": true,
+    "tries": 0
+  },
+  "b90250caeab4c777.mp3": {
+    "text": "tank",
+    "heard": "tank",
+    "ok": true,
+    "tries": 3
+  },
+  "b92315b2f61a0fce.mp3": {
+    "text": "Before we decide, let me give you the facts. Then I'll share my recommendation.",
+    "heard": "Before we decide, let me give you the facts. Then I'll share my recommendation.",
+    "ok": true,
+    "tries": 1
+  },
+  "b9c66967724802ea.mp3": {
+    "text": "hot",
+    "heard": "Hot",
+    "ok": true,
+    "tries": 0
+  },
+  "b9d62986a7379f57.mp3": {
+    "text": "west",
+    "heard": "west",
+    "ok": true,
+    "tries": 0
+  },
+  "b9ef8753a5a649c0.mp3": {
+    "text": "They usually cook a big dinner, watch the news, and talk about the weather.",
+    "heard": "They usually cook a big dinner, watch the news, and talk about the weather.",
+    "ok": true,
+    "tries": 1
+  },
+  "ba7ac71841ec8013.mp3": {
+    "text": "The early bird gets the worm.",
+    "heard": "The early bird gets the worm.",
+    "ok": true,
+    "tries": 0
+  },
+  "baa61446b6248218.mp3": {
+    "text": "pen",
+    "heard": "pen",
+    "ok": true,
+    "tries": 1
+  },
+  "bb2c3a587c6fd1c8.mp3": {
+    "text": "I have one request, please send the numbers, by Friday at noon.",
+    "heard": "I have one request: please send the numbers by Friday at noon.",
+    "ok": true,
+    "tries": 1
+  },
+  "bb6239719c1620cb.mp3": {
+    "text": "wow",
+    "heard": "Wow.",
+    "ok": true,
+    "tries": 1
+  },
+  "bb9b65080f328ecb.mp3": {
+    "text": "desk",
+    "heard": "desk",
+    "ok": true,
+    "tries": 1
+  },
+  "bc2535a71dc54961.mp3": {
+    "text": "hats, hat, hats, hat.",
+    "heard": "hats, hat, hats, hat",
+    "ok": true,
+    "tries": 1
+  },
+  "bc28d91fb9fad763.mp3": {
+    "text": "Would you leave a review?",
+    "heard": "Would you leave a review?",
+    "ok": true,
+    "tries": 1
+  },
+  "bce7df4df822d682.mp3": {
+    "text": "cheap",
+    "heard": "cheap",
+    "ok": true,
+    "tries": 1
+  },
+  "bd7cae53b1e03c19.mp3": {
+    "text": "A team member asks: “Are there going to be layoffs?” You don't know yet.",
+    "heard": "A team member asks, are there going to be layoffs? You don't know yet.",
+    "ok": true,
+    "tries": 1
+  },
+  "bdad1a473221f24e.mp3": {
+    "text": "cot",
+    "heard": "cot",
+    "ok": true,
+    "tries": 1
+  },
+  "be005d007f70d836.mp3": {
+    "text": "bay",
+    "heard": "Bay.",
+    "ok": true,
+    "tries": 1
+  },
+  "be67261e3a296b98.mp3": {
+    "text": "Headline: we're on track for launch on the fifteenth. Testing is done, and two small bugs are left. Priya fixes them by Thursday, and we do a final check on Friday.",
+    "heard": "Headline: We're on track for launch on the 15th. Testing is done, and two small bugs are left. Priya fixes them by Thursday, and we do a final check on Friday.",
+    "ok": true,
+    "tries": 0
+  },
+  "be9ef4b0f59c05b6.mp3": {
+    "text": "Tell me about a movie or show you enjoyed recently.",
+    "heard": "Tell me about a movie or show you enjoyed recently.",
+    "ok": true,
+    "tries": 1
+  },
+  "bea6c208339b28f3.mp3": {
+    "text": "photography",
+    "heard": "Photography",
+    "ok": true,
+    "tries": 0
+  },
+  "beaf2b2d9d7c3e83.mp3": {
+    "text": "lush",
+    "heard": "Lush",
+    "ok": true,
+    "tries": 1
+  },
+  "becec0906948d57a.mp3": {
+    "text": "What made you move here?",
+    "heard": "What made you move here?",
+    "ok": true,
+    "tries": 1
+  },
+  "bef729f649480d54.mp3": {
+    "text": "whale, veil, whale, veil.",
+    "heard": "whale, veil, whale, veil",
+    "ok": true,
+    "tries": 1
+  },
+  "bf0eb1aa18674a61.mp3": {
+    "text": "cassette",
+    "heard": "Cassette.",
+    "ok": true,
+    "tries": 1
+  },
+  "bf9011c75dba1b3f.mp3": {
+    "text": "I got a hot cup of coffee.",
+    "heard": "I got a hot cup of coffee.",
+    "ok": true,
+    "tries": 0
+  },
+  "bfa52fa0a8d04543.mp3": {
+    "text": "The new process is slower than the old one.",
+    "heard": "The new process is slower than the old one.",
+    "ok": true,
+    "tries": 1
+  },
+  "bfa64fe49fc3f7d7.mp3": {
+    "text": "Nice. Did anything slow you down?",
+    "heard": "Nice. Did anything slow you down?",
+    "ok": true,
+    "tries": 1
+  },
+  "c09bfcf91dd5ea24.mp3": {
+    "text": "What's your plan for next week?",
+    "heard": "What's your plan for next week?",
+    "ok": true,
+    "tries": 1
+  },
+  "c0d4c8c6a5f871a4.mp3": {
+    "text": "jumped",
+    "heard": "Jumped",
+    "ok": true,
+    "tries": 1
+  },
+  "c111cfd23ef043fc.mp3": {
+    "text": "balloon",
+    "heard": "Balloon",
+    "ok": true,
+    "tries": 1
+  },
+  "c117f35ab70605e1.mp3": {
+    "text": "I walked to the park yesterday.",
+    "heard": "I walked to the park yesterday.",
+    "ok": true,
+    "tries": 0
+  },
+  "c1b28648cc494c8d.mp3": {
+    "text": "ooze",
+    "heard": "ooze",
+    "ok": true,
+    "tries": 1
+  },
+  "c1d644990e4359f4.mp3": {
+    "text": "star",
+    "heard": "Star.",
+    "ok": true,
+    "tries": 1
+  },
+  "c1fdc18c7290e726.mp3": {
+    "text": "Her first word was bird.",
+    "heard": "Her first word was bird.",
+    "ok": true,
+    "tries": 0
+  },
+  "c27d291c281a78fa.mp3": {
+    "text": "My mother loves the color blue.",
+    "heard": "My mother loves the color blue.",
+    "ok": true,
+    "tries": 0
+  },
+  "c29d64e70a4ee3fb.mp3": {
+    "text": "This is the most important number in the whole report.",
+    "heard": "This is the most important number in the whole report.",
+    "ok": true,
+    "tries": 1
+  },
+  "c2c4a25c782b903c.mp3": {
+    "text": "Is the meeting still on?",
+    "heard": "Is the meeting still on?",
+    "ok": true,
+    "tries": 1
+  },
+  "c324cbd1997155c7.mp3": {
+    "text": "vase, base, vase, base.",
+    "heard": "vase, base, vase, base",
+    "ok": true,
+    "tries": 1
+  },
+  "c33c029dd72d16d1.mp3": {
+    "text": "Where are you from?",
+    "heard": "Where are you from?",
+    "ok": true,
+    "tries": 0
+  },
+  "c37c14eab617783d.mp3": {
+    "text": "cars",
+    "heard": "Cars",
+    "ok": true,
+    "tries": 1
+  },
+  "c3b9da0a4c54521e.mp3": {
+    "text": "He sat on the bad.",
+    "heard": "He sat on the bad.",
+    "ok": true,
+    "tries": 5
+  },
+  "c444283820240e9f.mp3": {
+    "text": "ban",
+    "heard": "ban",
+    "ok": true,
+    "tries": 0
+  },
+  "c468008d732fb56e.mp3": {
+    "text": "rag",
+    "heard": "rag",
+    "ok": true,
+    "tries": 1
+  },
+  "c47261b17da67bc9.mp3": {
+    "text": "class",
+    "heard": "class",
+    "ok": true,
+    "tries": 1
+  },
+  "c4985b3632ed7fe2.mp3": {
+    "text": "youth, use, youth, use.",
+    "heard": "youth use youth use",
+    "ok": true,
+    "tries": 2
+  },
+  "c4e7a7d53275c421.mp3": {
+    "text": "paint",
+    "heard": "Paint",
+    "ok": true,
+    "tries": 1
+  },
+  "c4f9ea5699a9fc7d.mp3": {
+    "text": "This chair is really comfortable.",
+    "heard": "This chair is really comfortable.",
+    "ok": true,
+    "tries": 0
+  },
+  "c52810b5b0b23818.mp3": {
+    "text": "then",
+    "heard": "Then",
+    "ok": true,
+    "tries": 0
+  },
+  "c5af57e748ae42c9.mp3": {
+    "text": "The answer is no.",
+    "heard": "The answer is no.",
+    "ok": true,
+    "tries": 1
+  },
+  "c5e52235837fd101.mp3": {
+    "text": "desks",
+    "heard": "Desks",
+    "ok": true,
+    "tries": 1
+  },
+  "c5f3b37103081eb2.mp3": {
+    "text": "grow",
+    "heard": "Grow.",
+    "ok": true,
+    "tries": 1
+  },
+  "c60d6f69d71bd212.mp3": {
+    "text": "Breathe in through your mouth.",
+    "heard": "Breathe in through your mouth.",
+    "ok": true,
+    "tries": 0
+  },
+  "c61d645cca3f4031.mp3": {
+    "text": "Let's try this for a week. Does that sound okay?",
+    "heard": "Let's try this for a week. Does that sound OK?",
+    "ok": true,
+    "tries": 1
+  },
+  "c653a4aecd410001.mp3": {
+    "text": "Fillers come from rushing. So I'm going to slow down. And let the silence do the work.",
+    "heard": "fillers come from rushing, so I'm going to slow down and let the silence do the work.",
+    "ok": true,
+    "tries": 1
+  },
+  "c675d8a06812071f.mp3": {
+    "text": "teeth",
+    "heard": "Teeth",
+    "ok": true,
+    "tries": 1
+  },
+  "c7044071a0cc0ac7.mp3": {
+    "text": "story",
+    "heard": "Story.",
+    "ok": true,
+    "tries": 1
+  },
+  "c73002d0d5ef308c.mp3": {
+    "text": "sock",
+    "heard": "sock",
+    "ok": true,
+    "tries": 1
+  },
+  "c7700311b90d5424.mp3": {
+    "text": "Victor's wife wore a white vest.",
+    "heard": "Victor's wife wore a white vest.",
+    "ok": true,
+    "tries": 0
+  },
+  "c79811e9879055f1.mp3": {
+    "text": "percentage",
+    "heard": "Percentage",
+    "ok": true,
+    "tries": 1
+  },
+  "c7d27c4f5213b654.mp3": {
+    "text": "character",
+    "heard": "Character",
+    "ok": true,
+    "tries": 1
+  },
+  "c7ee2d6418763994.mp3": {
+    "text": "nut",
+    "heard": "nut",
+    "ok": true,
+    "tries": 1
+  },
+  "c8369e8ded173727.mp3": {
+    "text": "Say no to a request from another team.",
+    "heard": "Say no to a request from another team.",
+    "ok": true,
+    "tries": 1
+  },
+  "c8b27b5a388bacca.mp3": {
+    "text": "heat, hit, heat, hit.",
+    "heard": "heat, hit, heat, hit",
+    "ok": true,
+    "tries": 1
+  },
+  "c8e7383bcdcf8938.mp3": {
+    "text": "Could you do it for ten percent less?",
+    "heard": "Could you do it for 10% less?",
+    "ok": true,
+    "tries": 0
+  },
+  "c8f702bb09032fcb.mp3": {
+    "text": "crime",
+    "heard": "Crime",
+    "ok": true,
+    "tries": 1
+  },
+  "c9436d6f63b46499.mp3": {
+    "text": "mop",
+    "heard": "Mop.",
+    "ok": true,
+    "tries": 1
+  },
+  "c978bd3edc4664a6.mp3": {
+    "text": "We needed more time.",
+    "heard": "We needed more time.",
+    "ok": true,
+    "tries": 0
+  },
+  "c979cb6b2b1174e6.mp3": {
+    "text": "Let me check.",
+    "heard": "Let me check.",
+    "ok": true,
+    "tries": 0
+  },
+  "c990e146cb32b396.mp3": {
+    "text": "itch, each, itch, each.",
+    "heard": "Itch, each, itch, each",
+    "ok": true,
+    "tries": 1
+  },
+  "c9ded9b3654ca931.mp3": {
+    "text": "We value our weekly video calls.",
+    "heard": "We value our weekly video calls.",
+    "ok": true,
+    "tries": 1
+  },
+  "c9f6f272060762ee.mp3": {
+    "text": "We didn't grow ten percent. We grew forty percent.",
+    "heard": "We didn't grow 10%, we grew 40%.",
+    "ok": true,
+    "tries": 0
+  },
+  "ca28179c654541a1.mp3": {
+    "text": "not",
+    "heard": "not",
+    "ok": true,
+    "tries": 1
+  },
+  "ca8e6bb1de6b3410.mp3": {
+    "text": "We need more budget. Here's why.",
+    "heard": "We need more budget. Here's why.",
+    "ok": true,
+    "tries": 1
+  },
+  "cb17b54307d61b71.mp3": {
+    "text": "pens",
+    "heard": "Pens.",
+    "ok": true,
+    "tries": 1
+  },
+  "cb3bd175a310f43c.mp3": {
+    "text": "Why are you interested in this role?",
+    "heard": "Why are you interested in this role?",
+    "ok": true,
+    "tries": 1
+  },
+  "cb814d4836a0ff43.mp3": {
+    "text": "My uncle has a black jacket.",
+    "heard": "My uncle has a black jacket.",
+    "ok": true,
+    "tries": 1
+  },
+  "cb981cbea2e97fcf.mp3": {
+    "text": "Turn right after the third red door.",
+    "heard": "Turn right after the third red door.",
+    "ok": true,
+    "tries": 1
+  },
+  "cbd0a9b87f7b0560.mp3": {
+    "text": "not, nut, not, nut.",
+    "heard": "not, nut, not, nut",
+    "ok": true,
+    "tries": 1
+  },
+  "cbf6e0d89f5163c4.mp3": {
+    "text": "She finished her emails and logged off.",
+    "heard": "She finished her emails and logged off.",
+    "ok": true,
+    "tries": 1
+  },
+  "cbf7aced2c510ffd.mp3": {
+    "text": "We tried three ideas, two failed, one worked, and we're doubling down on it.",
+    "heard": "We tried three ideas, two failed, one worked, and we're doubling down on it.",
+    "ok": true,
+    "tries": 1
+  },
+  "cc82340ddc6c08f6.mp3": {
+    "text": "I have to go to the store for a bottle of water.",
+    "heard": "I have to go to the store for a bottle of water.",
+    "ok": true,
+    "tries": 1
+  },
+  "cca89909d6d4fb09.mp3": {
+    "text": "bag",
+    "heard": "bag",
+    "ok": true,
+    "tries": 2
+  },
+  "cd23a3963b550e35.mp3": {
+    "text": "places",
+    "heard": "Places",
+    "ok": true,
+    "tries": 1
+  },
+  "cd46a8d39a63f3fa.mp3": {
+    "text": "I'm really glad you could make it.",
+    "heard": "I'm really glad you could make it.",
+    "ok": true,
+    "tries": 0
+  },
+  "cd5be27a7a86bd53.mp3": {
+    "text": "beat",
+    "heard": "beat",
+    "ok": true,
+    "tries": 1
+  },
+  "cd854ff594eba0c0.mp3": {
+    "text": "Thanks for coming in. So — what are you building, and why now?",
+    "heard": "Thanks for coming in. So, what are you building, and why now?",
+    "ok": true,
+    "tries": 1
+  },
+  "cde87552fb3905a1.mp3": {
+    "text": "Convince a customer to try your product free for one month.",
+    "heard": "Convince a customer to try your product free for one month.",
+    "ok": true,
+    "tries": 1
+  },
+  "ce01199c3a8c9dcd.mp3": {
+    "text": "Wait — so the launch is delayed? What happened, and what does this mean for us?",
+    "heard": "Wait, so the launch is delayed? What happened? And what does this mean for us?",
+    "ok": true,
+    "tries": 1
+  },
+  "ce617003bc3de7dc.mp3": {
+    "text": "track, truck, track, truck.",
+    "heard": "track, truck, track, truck",
+    "ok": true,
+    "tries": 1
+  },
+  "ce6967dbb7251bf2.mp3": {
+    "text": "ham, hum, ham, hum.",
+    "heard": "ham, hum, ham, hum",
+    "ok": true,
+    "tries": 2
+  },
+  "ce7787e26724cccb.mp3": {
+    "text": "He will eat the sweet cheese at six.",
+    "heard": "He will eat the sweet cheese at six.",
+    "ok": true,
+    "tries": 1
+  },
+  "ce94234d5385d83a.mp3": {
+    "text": "What would you take on in the next six months?",
+    "heard": "What would you take on in the next six months?",
+    "ok": true,
+    "tries": 1
+  },
+  "ceaa9fab98bdb1a3.mp3": {
+    "text": "Pitch yourself for a job you'd love.",
+    "heard": "Pitch yourself for a job you'd love.",
+    "ok": true,
+    "tries": 1
+  },
+  "cf3c637cea184d4c.mp3": {
+    "text": "three",
+    "heard": "3.",
+    "ok": true,
+    "tries": 0
+  },
+  "d07ad0ba4836d22a.mp3": {
+    "text": "Our revenue grew forty percent.",
+    "heard": "Our revenue grew forty percent.",
+    "ok": true,
+    "tries": 1
+  },
+  "d1364868c72dcd04.mp3": {
+    "text": "Hello, I'm ready to practice.",
+    "heard": "Hello, I'm ready to practice.",
+    "ok": true,
+    "tries": 0
+  },
+  "d173aacfdd419e79.mp3": {
+    "text": "other",
+    "heard": "Other",
+    "ok": true,
+    "tries": 1
+  },
+  "d18f528dcf20b5b9.mp3": {
+    "text": "Here's the plan. First, we test with ten customers. Then we fix what breaks. Then we launch.",
+    "heard": "Here's the plan. First, we test with 10 customers. Then, we fix what breaks. Then, we launch.",
+    "ok": true,
+    "tries": 1
+  },
+  "d1e12983083c7216.mp3": {
+    "text": "My brother lives in the north.",
+    "heard": "My brother lives in the north.",
+    "ok": true,
+    "tries": 1
+  },
+  "d1f6ce77d7940e74.mp3": {
+    "text": "flesh",
+    "heard": "flesh",
+    "ok": true,
+    "tries": 1
+  },
+  "d21bb53e40ba3b30.mp3": {
+    "text": "pat",
+    "heard": "Pat.",
+    "ok": true,
+    "tries": 1
+  },
+  "d24f59c7e25ba412.mp3": {
+    "text": "Tell me about something you're genuinely excited about at work.",
+    "heard": "Tell me about something you're genuinely excited about at work.",
+    "ok": true,
+    "tries": 1
+  },
+  "d2795ca0d73f6c88.mp3": {
+    "text": "fly",
+    "heard": "fly",
+    "ok": true,
+    "tries": 0
+  },
+  "d2d3e9314979f898.mp3": {
+    "text": "I have a question.",
+    "heard": "I have a question.",
+    "ok": true,
+    "tries": 1
+  },
+  "d30aa41bc0cf56d0.mp3": {
+    "text": "Green beans and big fish.",
+    "heard": "green beans, and big fish.",
+    "ok": true,
+    "tries": 1
+  },
+  "d37b7c57ca3a659b.mp3": {
+    "text": "We help small clinics fill empty appointments. Clinics that use us see twenty percent more patients every week.",
+    "heard": "We help small clinics fill empty appointments. Clinics that use us see 20% more patients every week.",
+    "ok": true,
+    "tries": 0
+  },
+  "d49b0168ad64135f.mp3": {
+    "text": "asked",
+    "heard": "asked",
+    "ok": true,
+    "tries": 0
+  },
+  "d4cbd72aac3c62e7.mp3": {
+    "text": "Deliver bad news: your biggest client just left.",
+    "heard": "Deliver bad news: your biggest client just left.",
+    "ok": true,
+    "tries": 1
+  },
+  "d594e17c7204fe79.mp3": {
+    "text": "hit, heat, hit, heat.",
+    "heard": "hit, heat, hit, heat",
+    "ok": true,
+    "tries": 1
+  },
+  "d5ca428a2211ffd7.mp3": {
+    "text": "museum",
+    "heard": "Museum.",
+    "ok": true,
+    "tries": 1
+  },
+  "d671f2478c678607.mp3": {
+    "text": "listen",
+    "heard": "Listen.",
+    "ok": true,
+    "tries": 1
+  },
+  "d6801d482467e62a.mp3": {
+    "text": "banana",
+    "heard": "banana",
+    "ok": true,
+    "tries": 0
+  },
+  "d747f0b861d75b51.mp3": {
+    "text": "comfortable",
+    "heard": "Comfortable",
+    "ok": true,
+    "tries": 0
+  },
+  "d7a881bfa4f352c3.mp3": {
+    "text": "Dad's luck cut the lock, but not the clock.",
+    "heard": "Dad's luck cut the lock, but not the clock.",
+    "ok": true,
+    "tries": 1
+  },
+  "d7e1b0d13bc1c702.mp3": {
+    "text": "open",
+    "heard": "Open",
+    "ok": true,
+    "tries": 1
+  },
+  "d7fe58be6f4abf67.mp3": {
+    "text": "thorn, torn, thorn, torn.",
+    "heard": "thorn, torn, thorn, torn",
+    "ok": true,
+    "tries": 1
+  },
+  "d8086bab17137f22.mp3": {
+    "text": "Good evening, welcome! Do you have a reservation with us?",
+    "heard": "Good evening, welcome. Do you have a reservation with us?",
+    "ok": true,
+    "tries": 1
+  },
+  "d82ce279a6477bd4.mp3": {
+    "text": "It was the best view of the summer, and we took good photos too.",
+    "heard": "It was the best view of the summer, and we took good photos, too.",
+    "ok": true,
+    "tries": 1
+  },
+  "d838ac5f6388c1d6.mp3": {
+    "text": "She played and laughed all night.",
+    "heard": "She played and laughed all night.",
+    "ok": true,
+    "tries": 0
+  },
+  "d85b724780bc5ea3.mp3": {
+    "text": "photograph",
+    "heard": "Photograph",
+    "ok": true,
+    "tries": 0
+  },
+  "d870c22159fcf213.mp3": {
+    "text": "run",
+    "heard": "Run",
+    "ok": true,
+    "tries": 1
+  },
+  "d91091564c8f799a.mp3": {
+    "text": "place",
+    "heard": "place",
+    "ok": true,
+    "tries": 1
+  },
+  "d9471885e1f83eb5.mp3": {
+    "text": "dock",
+    "heard": "dock",
+    "ok": true,
+    "tries": 0
+  },
+  "d9ebdf5c919a3107.mp3": {
+    "text": "What's a decision you made recently, and why?",
+    "heard": "What's a decision you made recently, and why?",
+    "ok": true,
+    "tries": 1
+  },
+  "da870ae4a3126bfb.mp3": {
+    "text": "cook",
+    "heard": "cook",
+    "ok": true,
+    "tries": 1
+  },
+  "da8d7be6f29e758b.mp3": {
+    "text": "mechanic",
+    "heard": "Mechanic",
+    "ok": true,
+    "tries": 1
+  },
+  "dab43f5ee46cddc9.mp3": {
+    "text": "den",
+    "heard": "den",
+    "ok": true,
+    "tries": 0
+  },
+  "db36209fd6fa541c.mp3": {
+    "text": "free",
+    "heard": "Free",
+    "ok": true,
+    "tries": 1
+  },
+  "db4cf8411f5cef20.mp3": {
+    "text": "I'm gonna head out. Talk to you later!",
+    "heard": "I'm gonna head out. Talk to you later.",
+    "ok": true,
+    "tries": 0
+  },
+  "db51a1aa3ac3ddb7.mp3": {
+    "text": "fear",
+    "heard": "Fear",
+    "ok": true,
+    "tries": 1
+  },
+  "dba303205e1864de.mp3": {
+    "text": "What do you need from the board?",
+    "heard": "What do you need from the board?",
+    "ok": true,
+    "tries": 1
+  },
+  "dbd0bbc61d5953de.mp3": {
+    "text": "We hit our target. We're ahead of plan. And we're hiring.",
+    "heard": "We hit our target, we're ahead of plan, and we're hiring.",
+    "ok": true,
+    "tries": 1
+  },
+  "dbf4308ed8115467.mp3": {
+    "text": "Do you want to come with us?",
+    "heard": "Do you want to come with us?",
+    "ok": true,
+    "tries": 1
+  },
+  "dc475ba128ac567f.mp3": {
+    "text": "What should we expect next quarter?",
+    "heard": "What should we expect next quarter?",
+    "ok": true,
+    "tries": 1
+  },
+  "dd04d499c48f51e3.mp3": {
+    "text": "heat",
+    "heard": "Heat",
+    "ok": true,
+    "tries": 1
+  },
+  "ddff8f4a38275529.mp3": {
+    "text": "Pitch your company, product or team in 30 seconds.",
+    "heard": "Pitch your company, product, or team in 30 seconds.",
+    "ok": true,
+    "tries": 1
+  },
+  "de069ab21caa11c8.mp3": {
+    "text": "The kids asked for more books and toys.",
+    "heard": "The kids asked for more books and toys.",
+    "ok": true,
+    "tries": 1
+  },
+  "de0b3366391d4482.mp3": {
+    "text": "sat",
+    "heard": "sat.",
+    "ok": true,
+    "tries": 1
+  },
+  "de4e2dd455b75b3a.mp3": {
+    "text": "mad",
+    "heard": "mad",
+    "ok": true,
+    "tries": 1
+  },
+  "de5dee90b5657ab2.mp3": {
+    "text": "Have you found any good places to eat nearby?",
+    "heard": "Have you found any good places to eat nearby?",
+    "ok": true,
+    "tries": 1
+  },
+  "de620372cfd0c60e.mp3": {
+    "text": "plant",
+    "heard": "plant",
+    "ok": true,
+    "tries": 1
+  },
+  "de80565396d1455e.mp3": {
+    "text": "Morning, everyone. Let's start with you — what did you work on this week?",
+    "heard": "Morning, everyone. Let's start with you. What did you work on this week?",
+    "ok": true,
+    "tries": 1
+  },
+  "de92ecbe3c158208.mp3": {
+    "text": "marvel",
+    "heard": "Marvel",
+    "ok": true,
+    "tries": 1
+  },
+  "df010c9bbf47d9c6.mp3": {
+    "text": "I prefer the second option.",
+    "heard": "I prefer the second option.",
+    "ok": true,
+    "tries": 1
+  },
+  "df288e15dc4ce1a3.mp3": {
+    "text": "bear, bell, bear, bell.",
+    "heard": "Bear, bell, bear, bell.",
+    "ok": true,
+    "tries": 1
+  },
+  "df46965b0425f3f9.mp3": {
+    "text": "cup",
+    "heard": "Cup",
+    "ok": true,
+    "tries": 1
+  },
+  "df4a994c4717dd7d.mp3": {
+    "text": "berry",
+    "heard": "Berry",
+    "ok": true,
+    "tries": 0
+  },
+  "df66930a86358393.mp3": {
+    "text": "pond",
+    "heard": "pond",
+    "ok": true,
+    "tries": 1
+  },
+  "df7ecf51fd9cf9b9.mp3": {
+    "text": "What does a normal weekday look like for you?",
+    "heard": "What does a normal weekday look like for you?",
+    "ok": true,
+    "tries": 1
+  },
+  "df8111a1be9c5cb5.mp3": {
+    "text": "He fixed the leaking sink quickly.",
+    "heard": "He fixed the leaking sink quickly.",
+    "ok": true,
+    "tries": 1
+  },
+  "df8559e69da4725d.mp3": {
+    "text": "stewed, stood, stewed, stood.",
+    "heard": "Stewed, stood, stewed, stood",
+    "ok": true,
+    "tries": 1
+  },
+  "df8de034ae51c171.mp3": {
+    "text": "category",
+    "heard": "Category",
+    "ok": true,
+    "tries": 1
+  },
+  "df91b0ea9b9b316e.mp3": {
+    "text": "Her car is parked near the store.",
+    "heard": "Her car is parked near the store.",
+    "ok": true,
+    "tries": 1
+  },
+  "dfbbf0ac1d447253.mp3": {
+    "text": "much",
+    "heard": "much",
+    "ok": true,
+    "tries": 1
+  },
+  "e08f2faab245374b.mp3": {
+    "text": "green",
+    "heard": "green.",
+    "ok": true,
+    "tries": 2
+  },
+  "e10004da5b62707a.mp3": {
+    "text": "We should hire someone this month.",
+    "heard": "We should hire someone this month.",
+    "ok": true,
+    "tries": 1
+  },
+  "e11d7b1491e5627c.mp3": {
+    "text": "each",
+    "heard": "Each",
+    "ok": true,
+    "tries": 1
+  },
+  "e196b0711ae56133.mp3": {
+    "text": "cop",
+    "heard": "Cop",
+    "ok": true,
+    "tries": 0
+  },
+  "e1b39fe392b8b911.mp3": {
+    "text": "fry",
+    "heard": "Fry",
+    "ok": true,
+    "tries": 0
+  },
+  "e1c33b927d0a2da5.mp3": {
+    "text": "vote",
+    "heard": "vote",
+    "ok": true,
+    "tries": 0
+  },
+  "e25de42be6ead231.mp3": {
+    "text": "rate",
+    "heard": "rate.",
+    "ok": true,
+    "tries": 1
+  },
+  "e2a1ebb1f0d54719.mp3": {
+    "text": "pill, peel, pill, peel.",
+    "heard": "pill, peel, pill, peel",
+    "ok": true,
+    "tries": 1
+  },
+  "e2a4c1a21b817b11.mp3": {
+    "text": "marble",
+    "heard": "Marble.",
+    "ok": true,
+    "tries": 1
+  },
+  "e2b84e6b32d61ace.mp3": {
+    "text": "thread",
+    "heard": "Thread",
+    "ok": true,
+    "tries": 1
+  },
+  "e2b895fcd85659ce.mp3": {
+    "text": "Does the bus stop here?",
+    "heard": "Does the bus stop here?",
+    "ok": true,
+    "tries": 1
+  },
+  "e30a529a8df0bbf3.mp3": {
+    "text": "wary",
+    "heard": "Wary",
+    "ok": true,
+    "tries": 1
+  },
+  "e3275caffb87c53f.mp3": {
+    "text": "We'll finish by Friday.",
+    "heard": "We'll finish by Friday.",
+    "ok": true,
+    "tries": 1
+  },
+  "e34b24c3314b28f6.mp3": {
+    "text": "They helped us move the boxes.",
+    "heard": "They helped us move the boxes.",
+    "ok": true,
+    "tries": 1
+  },
+  "e38805459e6f8dab.mp3": {
+    "text": "planted",
+    "heard": "Planted",
+    "ok": true,
+    "tries": 1
+  },
+  "e3958155236c43dd.mp3": {
+    "text": "map",
+    "heard": "map",
+    "ok": true,
+    "tries": 2
+  },
+  "e3d771d3a88db6fa.mp3": {
+    "text": "Do you have any questions for me?",
+    "heard": "Do you have any questions for me?",
+    "ok": true,
+    "tries": 1
+  },
+  "e44f7606cb9c6d47.mp3": {
+    "text": "better",
+    "heard": "Better.",
+    "ok": true,
+    "tries": 0
+  },
+  "e4971f8f8cacfba7.mp3": {
+    "text": "cut",
+    "heard": "Cut",
+    "ok": true,
+    "tries": 3
+  },
+  "e4f25c6502dc5cb3.mp3": {
+    "text": "A black cat sat on a hat.",
+    "heard": "A black cat sat on a hat.",
+    "ok": true,
+    "tries": 1
+  },
+  "e510732520cc7b0b.mp3": {
+    "text": "add",
+    "heard": "Add",
+    "ok": true,
+    "tries": 1
+  },
+  "e524ad331a68a3c0.mp3": {
+    "text": "We rebuilt the checkout page. It took six weeks with three people. Sales from mobile went up fifteen percent.",
+    "heard": "We rebuilt the checkout page. It took six weeks with three people. Sales from mobile went up 15%.",
+    "ok": true,
+    "tries": 0
+  },
+  "e52f02924f760f6e.mp3": {
+    "text": "Did you see that?",
+    "heard": "Did you see that?",
+    "ok": true,
+    "tries": 0
+  },
+  "e55643f455aef825.mp3": {
+    "text": "grow, glow, grow, glow.",
+    "heard": "Grow, glow, grow, glow.",
+    "ok": true,
+    "tries": 1
+  },
+  "e5639df97d459450.mp3": {
+    "text": "forward",
+    "heard": "Forward",
+    "ok": true,
+    "tries": 1
+  },
+  "e5878a904afea5af.mp3": {
+    "text": "cloud",
+    "heard": "Cloud",
+    "ok": true,
+    "tries": 0
+  },
+  "e5e53756e131acea.mp3": {
+    "text": "Tell me about a time English was hard for you. What happened?",
+    "heard": "Tell me about a time English was hard for you. What happened?",
+    "ok": true,
+    "tries": 1
+  },
+  "e64ac1dc8540eb1e.mp3": {
+    "text": "I'm going to the store for some bread.",
+    "heard": "I'm going to the store for some bread.",
+    "ok": true,
+    "tries": 0
+  },
+  "e6709e9ce60bebda.mp3": {
+    "text": "Let's have a cup of coffee.",
+    "heard": "Let's have a cup of coffee.",
+    "ok": true,
+    "tries": 0
+  },
+  "e6bb94baf295d19d.mp3": {
+    "text": "I need your approval on the budget by Friday. Without it, we can't book the venue.",
+    "heard": "I need your approval on the budget by Friday. Without it, we can't book the venue.",
+    "ok": true,
+    "tries": 1
+  },
+  "e744e102df2b863f.mp3": {
+    "text": "fresh, flesh, fresh, flesh.",
+    "heard": "Fresh, flesh, fresh flesh.",
+    "ok": true,
+    "tries": 1
+  },
+  "e7782919860385f0.mp3": {
+    "text": "Thank you for joining. Today I'll cover three things. Where we are, what's next, and what I need from you.",
+    "heard": "Thank you for joining. Today I'll cover three things: where we are, what's next, and what I need from you.",
+    "ok": true,
+    "tries": 1
+  },
+  "e8e7d8298e21405a.mp3": {
+    "text": "ran, run, ran, run.",
+    "heard": "ran, run, ran, run",
+    "ok": true,
+    "tries": 1
+  },
+  "e9107e6966dc3c94.mp3": {
+    "text": "Is it ready?",
+    "heard": "Is it ready?",
+    "ok": true,
+    "tries": 0
+  },
+  "e91e4168d0f41cb3.mp3": {
+    "text": "rent",
+    "heard": "rent",
+    "ok": true,
+    "tries": 1
+  },
+  "e95240f265d98d3a.mp3": {
+    "text": "Traffic was terrible this morning.",
+    "heard": "Traffic was terrible this morning.",
+    "ok": true,
+    "tries": 0
+  },
+  "e964f1e529cda437.mp3": {
+    "text": "What do you want to do?",
+    "heard": "What do you want to do?",
+    "ok": true,
+    "tries": 0
+  },
+  "e967b3e5d51e1751.mp3": {
+    "text": "tire",
+    "heard": "tire",
+    "ok": true,
+    "tries": 1
+  },
+  "e970bfe73c2394fa.mp3": {
+    "text": "method",
+    "heard": "Method",
+    "ok": true,
+    "tries": 1
+  },
+  "e990bf338358e357.mp3": {
+    "text": "deep",
+    "heard": "deep",
+    "ok": true,
+    "tries": 1
+  },
+  "e995eba81b97469e.mp3": {
+    "text": "Thanks for the birthday gift.",
+    "heard": "Thanks for the birthday gift.",
+    "ok": true,
+    "tries": 1
+  },
+  "e9ba1a10c53cee04.mp3": {
+    "text": "ham",
+    "heard": "Ham",
+    "ok": true,
+    "tries": 1
+  },
+  "e9baf2b7425180dd.mp3": {
+    "text": "travel",
+    "heard": "Travel",
+    "ok": true,
+    "tries": 1
+  },
+  "e9e6a2882763477c.mp3": {
+    "text": "think",
+    "heard": "Think",
+    "ok": true,
+    "tries": 0
+  },
+  "ea39c77f71d7d4b4.mp3": {
+    "text": "I really like coffee.",
+    "heard": "I really like coffee.",
+    "ok": true,
+    "tries": 0
+  },
+  "ea521b147edd84c1.mp3": {
+    "text": "waited, wait, waited, wait.",
+    "heard": "Waited, wait. Waited, wait.",
+    "ok": true,
+    "tries": 3
+  },
+  "ea5a64d59f162c72.mp3": {
+    "text": "Is this going to happen again?",
+    "heard": "Is this going to happen again?",
+    "ok": true,
+    "tries": 1
+  },
+  "ea68eb488d5d86f2.mp3": {
+    "text": "How long have you been feeling this way?",
+    "heard": "How long have you been feeling this way?",
+    "ok": true,
+    "tries": 1
+  },
+  "eafc0831e8bc86c0.mp3": {
+    "text": "shop",
+    "heard": "shop",
+    "ok": true,
+    "tries": 1
+  },
+  "ebcc4c1d939f5d31.mp3": {
+    "text": "Okay. When do you think we'll have the next version?",
+    "heard": "Okay, when do you think we'll have the next version?",
+    "ok": true,
+    "tries": 1
+  },
+  "ebda8cc2a8727604.mp3": {
+    "text": "smile",
+    "heard": "Smile.",
+    "ok": true,
+    "tries": 1
+  },
+  "eca85d62e67e4a64.mp3": {
+    "text": "bed",
+    "heard": "bed",
+    "ok": true,
+    "tries": 0
+  },
+  "ecc4f4f0a841d54c.mp3": {
+    "text": "maps",
+    "heard": "Maps",
+    "ok": true,
+    "tries": 1
+  },
+  "eccd41aef3fb2b39.mp3": {
+    "text": "act",
+    "heard": "Act",
+    "ok": true,
+    "tries": 1
+  },
+  "ecd61ac884242a33.mp3": {
+    "text": "Come on — we're one of your biggest customers. Can't you make an exception?",
+    "heard": "Come on, we're one of your biggest customers. Can't you make an exception?",
+    "ok": true,
+    "tries": 1
+  },
+  "ed1114c012cee5a4.mp3": {
+    "text": "help",
+    "heard": "help",
+    "ok": true,
+    "tries": 1
+  },
+  "ed5c586fe10a4c8b.mp3": {
+    "text": "photographic",
+    "heard": "Photographic",
+    "ok": true,
+    "tries": 0
+  },
+  "ed71ec23005fc1c1.mp3": {
+    "text": "late",
+    "heard": "late",
+    "ok": true,
+    "tries": 1
+  },
+  "ed7dd6a3d93fa212.mp3": {
+    "text": "tile",
+    "heard": "Tile",
+    "ok": true,
+    "tries": 1
+  },
+  "ed863e440e9a207e.mp3": {
+    "text": "shot",
+    "heard": "Shot",
+    "ok": true,
+    "tries": 1
+  },
+  "ed956cec64d6b89d.mp3": {
+    "text": "What are you planning to do next month?",
+    "heard": "What are you planning to do next month?",
+    "ok": true,
+    "tries": 1
+  },
+  "edf07886aac48bd5.mp3": {
+    "text": "Thank you for your time today. I'll be brief. We need a decision on the budget by Friday.",
+    "heard": "Thank you for your time today. I'll be brief. We need a decision on the budget by Friday.",
+    "ok": true,
+    "tries": 1
+  },
+  "ee91fb47861700fa.mp3": {
+    "text": "This is the thing that bothers them.",
+    "heard": "This is the thing that bothers them.",
+    "ok": true,
+    "tries": 1
+  },
+  "ee9c9ddafd6cb956.mp3": {
+    "text": "She walk to work.",
+    "heard": "She walk to work.",
+    "ok": true,
+    "tries": 2
+  },
+  "eef44e6261a154f6.mp3": {
+    "text": "What does a normal day look like for you?",
+    "heard": "What does a normal day look like for you?",
+    "ok": true,
+    "tries": 1
+  },
+  "f01ed496b96dda89.mp3": {
+    "text": "rate, late, rate, late.",
+    "heard": "rate - late rate - late",
+    "ok": true,
+    "tries": 1
+  },
+  "f024b659ed4bf597.mp3": {
+    "text": "What are you doing about it?",
+    "heard": "What are you doing about it?",
+    "ok": true,
+    "tries": 1
+  },
+  "f04339b9b4216202.mp3": {
+    "text": "I need two bag.",
+    "heard": "I need two bag.",
+    "ok": true,
+    "tries": 1
+  },
+  "f09bdc5626379115.mp3": {
+    "text": "net, nut, net, nut.",
+    "heard": "net nut net nut",
+    "ok": true,
+    "tries": 1
+  },
+  "f11d4504e0bf1b3a.mp3": {
+    "text": "fool",
+    "heard": "fool",
+    "ok": true,
+    "tries": 2
+  },
+  "f1314d0c9206bfb0.mp3": {
+    "text": "cab",
+    "heard": "Cab",
+    "ok": true,
+    "tries": 1
+  },
+  "f15e3041a27c3a9e.mp3": {
+    "text": "I can do it, but I can't do it today.",
+    "heard": "I can do it, but I can't do it today.",
+    "ok": true,
+    "tries": 0
+  },
+  "f179e3958e08956b.mp3": {
+    "text": "guitar",
+    "heard": "guitar",
+    "ok": true,
+    "tries": 1
+  },
+  "f19d545f832e0358.mp3": {
+    "text": "Great talk, thank you. What's the biggest challenge you see with your idea?",
+    "heard": "Great talk, thank you. What's the biggest challenge you see with your idea?",
+    "ok": true,
+    "tries": 1
+  },
+  "f1e0405bad486c1c.mp3": {
+    "text": "pool",
+    "heard": "pool",
+    "ok": true,
+    "tries": 1
+  },
+  "f221c77e7e26de07.mp3": {
+    "text": "mud",
+    "heard": "mud",
+    "ok": true,
+    "tries": 1
+  },
+  "f237e4c9927a9dcc.mp3": {
+    "text": "Bring the van back by seven.",
+    "heard": "Bring the van back by seven.",
+    "ok": true,
+    "tries": 1
+  },
+  "f2483ca33399e696.mp3": {
+    "text": "lock",
+    "heard": "lock",
+    "ok": true,
+    "tries": 2
+  },
+  "f2b2cc8f0643504e.mp3": {
+    "text": "map, mop, map, mop.",
+    "heard": "Map, mop, map, mop.",
+    "ok": true,
+    "tries": 1
+  },
+  "f2b75f1b51e64d0e.mp3": {
+    "text": "played",
+    "heard": "Played.",
+    "ok": true,
+    "tries": 0
+  },
+  "f2bf94ad453b246b.mp3": {
+    "text": "Very wet, very warm.",
+    "heard": "Very wet, very warm.",
+    "ok": true,
+    "tries": 1
+  },
+  "f2cda2e9637b9ef6.mp3": {
+    "text": "socks",
+    "heard": "Socks",
+    "ok": true,
+    "tries": 1
+  },
+  "f30e6c45adb079fb.mp3": {
+    "text": "youth",
+    "heard": "Youth",
+    "ok": true,
+    "tries": 1
+  },
+  "f32eadf0d6c5ab4e.mp3": {
+    "text": "rug",
+    "heard": "rug",
+    "ok": true,
+    "tries": 1
+  },
+  "f3433ea1dbdc95b0.mp3": {
+    "text": "You meet your CEO in the elevator. Pitch an idea you have.",
+    "heard": "You meet your CEO in the elevator. Pitch an idea you have.",
+    "ok": true,
+    "tries": 1
+  },
+  "f35aa4db14b2d826.mp3": {
+    "text": "Every Thursday, Will drives his van over the bridge to visit his mother.",
+    "heard": "Every Thursday, Will drives his van over the bridge to visit his mother.",
+    "ok": true,
+    "tries": 1
+  },
+  "f4755f7b98e80170.mp3": {
+    "text": "volt, bolt, volt, bolt.",
+    "heard": "Volt, bolt, volt, bolt.",
+    "ok": true,
+    "tries": 1
+  },
+  "f49aae313513ec2f.mp3": {
+    "text": "hut",
+    "heard": "hut",
+    "ok": true,
+    "tries": 1
+  },
+  "f504170a5ca9915b.mp3": {
+    "text": "Canadian",
+    "heard": "Canadian",
+    "ok": true,
+    "tries": 1
+  },
+  "f50faefc788638e3.mp3": {
+    "text": "visit",
+    "heard": "Visit",
+    "ok": true,
+    "tries": 1
+  },
+  "f51166acaec01bea.mp3": {
+    "text": "Describe a recent win at work.",
+    "heard": "Describe a recent win at work.",
+    "ok": true,
+    "tries": 1
+  },
+  "f58884aef2657481.mp3": {
+    "text": "long",
+    "heard": "Long",
+    "ok": true,
+    "tries": 2
+  },
+  "f58a97c0dc120475.mp3": {
+    "text": "pirate, pilot, pirate, pilot.",
+    "heard": "pirate, pilot, pirate, pilot",
+    "ok": true,
+    "tries": 1
+  },
+  "f5f5aa6b762f23f7.mp3": {
+    "text": "Your turn: answer in your own words.",
+    "heard": "Your turn. Answer in your own words.",
+    "ok": true,
+    "tries": 1
+  },
+  "f6e21971655d3d50.mp3": {
+    "text": "garage",
+    "heard": "Garage",
+    "ok": true,
+    "tries": 0
+  },
+  "f71d38aa8ec0fde5.mp3": {
+    "text": "hair",
+    "heard": "hair",
+    "ok": true,
+    "tries": 1
+  },
+  "f7c1a85a61425f2a.mp3": {
+    "text": "Because it saves every customer an hour a week, and we can build it in a month with the team we have.",
+    "heard": "Because it saves every customer an hour a week, and we can build it in a month with the team we have.",
+    "ok": true,
+    "tries": 1
+  },
+  "f841e3d01db09dfe.mp3": {
+    "text": "fun",
+    "heard": "Fun",
+    "ok": true,
+    "tries": 1
+  },
+  "f8762cb9d4004769.mp3": {
+    "text": "cups, cup, cups, cup.",
+    "heard": "cups, cup, cups, cup",
+    "ok": true,
+    "tries": 1
+  },
+  "f89d39b65dac0135.mp3": {
+    "text": "vow, wow, vow, wow.",
+    "heard": "vow, wow, vow, wow.",
+    "ok": true,
+    "tries": 1
+  },
+  "f8b2166c41f1e152.mp3": {
+    "text": "bolt, volt, bolt, volt.",
+    "heard": "bolt, volt, bolt, volt",
+    "ok": true,
+    "tries": 1
+  },
+  "f945768b73e4c10c.mp3": {
+    "text": "theme",
+    "heard": "Theme",
+    "ok": true,
+    "tries": 1
+  },
+  "f94adbdfb0784e98.mp3": {
+    "text": "top",
+    "heard": "top",
+    "ok": true,
+    "tries": 1
+  },
+  "f9515dc6d1ef873d.mp3": {
+    "text": "Why would you wait?",
+    "heard": "Why would you wait?",
+    "ok": true,
+    "tries": 0
+  },
+  "f98800bd01cf9bb4.mp3": {
+    "text": "I sink this is a good idea.",
+    "heard": "I sink this is a good idea.",
+    "ok": true,
+    "tries": 2
+  },
+  "f99e4a748ce43bab.mp3": {
+    "text": "added, add, added, add.",
+    "heard": "added, add, added, add",
+    "ok": true,
+    "tries": 2
+  },
+  "f9e2d76ee8978038.mp3": {
+    "text": "We will visit the village very soon.",
+    "heard": "We will visit the village very soon.",
+    "ok": true,
+    "tries": 1
+  },
+  "f9e9b4d90e8d474f.mp3": {
+    "text": "development",
+    "heard": "development",
+    "ok": true,
+    "tries": 1
+  },
+  "f9ea63462ad552b3.mp3": {
+    "text": "bat",
+    "heard": "bat",
+    "ok": true,
+    "tries": 1
+  },
+  "f9f88d964949b0b4.mp3": {
+    "text": "Tell me about a problem you solved at work. What did you do?",
+    "heard": "Tell me about a problem you solved at work. What did you do?",
+    "ok": true,
+    "tries": 1
+  },
+  "fa4b9d8260d8249b.mp3": {
+    "text": "rake",
+    "heard": "rake",
+    "ok": true,
+    "tries": 1
+  },
+  "fa81822e65e1f7e4.mp3": {
+    "text": "cable",
+    "heard": "Cable",
+    "ok": true,
+    "tries": 1
+  },
+  "fb092764b08c201b.mp3": {
+    "text": "pill",
+    "heard": "pill",
+    "ok": true,
+    "tries": 1
+  },
+  "fb1122f660b8a6c5.mp3": {
+    "text": "This will take two extra weeks. The new feature touches billing, and we won't rush that. You'll have it by the twentieth.",
+    "heard": "This will take two extra weeks. The new feature touches billing, and we won't rush that. You'll have it by the 20th.",
+    "ok": true,
+    "tries": 0
+  },
+  "fb1b323b0a6c072f.mp3": {
+    "text": "We should try the new design.",
+    "heard": "We should try the new design.",
+    "ok": true,
+    "tries": 1
+  },
+  "fb4147563effae91.mp3": {
+    "text": "The report will be ready tomorrow at noon. I underestimated the data cleanup, and I've asked for help so it won't slip again.",
+    "heard": "The report will be ready tomorrow at noon. I underestimated the data cleanup, and I've asked for help, so it won't slip again.",
+    "ok": true,
+    "tries": 1
+  },
+  "fba5533eaf06eac6.mp3": {
+    "text": "planted, plant, planted, plant.",
+    "heard": "planted, plant, planted, plant",
+    "ok": true,
+    "tries": 1
+  },
+  "fbc5096d5ce2532a.mp3": {
+    "text": "Let me think about it. Is there anything else I should know?",
+    "heard": "Let me think about it. Is there anything else I should know?",
+    "ok": true,
+    "tries": 1
+  },
+  "fbc951d37a7ec4d5.mp3": {
+    "text": "The vest gate is open.",
+    "heard": "The vestgate is open.",
+    "ok": true,
+    "tries": 1
+  },
+  "fc0dca46941cb4bc.mp3": {
+    "text": "I want to ask a lot of questions.",
+    "heard": "I want to ask a lot of questions.",
+    "ok": true,
+    "tries": 1
+  },
+  "fc4a5901d9a9112b.mp3": {
+    "text": "We should do this again sometime. What works for you?",
+    "heard": "We should do this again sometime. What works for you?",
+    "ok": true,
+    "tries": 1
+  },
+  "fc70fb265846422e.mp3": {
+    "text": "mouse",
+    "heard": "mouse",
+    "ok": true,
+    "tries": 0
+  },
+  "fc75c5b58e36b191.mp3": {
+    "text": "We moved to a village by the river.",
+    "heard": "We moved to a village by the river.",
+    "ok": true,
+    "tries": 1
+  },
+  "fc9ddcc7564359f0.mp3": {
+    "text": "painted, paint, painted, paint.",
+    "heard": "painted, paint, painted, paint",
+    "ok": true,
+    "tries": 1
+  },
+  "fcfcf3983dd8c2cf.mp3": {
+    "text": "economic",
+    "heard": "Economic",
+    "ok": true,
+    "tries": 0
+  },
+  "fd584d4dfffce5aa.mp3": {
+    "text": "days",
+    "heard": "days",
+    "ok": true,
+    "tries": 1
+  },
+  "fdd88547f190e134.mp3": {
+    "text": "Every single customer told us the same thing. They want it faster.",
+    "heard": "Every single customer told us the same thing: they want it faster.",
+    "ok": true,
+    "tries": 1
+  },
+  "fe08772c2ff83bee.mp3": {
+    "text": "Hiring. If we can't fill two engineering roles by March, the launch slips.",
+    "heard": "Hiring. If we can't fill two engineering roles by March, the launch slips.",
+    "ok": true,
+    "tries": 1
+  },
+  "fe246f6613ae7ad0.mp3": {
+    "text": "Did you live the keys here?",
+    "heard": "Did you live the keys here?",
+    "ok": true,
+    "tries": 1
+  },
+  "fe8349559366d5cf.mp3": {
+    "text": "wall",
+    "heard": "wall",
+    "ok": true,
+    "tries": 2
+  },
+  "ff0540bf46cc55d5.mp3": {
+    "text": "Could you send me the details by Friday afternoon?",
+    "heard": "Could you send me the details by Friday afternoon?",
+    "ok": true,
+    "tries": 1
+  },
+  "ff5ea4b413cd5c0b.mp3": {
+    "text": "Cats, hats and bats.",
+    "heard": "Cats, hats, and bats.",
+    "ok": true,
+    "tries": 1
+  },
+  "ff61c3f939041ab6.mp3": {
+    "text": "Salt and pepper, please.",
+    "heard": "Salt and pepper, please.",
+    "ok": true,
+    "tries": 0
+  },
+  "ff71d7ebca8cc4e4.mp3": {
+    "text": "Please review my proposal by Thursday.",
+    "heard": "Please review my proposal by Thursday.",
+    "ok": true,
+    "tries": 1
+  },
+  "ff88301e5cfabe32.mp3": {
+    "text": "smiled",
+    "heard": "smiled",
+    "ok": true,
+    "tries": 1
+  },
+  "ff92e7d174967862.mp3": {
+    "text": "Tell me what you do and why it matters.",
+    "heard": "Tell me what you do, and why it matters.",
+    "ok": true,
+    "tries": 1
+  },
+  "ffd4cfbe3ba32428.mp3": {
+    "text": "looked, look, looked, look.",
+    "heard": "looked, look, looked, look",
+    "ok": true,
+    "tries": 2
+  }
+}
