@@ -1,45 +1,25 @@
 {
   "name": "accent-quest",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
   "scripts": {
-    "dev": "next dev",
-    "build": "next build",
-    "start": "next start",
-    "lint": "eslint",
-    "test": "tsx scripts/logic-check.ts",
-    "audio:generate": "tsx scripts/generate-audio.ts",
-    "db:generate": "drizzle-kit generate",
-    "db:migrate": "tsx scripts/db-migrate.ts",
-    "wordbank:build": "tsx scripts/build-word-bank.ts",
-    "pools:build": "tsx scripts/build-field-pools.ts"
-  },
-  "dependencies": {
-    "@anthropic-ai/sdk": "^0.131.0",
-    "@clerk/nextjs": "^7.9.25",
-    "@neondatabase/serverless": "^1.2.0",
-    "canvas-confetti": "^1.9.4",
-    "cmu-pronouncing-dictionary": "^3.0.0",
-    "drizzle-orm": "^0.45.4",
-    "lucide-react": "^1.52.0",
-    "microsoft-cognitiveservices-speech-sdk": "^1.52.0",
-    "next": "16.4.5",
-    "openai": "^7.30.0",
-    "react": "19.3.0",
-    "react-dom": "19.3.0",
-    "zod": "^4.6.7"
-  },
-  "devDependencies": {
-    "@tailwindcss/turbopack": "^4",
-    "@types/canvas-confetti": "^1.9.0",
-    "@types/node": "^20",
-    "@types/react": "^19",
-    "@types/react-dom": "^19",
-    "drizzle-kit": "^0.31.11",
-    "eslint": "^9",
-    "eslint-config-next": "16.4.5",
-    "tailwindcss": "^4",
-    "tsx": "^4.23.15",
-    "typescript": "^5"
+    "dev": "node scripts/dev.mjs",
+    "dev:api": "npm run dev -w @accent-quest/api",
+    "dev:web": "npm run dev -w @accent-quest/web",
+    "build": "npm run build -w @accent-quest/api && npm run build -w @accent-quest/web",
+    "start:api": "npm run start -w @accent-quest/api",
+    "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint -w @accent-quest/web",
+    "test": "npm run test -w @accent-quest/api",
+    "smoke": "npm run smoke -w @accent-quest/api",
+    "db:generate": "npm run db:generate -w @accent-quest/api",
+    "db:migrate": "npm run db:migrate -w @accent-quest/api",
+    "audio:generate": "npm run audio:generate -w @accent-quest/api",
+    "wordbank:build": "npm run wordbank:build -w @accent-quest/api",
+    "pools:build": "npm run pools:build -w @accent-quest/api"
   }
 }

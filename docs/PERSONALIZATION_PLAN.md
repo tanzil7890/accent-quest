@@ -530,3 +530,22 @@ native-language packs) stay accent-only.
   course, skills grouped by course, badges for both courses' phases.
 - Verified: 306 logic checks; DB round trip (focus states, drill lesson, booster, mixed
   review, due spaced review); 1,005 voice clips, 0 unverified.
+
+---
+
+## 12. Architecture: one backend, many clients (monorepo, as built)
+
+Decisions (user): native **Swift** iPhone app later; backend on **Node.js** (Hono); hosted on
+**Railway** later, local dev for now.
+
+- `packages/core` — shared TypeScript (curriculum, scoring, rules, types, API contract).
+- `apps/api` — the backend: all 12 former Next.js API routes under `/v1`, Clerk Bearer tokens,
+  CORS for the website's origins, `GET /v1/openapi.json` generated from the contract.
+- `apps/web` — the website, now a pure client of the API (`src/lib/api.ts`).
+- Verified: typecheck (3 packages), 306 logic checks, `npm run smoke` (every route against the
+  real database, Claude, OpenAI and Azure with a temporary learner), production builds of both,
+  website → API from a real browser (CORS), signed-out redirect.
+
+Next (step 3): move speech scoring into the backend (stream audio to the API) so the iPhone app
+needs no scoring code; then full response schemas in the OpenAPI file and server-built lesson and
+progress views for the Swift app (step 4).
