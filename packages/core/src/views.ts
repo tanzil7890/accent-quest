@@ -476,6 +476,7 @@ export interface PlanView {
   reviewDays: readonly number[];
   /** The course in the learner's order, with why each level is where it is. */
   order: { levelId: string; step: number; title: string; status: LevelStatus; testOut: boolean; focus: boolean; reason: string | null }[];
+  /** Plan changes, newest first (up to 30). */
   events: PlanEvent[];
   /** Accent check-ups, oldest first. */
   checks: SpeechProfile[];
@@ -532,7 +533,7 @@ export function planView(state: AppState, now: Date): PlanView {
         reason: plan?.reasons[level.id] ?? null,
       };
     }),
-    events: state.events.slice(-30),
+    events: state.events.slice(0, 30),
     checks: state.checks.filter((c) => c.kind !== "speaking"),
   };
 }

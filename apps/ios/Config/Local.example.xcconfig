@@ -1,0 +1,16 @@
+// Copy to Local.xcconfig (git-ignored) and fill in. Needed for TestFlight / App Store builds.
+
+// Your Apple Developer team id (developer.apple.com → Membership details), 10 characters.
+AQ_DEVELOPMENT_TEAM = ABCDE12345
+
+// A bundle id you own; the same one as the app record in App Store Connect.
+AQ_BUNDLE_ID = com.yourcompany.accentquest
+
+// Release builds: the hosted backend (Railway), https. "/$()/" keeps "//" from starting a comment.
+AQ_RELEASE_API_BASE_URL = https:/$()/your-api.up.railway.app
+
+// Debug builds on a real iPhone: this Mac's network address (the simulator can keep localhost).
+// AQ_DEBUG_API_BASE_URL = http:/$()/192.168.1.20:4000
+
+// Clerk production instance's publishable key, for Release builds only.
+AQ_CLERK_PUBLISHABLE_KEY[config=Release] = pk_live_...

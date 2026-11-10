@@ -2,14 +2,16 @@ import AccentQuestAPI
 import Charts
 import SwiftUI
 
-/// Progress: totals, each course, recent scores, skills and badges (GET /v1/progress).
+/// Progress: totals, links to the plan and the weekly report, each course, recent scores,
+/// skills and badges (GET /v1/progress).
 struct ProgressScreen: View {
     @Environment(AppSession.self) private var session
     @State private var progress: S.ProgressView?
     @State private var error: String?
 
     var body: some View {
-        NavigationStack {
+        @Bindable var session = session
+        NavigationStack(path: $session.progressPath) {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
                     if let error { ErrorBanner(message: error) { Task { await load() } } }
@@ -21,7 +23,43 @@ struct ProgressScreen: View {
             .navigationTitle("Progress")
             .refreshable { await load() }
             .task(id: session.revision) { await load() }
+            .navigationDestination(for: ProgressRoute.self) { route in
+                switch route {
+                case .plan: PlanScreen()
+                case .report: ReportScreen()
+                }
+            }
         }
+    }
+
+    private var links: some View {
+        VStack(spacing: 0) {
+            if session.state?.profile?.tracks.contains(.accent) == true {
+                link(.plan, "map.fill", Theme.violet, "My plan", "Focus areas, every sound, and why your course is in this order")
+                Divider().padding(.leading, 56)
+            }
+            link(.report, "doc.text.fill", Theme.brand, "Weekly report", "Your wins, this week vs. last, and what's next")
+        }
+        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16))
+    }
+
+    private func link(_ route: ProgressRoute, _ icon: String, _ color: Color, _ title: String, _ detail: String) -> some View {
+        NavigationLink(value: route) {
+            HStack(spacing: 12) {
+                Image(systemName: icon)
+                    .foregroundStyle(.white)
+                    .frame(width: 32, height: 32)
+                    .background(color, in: RoundedRectangle(cornerRadius: 8))
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(title).font(.headline).foregroundStyle(.primary)
+                    Text(detail).font(.caption).foregroundStyle(.secondary).multilineTextAlignment(.leading)
+                }
+                Spacer(minLength: 0)
+                Image(systemName: "chevron.right").font(.caption.bold()).foregroundStyle(.tertiary)
+            }
+            .padding(12)
+        }
+        .buttonStyle(.plain)
     }
 
     @ViewBuilder
@@ -32,6 +70,7 @@ struct ProgressScreen: View {
             stat("crown.fill", Theme.gold, "\(Int(p.graduated))/\(Int(p.totalLevels))", "Levels graduated")
             stat("mic.fill", Theme.brand, "\(Int(p.sessions))", "Sessions")
         }
+        links
         ForEach(p.courses, id: \.track) { course in
             Card {
                 HStack {

@@ -48,4 +48,6 @@ next-env.d.ts
 
 # iPhone app secrets (Clerk publishable key)
 apps/ios/Config/Secrets.xcconfig
+apps/ios/Config/Local.xcconfig
+apps/ios/build/
 xcuserdata/

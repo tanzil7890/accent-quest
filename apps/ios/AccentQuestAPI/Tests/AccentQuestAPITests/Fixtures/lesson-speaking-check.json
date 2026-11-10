@@ -10,14 +10,51 @@
   "adaptive": false,
   "retryPenalty": 10,
   "minutes": 4,
+  "intro": {
+    "kind": "speaking",
+    "title": "Your speaking check",
+    "minutes": 4,
+    "summary": "We measure how clearly and confidently you speak: point first, concise, confident words, fillers, pace, endings and variety.",
+    "parts": [
+      {
+        "icon": "reframe",
+        "title": "Say it with confidence",
+        "body": "Turn one weak, hedgy sentence into a strong one."
+      },
+      {
+        "icon": "script",
+        "title": "Read with authority",
+        "body": "Three short sentences, calm and steady."
+      },
+      {
+        "icon": "questions",
+        "title": "Two questions",
+        "body": "Answer out loud, point first, inside the time."
+      }
+    ],
+    "notes": [
+      {
+        "icon": "tries",
+        "text": "One try each. Speak the way you would at work — we want to hear your own style."
+      },
+      {
+        "icon": "privacy",
+        "text": "To count every “um”, your recording is sent to OpenAI to be written down word for word, and Claude reads the words to check your structure. We never store your voice or what you said — and it's fine to use made-up details."
+      },
+      {
+        "icon": "quiet",
+        "text": "A quiet room and headphones with a mic give the most accurate results. Noisy recordings are left out."
+      }
+    ]
+  },
   "items": [
     {
-      "key": "dx-speaking-all-9-0",
+      "key": "dx-speaking-all-11-0",
       "ex": {
         "kind": "reframe",
-        "weak": "I think maybe we could kind of try a different approach?",
-        "model": "Let's try a different approach.",
-        "id": "dx-speaking-all-9"
+        "weak": "I guess the numbers are sort of better than last month, hopefully.",
+        "model": "The numbers are better than last month.",
+        "id": "dx-speaking-all-11"
       },
       "section": "Say it with confidence",
       "role": "check",
@@ -25,8 +62,8 @@
         "kind": "speaking",
         "exercise": "reframe",
         "focus": null,
-        "weak": "I think maybe we could kind of try a different approach?",
-        "model": "Let's try a different approach."
+        "weak": "I guess the numbers are sort of better than last month, hopefully.",
+        "model": "The numbers are better than last month."
       },
       "attempts": {
         "max": 1,
@@ -64,7 +101,34 @@
       }
     },
     {
-      "key": "dx-speaking-all-0-2",
+      "key": "dx-speaking-all-1-2",
+      "ex": {
+        "kind": "answer",
+        "prompt": "Your project is two weeks late. Tell your manager.",
+        "seconds": 30,
+        "id": "dx-speaking-all-1"
+      },
+      "section": "Answer the question",
+      "role": "check",
+      "speech": {
+        "kind": "speaking",
+        "exercise": "answer",
+        "focus": null,
+        "prompt": "Your project is two weeks late. Tell your manager.",
+        "limit": 30
+      },
+      "attempts": {
+        "max": 1,
+        "showModel": false,
+        "autoPlay": null
+      },
+      "label": {
+        "kind": "section",
+        "text": "Answer the question"
+      }
+    },
+    {
+      "key": "dx-speaking-all-0-3",
       "ex": {
         "kind": "answer",
         "prompt": "Tell me what you do and why it matters.",
@@ -78,33 +142,6 @@
         "exercise": "answer",
         "focus": null,
         "prompt": "Tell me what you do and why it matters.",
-        "limit": 40
-      },
-      "attempts": {
-        "max": 1,
-        "showModel": false,
-        "autoPlay": null
-      },
-      "label": {
-        "kind": "section",
-        "text": "Answer the question"
-      }
-    },
-    {
-      "key": "dx-speaking-all-3-3",
-      "ex": {
-        "kind": "answer",
-        "prompt": "What's one change your company should make, and why?",
-        "seconds": 40,
-        "id": "dx-speaking-all-3"
-      },
-      "section": "Answer the question",
-      "role": "check",
-      "speech": {
-        "kind": "speaking",
-        "exercise": "answer",
-        "focus": null,
-        "prompt": "What's one change your company should make, and why?",
         "limit": 40
       },
       "attempts": {

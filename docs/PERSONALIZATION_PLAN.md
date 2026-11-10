@@ -602,7 +602,7 @@ Decisions (user): native **Swift** iPhone app later; backend on **Node.js** (Hon
   services, every response validated against the description; `swift test` 5 tests (all fixtures
   decode); typecheck, lint, both production builds.
 
-### The iPhone app (started)
+### The iPhone app
 
 - `apps/ios/AccentQuest.xcodeproj` (synchronized folder, no project generator), SwiftUI, iOS 17+,
   Swift 5 mode. Packages: Clerk iOS 1.6.1 (ClerkKit + ClerkKitUI `AuthView`), the local
@@ -624,5 +624,28 @@ Decisions (user): native **Swift** iPhone app later; backend on **Node.js** (Hon
   quests updated); a Clear & Confident answer scored with Whisper + Claude (seven areas, tip,
   tighter version); progress and settings.
 
-Next for the app: editing settings in the app, the check-up intro screens, plan and weekly report
-screens, icons and a launch screen, TestFlight.
+### The iPhone app: settings, plan, report, check-up intro, TestFlight
+
+- **Settings** edit everything the website's do: courses and main focus, name, first language,
+  English goal, role, field, daily goal (each change shows at once and saves with `PATCH /v1/me`;
+  `""` clears a choice, since Swift leaves nil values out), company sharing when it was asked,
+  reset progress, and **delete account** (`DELETE /v1/me`: the user row, which every learner table
+  cascades from, then the Clerk user; App Store rule 5.1.1(v)).
+- **My plan** (`GET /v1/plan`) and the **weekly report** (`GET /v1/report/weekly`) in the Progress
+  tab; Learn's suggestions that point at them open them there. Weekly and full check-ups start from
+  the plan.
+- **Check-up intros** come from the server with the lesson (`Lesson.intro`, built by
+  `checkupIntro` in `checkups.ts`); the website's check-up page uses the same text now.
+- Report rows carry a ready-made `detail` line (stage · how it's taught · weekly trend), used by
+  the website and the app alike.
+- Fixed on the way: the plan view returned the *oldest* 30 plan changes once there were more than
+  30 (events are stored newest first); it now returns the newest.
+- **App icon** drawn by `apps/ios/scripts/make-icon.swift` (no SF Symbols, which the App Store
+  doesn't allow in icons); privacy manifest; export compliance; app category.
+- **TestFlight**: team, bundle id, servers and the production Clerk key live in a git-ignored
+  `Config/Local.xcconfig`; `apps/ios/scripts/testflight.sh` checks them, archives and uploads.
+  What needs the Apple Developer and Clerk accounts: `apps/ios/TESTFLIGHT.md`.
+- Verified: logic checks (new: report detail lines, newest plan changes), `npm run smoke`
+  (including account deletion), `swift test`, an unsigned Release archive (icon, privacy manifest,
+  Info.plist keys), and in the simulator against the test server: editing each setting (checked on
+  the server), plan, weekly report, the weekly check-up's intro, reset and delete.

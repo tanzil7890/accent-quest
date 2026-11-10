@@ -40,6 +40,11 @@ export interface AudioClips {
   clips: Record<string, string>;
 }
 
+/** DELETE /v1/me: the account and everything saved for it are gone. */
+export interface AccountDeleted {
+  deleted: true;
+}
+
 /** Health check (GET /v1/health). */
 export interface Health {
   ok: boolean;
@@ -71,5 +76,6 @@ export const API_TYPES = [
   "RoleplayList",
   "Options",
   "AudioClips",
+  "AccountDeleted",
   "Health",
 ] as const;

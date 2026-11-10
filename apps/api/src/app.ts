@@ -66,11 +66,22 @@ export interface AppOptions {
   speech?: Partial<SpeechDeps>;
   /** Where the pre-generated voice clips are served (default: the first web origin). */
   audioBase?: string;
+  /** Deletes the learner's sign-in (default: their Clerk user). Replaced in tests. */
+  deleteSignIn?: (userId: string) => Promise<void>;
+}
+
+/** Delete the Clerk user; one that's already gone is fine. */
+async function deleteClerkUser(userId: string) {
+  try {
+    await clerk().users.deleteUser(userId);
+  } catch (err) {
+    if ((err as { status?: number }).status !== 404) throw err;
+  }
 }
 
 const noStore = { "Cache-Control": "no-store" } as const;
 
-export function createApp({ authenticate, origins, speech, audioBase }: AppOptions) {
+export function createApp({ authenticate, origins, speech, audioBase, deleteSignIn = deleteClerkUser }: AppOptions) {
   const app = new Hono<Env>();
 
   app.use(
@@ -216,6 +227,24 @@ export function createApp({ authenticate, origins, speech, audioBase }: AppOptio
       return c.json((await loadState(userId))!.state, 200, noStore);
     } catch (err) {
       return errorResponse(err, "reset");
+    }
+  });
+
+  /**
+   * Delete the account: every saved row (profile, progress, check-ups, coach notes), then the
+   * sign-in itself. Can't be undone. (App Store rule: apps that create accounts must offer this.)
+   */
+  v1.delete("/me", async (c) => {
+    if (!hasDatabase()) return noDatabase();
+    const { userId } = c.get("auth");
+    if (!allow(`delete:${userId}`, 3)) return tooMany();
+    try {
+      await getDb().delete(schema.users).where(eq(schema.users.id, userId));
+      await deleteSignIn(userId);
+      return c.json({ deleted: true }, 200, noStore);
+    } catch (err) {
+      console.error("[delete-account]", err);
+      return c.json({ error: "Couldn't delete your account. Please try again." }, 500);
     }
   });
 

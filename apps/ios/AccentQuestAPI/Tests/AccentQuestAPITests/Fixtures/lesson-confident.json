@@ -25,6 +25,7 @@
   "adaptive": false,
   "retryPenalty": 10,
   "minutes": null,
+  "intro": null,
   "items": [
     {
       "key": "cc-point-6-0",
@@ -70,12 +71,12 @@
       "label": null
     },
     {
-      "key": "cc-fillers-5-2",
+      "key": "dx-drill-cc-fillers-2-2",
       "ex": {
         "kind": "deliver",
-        "text": "Our goal this year is simple. Grow revenue. Keep our customers. And build a team we're proud of.",
-        "aim": "Pause at each full stop. No fillers.",
-        "id": "cc-fillers-5"
+        "text": "I have one request / please send the numbers / by Friday at noon.",
+        "aim": "Pause silently at each ⏸ — close your mouth, no “um”.",
+        "id": "dx-drill-cc-fillers-2"
       },
       "role": "focus",
       "area": "cc-fillers",
@@ -83,7 +84,7 @@
         "kind": "speaking",
         "exercise": "deliver",
         "focus": "cc-fillers",
-        "script": "Our goal this year is simple. Grow revenue. Keep our customers. And build a team we're proud of."
+        "script": "I have one request / please send the numbers / by Friday at noon."
       },
       "attempts": {
         "max": 3,
@@ -96,29 +97,7 @@
       }
     },
     {
-      "key": "cc-point-8-3",
-      "ex": {
-        "kind": "reframe",
-        "weak": "I know this is a long story, but in the end I think we should probably say no.",
-        "model": "We should say no. Here's why.",
-        "id": "cc-point-8"
-      },
-      "speech": {
-        "kind": "speaking",
-        "exercise": "reframe",
-        "focus": "cc-point",
-        "weak": "I know this is a long story, but in the end I think we should probably say no.",
-        "model": "We should say no. Here's why."
-      },
-      "attempts": {
-        "max": 3,
-        "showModel": true,
-        "autoPlay": null
-      },
-      "label": null
-    },
-    {
-      "key": "cc-point-9-4",
+      "key": "cc-point-9-3",
       "ex": {
         "kind": "reframe",
         "weak": "There's a lot of background here, but I guess the main thing is we might need more budget.",
@@ -140,21 +119,45 @@
       "label": null
     },
     {
-      "key": "cc-point-5-5",
+      "key": "cc-point-2-4",
       "ex": {
         "kind": "answer",
-        "prompt": "Option A or option B — which do you prefer?",
-        "seconds": 25,
-        "aim": "Choice first",
-        "model": "Option B. It costs a little more, but it's faster and easier to support.",
-        "id": "cc-point-5"
+        "prompt": "How did last week go?",
+        "seconds": 30,
+        "aim": "Headline first",
+        "model": "Last week went well: we shipped the new dashboard on time. One risk is open — the data import is slow, and we're fixing it this week.",
+        "id": "cc-point-2"
       },
       "speech": {
         "kind": "speaking",
         "exercise": "answer",
         "focus": "cc-point",
-        "prompt": "Option A or option B — which do you prefer?",
-        "limit": 25
+        "prompt": "How did last week go?",
+        "limit": 30
+      },
+      "attempts": {
+        "max": 3,
+        "showModel": true,
+        "autoPlay": null
+      },
+      "label": null
+    },
+    {
+      "key": "cc-point-0-5",
+      "ex": {
+        "kind": "answer",
+        "prompt": "What does your team or company do?",
+        "seconds": 30,
+        "aim": "Bottom line first",
+        "model": "We help small clinics fill empty appointments. Clinics that use us see twenty percent more patients every week.",
+        "id": "cc-point-0"
+      },
+      "speech": {
+        "kind": "speaking",
+        "exercise": "answer",
+        "focus": "cc-point",
+        "prompt": "What does your team or company do?",
+        "limit": 30
       },
       "attempts": {
         "max": 3,

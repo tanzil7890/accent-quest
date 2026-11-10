@@ -10,6 +10,44 @@
   "adaptive": true,
   "retryPenalty": 10,
   "minutes": 6,
+  "intro": {
+    "kind": "quick",
+    "title": "Your speech check-up",
+    "minutes": 6,
+    "summary": "We listen to how you speak today and build a course around what you need most.",
+    "parts": [
+      {
+        "icon": "read",
+        "title": "Read a short story",
+        "body": "Three sentences, out loud."
+      },
+      {
+        "icon": "words",
+        "title": "Say some test words",
+        "body": "One word at a time."
+      },
+      {
+        "icon": "stress",
+        "title": "Find the stress",
+        "body": "Listen and tap the strong syllable."
+      },
+      {
+        "icon": "melody",
+        "title": "Ask two questions",
+        "body": "We listen to your melody."
+      }
+    ],
+    "notes": [
+      {
+        "icon": "tries",
+        "text": "One try each, and we don't play the model first: we want to hear your own way of speaking."
+      },
+      {
+        "icon": "quiet",
+        "text": "A quiet room and headphones with a mic give the most accurate results. Noisy recordings are left out."
+      }
+    ]
+  },
   "items": [
     {
       "key": "dx-passage-all-0-0",

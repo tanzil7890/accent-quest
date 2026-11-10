@@ -33,11 +33,24 @@ final class Backend {
         try await client.completeOnboarding(body: .json(transcode(draft))).ok.body.json
     }
 
+    /// Change profile and settings; fields left nil stay as they are ("" clears a choice).
+    func updateProfile(_ patch: ProfilePatchDraft) async throws -> S.AppState {
+        try await client.updateMe(body: .json(transcode(patch))).ok.body.json
+    }
+
+    /// Erase all progress (keeps the profile).
+    func resetProgress() async throws -> S.AppState { try await client.resetProgress().ok.body.json }
+
+    /// Delete the account and everything saved for it.
+    func deleteAccount() async throws { _ = try await client.deleteAccount().ok.body.json }
+
     // MARK: screens
 
     func home() async throws -> S.HomeView { try await client.getHome().ok.body.json }
     func level(_ id: String) async throws -> S.LevelView { try await client.getLevel(path: .init(id: id)).ok.body.json }
     func progress() async throws -> S.ProgressView { try await client.getProgress().ok.body.json }
+    func plan() async throws -> S.PlanView { try await client.getPlan().ok.body.json }
+    func weeklyReport() async throws -> S.WeeklyReport { try await client.getWeeklyReport().ok.body.json }
 
     // MARK: lessons
 
@@ -178,6 +191,19 @@ struct OnboardingDraft: Encodable {
     var role: String?
     var tracks: [String]
     var mainTrack: String
+}
+
+/// A settings change: only the fields that are set are sent.
+struct ProfilePatchDraft: Encodable {
+    var name: String?
+    var dailyGoal: Int?
+    var nativeLanguage: String?
+    var englishGoal: String?
+    var field: String?
+    var role: String?
+    var tracks: [String]?
+    var mainTrack: String?
+    var orgSharing: String?
 }
 
 private struct AdaptBody: Encodable { let results: [ItemResult] }

@@ -234,12 +234,12 @@
       "lastSeen": "2026-09-07T10:00:00.000Z",
       "contexts": {
         "word": {
-          "estimate": 60.9380590107422,
-          "observations": 7
+          "estimate": 70.65361311880653,
+          "observations": 13
         },
         "sentence": {
-          "estimate": 82.29755087609949,
-          "observations": 11
+          "estimate": 82.65629765625,
+          "observations": 5
         }
       },
       "stage": "improving",
@@ -283,12 +283,12 @@
       "lastSeen": "2026-09-07T10:00:00.000Z",
       "contexts": {
         "word": {
-          "estimate": 50.10000000000001,
-          "observations": 2
+          "estimate": 52.71750000000001,
+          "observations": 3
         },
         "sentence": {
-          "estimate": 79.92608719067384,
-          "observations": 7
+          "estimate": 79.43092196289064,
+          "observations": 6
         }
       },
       "stage": "improving",
@@ -354,21 +354,6 @@
         }
       },
       "stage": "learning",
-      "stableSince": null
-    },
-    "cc-endings": {
-      "estimate": 78,
-      "baseline": 78,
-      "observations": 1,
-      "checks": 0,
-      "lastSeen": "2026-09-07T10:00:00.000Z",
-      "contexts": {
-        "sentence": {
-          "estimate": 78,
-          "observations": 1
-        }
-      },
-      "stage": null,
       "stableSince": null
     },
     "cc-fillers": {
@@ -490,51 +475,51 @@
     "dx-probe-word-stress-2": "2026-09-01T10:00:00.000Z",
     "dx-probe-intonation-0": "2026-09-01T10:00:00.000Z",
     "dx-probe-intonation-1": "2026-09-01T10:00:00.000Z",
-    "tense-lax-1": "2026-09-07T10:00:00.000Z",
-    "tense-lax-5": "2026-09-04T10:00:00.000Z",
-    "pk-hi-th-sounds-0": "2026-09-02T10:00:00.000Z",
-    "tense-lax-0": "2026-09-06T10:00:00.000Z",
-    "tense-lax-8": "2026-09-02T10:00:00.000Z",
-    "pk-hi-word-stress-3": "2026-09-02T10:00:00.000Z",
-    "tense-lax-18": "2026-09-06T10:00:00.000Z",
-    "tense-lax-16": "2026-09-02T10:00:00.000Z",
-    "wb-th-sounds-rather": "2026-09-02T10:00:00.000Z",
+    "tense-lax-4": "2026-09-04T10:00:00.000Z",
+    "tense-lax-5": "2026-09-05T10:00:00.000Z",
+    "pk-hi-th-sounds-1": "2026-09-02T10:00:00.000Z",
     "tense-lax-2": "2026-09-07T10:00:00.000Z",
+    "tense-lax-11": "2026-09-06T10:00:00.000Z",
+    "pk-hi-word-stress-3": "2026-09-02T10:00:00.000Z",
+    "tense-lax-8": "2026-09-05T10:00:00.000Z",
+    "tense-lax-14": "2026-09-06T10:00:00.000Z",
+    "wb-th-sounds-throw": "2026-09-02T10:00:00.000Z",
+    "tense-lax-0": "2026-09-07T10:00:00.000Z",
     "pk-hi-th-sounds-2": "2026-09-03T10:00:00.000Z",
-    "tense-lax-11": "2026-09-03T10:00:00.000Z",
-    "pk-hi-word-stress-2": "2026-09-03T10:00:00.000Z",
-    "tense-lax-10": "2026-09-03T10:00:00.000Z",
+    "tense-lax-6": "2026-09-03T10:00:00.000Z",
+    "pk-hi-word-stress-1": "2026-09-03T10:00:00.000Z",
     "tense-lax-19": "2026-09-03T10:00:00.000Z",
-    "wb-word-stress-museum": "2026-09-03T10:00:00.000Z",
-    "tense-lax-4": "2026-09-07T10:00:00.000Z",
-    "pk-hi-th-sounds-1": "2026-09-04T10:00:00.000Z",
-    "tense-lax-6": "2026-09-07T10:00:00.000Z",
-    "pk-hi-intonation-0": "2026-09-04T10:00:00.000Z",
-    "tense-lax-17": "2026-09-06T10:00:00.000Z",
-    "tense-lax-15": "2026-09-07T10:00:00.000Z",
-    "dx-pulse-intonation-3": "2026-09-04T10:00:00.000Z",
+    "tense-lax-15": "2026-09-03T10:00:00.000Z",
+    "wb-word-stress-interview": "2026-09-03T10:00:00.000Z",
     "tense-lax-3": "2026-09-06T10:00:00.000Z",
-    "dx-format-th-sounds-1": "2026-09-05T10:00:00.000Z",
-    "pk-hi-word-stress-1": "2026-09-05T10:00:00.000Z",
-    "tense-lax-14": "2026-09-05T10:00:00.000Z",
-    "dx-pulse-th-sounds-5": "2026-09-05T10:00:00.000Z",
-    "th-sounds-18": "2026-09-06T10:00:00.000Z",
-    "pk-hi-word-stress-0": "2026-09-06T10:00:00.000Z",
-    "dx-pulse-word-stress-5": "2026-09-06T10:00:00.000Z",
-    "wb-intonation-do-you-live-near-here": "2026-09-07T10:00:00.000Z",
-    "th-sounds-15": "2026-09-07T10:00:00.000Z",
-    "wb-word-stress-canal": "2026-09-07T10:00:00.000Z",
-    "dx-pulse-intonation-4": "2026-09-07T10:00:00.000Z",
+    "pk-hi-th-sounds-0": "2026-09-04T10:00:00.000Z",
+    "tense-lax-9": "2026-09-07T10:00:00.000Z",
+    "pk-hi-intonation-0": "2026-09-04T10:00:00.000Z",
+    "tense-lax-13": "2026-09-06T10:00:00.000Z",
+    "wb-intonation-are-you-ready-to-go": "2026-09-04T10:00:00.000Z",
+    "tense-lax-1": "2026-09-07T10:00:00.000Z",
+    "wb-th-sounds-chain-thing": "2026-09-05T10:00:00.000Z",
+    "pk-hi-word-stress-0": "2026-09-05T10:00:00.000Z",
+    "tense-lax-10": "2026-09-05T10:00:00.000Z",
+    "wb-th-sounds-method": "2026-09-05T10:00:00.000Z",
+    "wb-th-sounds-chain-faith": "2026-09-06T10:00:00.000Z",
+    "pk-hi-word-stress-2": "2026-09-06T10:00:00.000Z",
+    "dx-pulse-word-stress-4": "2026-09-06T10:00:00.000Z",
+    "intonation-2": "2026-09-07T10:00:00.000Z",
+    "wb-th-sounds-chain-thorn": "2026-09-07T10:00:00.000Z",
+    "tense-lax-18": "2026-09-07T10:00:00.000Z",
+    "wb-word-stress-original": "2026-09-07T10:00:00.000Z",
+    "wb-intonation-how-much-does-this-jacket-cost": "2026-09-07T10:00:00.000Z",
     "cc-point-7": "2026-09-07T10:00:00.000Z",
     "cc-point-6": "2026-09-07T10:00:00.000Z",
-    "cc-point-10": "2026-09-07T10:00:00.000Z",
-    "cc-point-1": "2026-09-07T10:00:00.000Z",
+    "cc-point-8": "2026-09-07T10:00:00.000Z",
+    "cc-point-5": "2026-09-07T10:00:00.000Z",
     "cc-point-4": "2026-09-07T10:00:00.000Z",
-    "cc-point-0": "2026-09-07T10:00:00.000Z",
-    "dx-speaking-all-10": "2026-09-08T10:00:00.000Z",
+    "cc-point-3": "2026-09-07T10:00:00.000Z",
+    "dx-speaking-all-9": "2026-09-08T10:00:00.000Z",
     "dx-speaking-all-6": "2026-09-08T10:00:00.000Z",
-    "dx-speaking-all-1": "2026-09-08T10:00:00.000Z",
-    "dx-speaking-all-2": "2026-09-08T10:00:00.000Z",
+    "dx-speaking-all-4": "2026-09-08T10:00:00.000Z",
+    "dx-speaking-all-3": "2026-09-08T10:00:00.000Z",
     "dx-talk-roleplay-0": "2026-09-08T10:00:00.000Z",
     "dx-talk-roleplay-1": "2026-09-08T10:00:00.000Z",
     "dx-talk-roleplay-2": "2026-09-08T10:00:00.000Z",
@@ -647,35 +632,35 @@
   },
   "events": [
     {
-      "id": "5804e06f-837b-4d3f-bd4d-fc299b912bca",
+      "id": "533063d9-21fb-4f59-9500-c00d56154541",
       "at": "2026-09-06T10:00:00.000Z",
       "target": "word-stress",
       "kind": "maintenance",
       "reason": "Word stress is at 81 now. It leaves your focus list and moves to regular review."
     },
     {
-      "id": "28c5189e-c832-4625-894f-c9a19bf18b0b",
+      "id": "d749a791-77d1-4659-a2a7-1138094ea162",
       "at": "2026-09-06T10:00:00.000Z",
       "target": "word-stress",
       "kind": "review",
       "reason": "Word stress is stable now, so it moves to spaced review: a quick check in 3 days, then 7, 14 and 30."
     },
     {
-      "id": "0952a682-9555-411c-9d85-b4cafea16827",
+      "id": "52275a7b-251d-4ca9-af19-6b70f09237b8",
       "at": "2026-09-06T10:00:00.000Z",
       "target": "word-stress",
       "kind": "stage",
       "reason": "Word stress moved up: Learning → Stable."
     },
     {
-      "id": "5d909306-c27e-4177-8c9c-d02ab49bf5f3",
+      "id": "24acf020-a581-4f9e-bc2c-55e535390486",
       "at": "2026-09-06T10:00:00.000Z",
       "target": "th-sounds",
       "kind": "stage",
       "reason": "TH sounds moved up: Learning → Improving."
     },
     {
-      "id": "dd83de72-0d9f-4d75-85c8-4e9191f86339",
+      "id": "ab04961e-3caa-4f13-94af-9c1185486092",
       "at": "2026-09-04T10:00:00.000Z",
       "target": "tense-lax",
       "kind": "stage",

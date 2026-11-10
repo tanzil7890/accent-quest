@@ -716,6 +716,18 @@ function ruleState(opts: { scores: number[]; method?: "standard" | "shadow" | "e
   };
   const rep = buildWeeklyReport(withEvents, new Date(Date.parse(st.checks[1].at) + D));
   ok(rep.wins.some((w) => w.includes("moved up")) && rep.wins.some((w) => w.includes("went up 8")) && rep.areas[0].delta === 8 && rep.practice.sessions === 2, "report: wins first, week-on-week change, practice", rep.wins);
+  ok(
+    rep.areas.length > 0 && rep.areas.every((a) => a.detail.length > 0 && (a.trend === null || a.detail.endsWith(" a week"))),
+    "report rows carry a ready-made detail line (stage · method · trend)",
+    rep.areas.map((a) => a.detail),
+  );
+  // Events are stored newest first; the plan view keeps the newest 30.
+  const manyEvents: AppState = {
+    ...withEvents,
+    events: Array.from({ length: 35 }, (_, i) => ({ id: `ev${i}`, at: iso(t0 - i * D), target: null, kind: "checkup" as const, reason: `change ${i}` })),
+  };
+  const pv = planView(manyEvents, new Date(t0));
+  ok(pv.events.length === 30 && pv.events[0].id === "ev0" && pv.events[29].id === "ev29", "plan view: the newest 30 plan changes, newest first", pv.events.slice(0, 3).map((e) => e.id));
   const due = checkupDue(withEvents, new Date(Date.parse(st.checks[1].at) + 8 * D));
   ok(due?.kind === "full", "no full check-up yet: suggest one", due);
   const fullDone = { ...withEvents, checks: [...withEvents.checks, { ...withEvents.checks[1], id: "f", kind: "full" as const, at: iso(Date.parse(st.checks[1].at) + D) }] };
@@ -1501,6 +1513,16 @@ await (async () => {
   const prog = progressView(st, day(9));
   ok(prog.sessions > 5 && prog.courses[0].skills.length > 0 && prog.badges.find((b) => b.id === "first-words")?.got === true && prog.heatmap.days.length === 91, "progress: sessions, skills, badges, activity");
 })();
+
+/* ---------------- profile fields can be cleared ---------------- */
+{
+  const cleared = ProfilePatchSchema.safeParse({ nativeLanguage: "", role: null, field: "tech" });
+  ok(
+    cleared.success && cleared.data.nativeLanguage === null && cleared.data.role === null && cleared.data.field === "tech" && !ProfilePatchSchema.safeParse({ field: "astronaut" }).success,
+    "profile fields: \"\" or null clears, unknown ids are refused",
+    cleared,
+  );
+}
 
 /* ---------------- a long free answer still saves ---------------- */
 {

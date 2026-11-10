@@ -41,7 +41,8 @@ One repository (npm workspaces for the TypeScript parts), plus the iPhone app:
 - **apps/ios** — the native iPhone app (SwiftUI, iOS 17+, Clerk sign-in). It shows the lessons
   and screens the backend builds and streams the microphone for scoring; see
   [apps/ios/README.md](apps/ios/README.md). Its API client (`apps/ios/AccentQuestAPI`) is
-  generated from the OpenAPI description, and its tests decode real responses.
+  generated from the OpenAPI description, and its tests decode real responses. Release builds and
+  TestFlight: [apps/ios/TESTFLIGHT.md](apps/ios/TESTFLIGHT.md).
 - **packages/core** — plain TypeScript with no browser or server dependencies. Request shapes
   live in `contract.ts`; the backend validates with them and generates the OpenAPI description from them.
 - **OpenAPI** — `GET /v1/openapi.json` describes every route and every request and response in
@@ -88,6 +89,9 @@ Learners sign in with **Clerk** before they can use the app; only the landing pa
 Every backend route, including the paid AI ones, returns 401 without a valid session token, so
 strangers can't use up your OpenAI, Azure or Anthropic credits. Only the website's own origins
 (`WEB_ORIGINS`) may call the API from a browser.
+
+Learners can delete their account in the iPhone app (Settings → Delete account,
+`DELETE /v1/me`): every saved row goes, and so does the Clerk user.
 
 Progress lives in **Neon Postgres** (Drizzle ORM), so it follows the learner to any device. The
 server, not the browser, computes XP, streaks and graduation from the stored history. A finished

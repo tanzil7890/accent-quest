@@ -10,9 +10,13 @@ AccentQuest/            the app (Xcode picks up every file in this folder)
   App/                    startup, Clerk sign-in, the signed-in session, tabs, theme
   Backend/Backend.swift   calls the API through the generated client (AccentQuestAPI)
   Speech/                 microphone → 16 kHz PCM → live speech stream → the score; model voice
-  Screens/                onboarding, Learn, level, lesson player (every exercise kind), progress, settings
+  Screens/                onboarding, Learn, level, lesson player (every exercise kind, check-up intro),
+                          progress, my plan, weekly report, settings
+  PrivacyInfo.xcprivacy   what leaves the phone, for the App Store
 AccentQuestAPI/         Swift package: the API client, generated from the backend's OpenAPI description
-Config/                 AccentQuest.xcconfig (server address), Secrets.xcconfig (Clerk key, git-ignored), Info.plist
+Config/                 AccentQuest.xcconfig (server, bundle id, team), Secrets.xcconfig (Clerk key) and
+                        Local.xcconfig (your team, release server) — both git-ignored — and Info.plist
+scripts/                testflight.sh (archive + upload), make-icon.swift (draws the app icon)
 ```
 
 ## Run it
@@ -41,10 +45,16 @@ xcodebuild -project apps/ios/AccentQuest.xcodeproj -scheme AccentQuest \
 
 ### On a real iPhone
 
-Set your team under Signing & Capabilities and a unique bundle identifier, and point
-`AQ_API_BASE_URL` in `Config/AccentQuest.xcconfig` at an address the phone can reach: the
-Mac's network address while developing, or the Railway URL. Model-voice clips come from the
-website's address (`AUDIO_BASE_URL` / `WEB_ORIGINS` on the backend).
+Copy `Config/Local.example.xcconfig` to `Config/Local.xcconfig` and set your team and a bundle id
+you own. Debug builds talk to `AQ_DEBUG_API_BASE_URL`: set it there to an address the phone can
+reach (the Mac's network address, e.g. `http:/$()/192.168.1.20:4000`). Release builds talk to
+`AQ_RELEASE_API_BASE_URL` (the Railway URL). Model-voice clips come from the website's address
+(`AUDIO_BASE_URL` / `WEB_ORIGINS` on the backend).
+
+### TestFlight
+
+`scripts/testflight.sh` checks the settings, archives and uploads. What's already prepared and
+what needs your Apple and Clerk accounts: [TESTFLIGHT.md](TESTFLIGHT.md).
 
 ## Trying it without signing in (debug builds)
 
@@ -59,6 +69,21 @@ Then, in Xcode (Product → Scheme → Edit Scheme → Run → Environment Varia
 `AQ_API_URL=http://localhost:4100` and `AQ_TEST_TOKEN` to the same value. `AQ_MIC_FILE` set
 to a WAV file plays that recording instead of the microphone, for testing speech without speaking.
 None of this exists in release builds.
+
+## What's in the app
+
+- **Learn**: today's quests and next step, suggestions, the level path; levels and lessons.
+- **Lessons**: every exercise kind; check-ups open with an intro (what's in it, how long) that the
+  server sends with the lesson (`intro`), then adapt as they go.
+- **Progress**: totals, each course, recent scores, badges, and links to
+  **My plan** (`GET /v1/plan`: the check-up profile, focus areas, spaced review, every sound area,
+  why the plan changed, the course order; weekly and full check-ups start here) and the
+  **Weekly report** (`GET /v1/report/weekly`). Suggestions on Learn that point at the plan or the
+  report open them in this tab.
+- **Settings**: courses and main focus, name, first language, English goal, role, field, daily goal
+  (each saves at once with `PATCH /v1/me`; `""` clears a choice), reset progress
+  (`DELETE /v1/me/progress`), delete account (`DELETE /v1/me`: everything saved, and the Clerk
+  user), sign out.
 
 ## How a lesson works
 

@@ -25,81 +25,10 @@
   "adaptive": false,
   "retryPenalty": 10,
   "minutes": null,
+  "intro": null,
   "items": [
     {
-      "key": "tense-lax-0-0",
-      "ex": {
-        "kind": "listen",
-        "pair": [
-          "ship",
-          "sheep"
-        ],
-        "ipa": [
-          "/ʃɪp/",
-          "/ʃip/"
-        ],
-        "id": "tense-lax-0"
-      },
-      "target": 1,
-      "speech": null,
-      "attempts": {
-        "max": 1,
-        "showModel": true,
-        "autoPlay": null
-      },
-      "label": null
-    },
-    {
-      "key": "tense-lax-4-1",
-      "ex": {
-        "kind": "listen",
-        "pair": [
-          "full",
-          "fool"
-        ],
-        "ipa": [
-          "/fʊl/",
-          "/ful/"
-        ],
-        "id": "tense-lax-4"
-      },
-      "target": 1,
-      "speech": null,
-      "attempts": {
-        "max": 1,
-        "showModel": true,
-        "autoPlay": null
-      },
-      "label": null
-    },
-    {
-      "key": "wb-th-sounds-chain-thirst-2",
-      "ex": {
-        "id": "wb-th-sounds-chain-thirst",
-        "kind": "phrase",
-        "text": "thirst, first, thirst, first.",
-        "hint": "Back and forth — make each one clearly different"
-      },
-      "role": "focus",
-      "area": "th-sounds",
-      "packNote": "For Hindi & Urdu speakers: Hindi T and D (त, द) are already made with the tongue on the teeth — you're close! For English TH, push the tongue tip a little further out, between the teeth, and let the air flow instead of tapping.",
-      "speech": {
-        "kind": "phrase",
-        "text": "thirst, first, thirst, first."
-      },
-      "attempts": {
-        "max": 3,
-        "showModel": true,
-        "autoPlay": null
-      },
-      "label": {
-        "kind": "focus",
-        "text": "Your focus: TH sounds",
-        "note": "For Hindi & Urdu speakers: Hindi T and D (त, द) are already made with the tongue on the teeth — you're close! For English TH, push the tongue tip a little further out, between the teeth, and let the air flow instead of tapping."
-      }
-    },
-    {
-      "key": "tense-lax-5-3",
+      "key": "tense-lax-5-0",
       "ex": {
         "kind": "listen",
         "pair": [
@@ -122,19 +51,91 @@
       "label": null
     },
     {
-      "key": "tense-lax-6-4",
+      "key": "tense-lax-0-1",
+      "ex": {
+        "kind": "listen",
+        "pair": [
+          "ship",
+          "sheep"
+        ],
+        "ipa": [
+          "/ʃɪp/",
+          "/ʃip/"
+        ],
+        "id": "tense-lax-0"
+      },
+      "target": 0,
+      "speech": null,
+      "attempts": {
+        "max": 1,
+        "showModel": true,
+        "autoPlay": null
+      },
+      "label": null
+    },
+    {
+      "key": "th-sounds-17-2",
+      "ex": {
+        "kind": "phrase",
+        "text": "Breathe in through your mouth.",
+        "hint": "ð: breathe · θ: through, mouth",
+        "id": "th-sounds-17"
+      },
+      "role": "focus",
+      "area": "th-sounds",
+      "packNote": "For Hindi & Urdu speakers: Hindi T and D (त, द) are already made with the tongue on the teeth — you're close! For English TH, push the tongue tip a little further out, between the teeth, and let the air flow instead of tapping.",
+      "speech": {
+        "kind": "phrase",
+        "text": "Breathe in through your mouth."
+      },
+      "attempts": {
+        "max": 3,
+        "showModel": true,
+        "autoPlay": null
+      },
+      "label": {
+        "kind": "focus",
+        "text": "Your focus: TH sounds",
+        "note": "For Hindi & Urdu speakers: Hindi T and D (त, द) are already made with the tongue on the teeth — you're close! For English TH, push the tongue tip a little further out, between the teeth, and let the air flow instead of tapping."
+      }
+    },
+    {
+      "key": "tense-lax-4-3",
+      "ex": {
+        "kind": "listen",
+        "pair": [
+          "full",
+          "fool"
+        ],
+        "ipa": [
+          "/fʊl/",
+          "/ful/"
+        ],
+        "id": "tense-lax-4"
+      },
+      "target": 1,
+      "speech": null,
+      "attempts": {
+        "max": 1,
+        "showModel": true,
+        "autoPlay": null
+      },
+      "label": null
+    },
+    {
+      "key": "tense-lax-9-4",
       "ex": {
         "kind": "word",
-        "word": "sheep",
-        "contrast": "ship",
-        "ipa": "/ʃip/",
-        "hint": "long, smiling EE",
-        "id": "tense-lax-6"
+        "word": "live",
+        "contrast": "leave",
+        "ipa": "/lɪv/",
+        "hint": "short i",
+        "id": "tense-lax-9"
       },
       "speech": {
         "kind": "word",
-        "text": "sheep",
-        "contrast": "ship"
+        "text": "live",
+        "contrast": "leave"
       },
       "attempts": {
         "max": 3,
@@ -144,19 +145,19 @@
       "label": null
     },
     {
-      "key": "intonation-12-5",
+      "key": "wb-intonation-could-you-close-the-window-please-5",
       "ex": {
+        "id": "wb-intonation-could-you-close-the-window-please",
         "kind": "intonation",
-        "text": "Is it ready?",
-        "pattern": "rise",
-        "id": "intonation-12"
+        "text": "Could you close the window, please?",
+        "pattern": "rise"
       },
       "role": "focus",
       "area": "intonation",
       "packNote": "For Hindi & Urdu speakers: Yes/no questions go up at the end (“Are you coming? ↗”). Indian English often keeps them level — let your voice clearly rise.",
       "speech": {
         "kind": "intonation",
-        "text": "Is it ready?",
+        "text": "Could you close the window, please?",
         "pattern": "rise"
       },
       "attempts": {
@@ -171,16 +172,19 @@
       }
     },
     {
-      "key": "tense-lax-15-6",
+      "key": "tense-lax-11-6",
       "ex": {
-        "kind": "phrase",
-        "text": "We live here, but we leave tomorrow.",
-        "hint": "live /ɪ/ · leave /i/",
-        "id": "tense-lax-15"
+        "kind": "word",
+        "word": "feel",
+        "contrast": "fill",
+        "ipa": "/fil/",
+        "hint": "long EE",
+        "id": "tense-lax-11"
       },
       "speech": {
-        "kind": "phrase",
-        "text": "We live here, but we leave tomorrow."
+        "kind": "word",
+        "text": "feel",
+        "contrast": "fill"
       },
       "attempts": {
         "max": 3,
@@ -190,16 +194,17 @@
       "label": null
     },
     {
-      "key": "wb-word-stress-police-7",
+      "key": "wb-word-stress-character-7",
       "ex": {
-        "id": "wb-word-stress-police",
+        "id": "wb-word-stress-character",
         "kind": "stress",
-        "word": "police",
+        "word": "character",
         "syllables": [
-          "po",
-          "lice"
+          "char",
+          "ac",
+          "ter"
         ],
-        "stressed": 1
+        "stressed": 0
       },
       "role": "review",
       "area": "word-stress",
@@ -215,19 +220,19 @@
       }
     },
     {
-      "key": "wb-th-sounds-thing-8",
+      "key": "wb-th-sounds-thread-8",
       "ex": {
-        "id": "wb-th-sounds-thing",
+        "id": "wb-th-sounds-thread",
         "kind": "word",
-        "word": "thing",
-        "contrast": "sing"
+        "word": "thread",
+        "contrast": "dread"
       },
       "role": "check",
       "area": "th-sounds",
       "speech": {
         "kind": "word",
-        "text": "thing",
-        "contrast": "sing"
+        "text": "thread",
+        "contrast": "dread"
       },
       "attempts": {
         "max": 1,

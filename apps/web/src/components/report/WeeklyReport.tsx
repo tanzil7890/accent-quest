@@ -6,7 +6,6 @@ import type { AppState } from "@accent-quest/core/types";
 import { EventsList, SectionTitle } from "@/components/plan/PlanParts";
 import { ButtonLink, Card, cx } from "@/components/ui";
 import { buildWeeklyReport, type WeeklyReport as WeeklyReportData } from "@accent-quest/core/report";
-import { METHOD_LABEL, STAGE_LABEL } from "@accent-quest/core/rules";
 
 const fmt = (iso: string) => new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric" });
 
@@ -117,11 +116,7 @@ function AreaRows({ rows }: { rows: WeeklyReportData["areas"] }) {
                 {a.name}
                 {a.flagged && <Flag className="ml-1 inline size-3.5 text-bad" />}
               </span>
-              <span className="block text-xs font-semibold text-muted">
-                {a.stage ? STAGE_LABEL[a.stage] : "Not measured yet"}
-                {a.inFocus && a.method ? ` · ${METHOD_LABEL[a.method]}` : ""}
-                {a.trend !== null ? ` · ${a.trend >= 0 ? "+" : ""}${a.trend} a week` : ""}
-              </span>
+              <span className="block text-xs font-semibold text-muted">{a.detail}</span>
             </span>
             {a.before !== null && <span className="text-sm font-bold text-muted">{a.before} →</span>}
             <span className="text-lg font-black">{a.now ?? "–"}</span>

@@ -42,7 +42,7 @@ struct OnboardingScreen: View {
                 } header: {
                     Text("What do you want to work on?")
                 } footer: {
-                    Text("You can change this later on the website (Settings).")
+                    Text("You can change this any time in Settings.")
                 }
                 Section("Daily goal") {
                     Picker("Daily goal", selection: $dailyGoal) {

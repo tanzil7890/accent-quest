@@ -3,7 +3,7 @@ import { CHECKUP_EVERY_DAYS, CHECKUP_MINUTES, speakingCheckDue } from "./checkup
 import { CONFIDENT_AREAS } from "./confident";
 import { confidentFocus } from "./session";
 import { LEVEL_BY_ID } from "./curriculum";
-import { accentChecks, boostersDue, checkSeries, speakingChecks, METHOD_HELP, METHOD_LABEL, stageOf, trendPerWeek, type Stage } from "./rules";
+import { accentChecks, boostersDue, checkSeries, speakingChecks, METHOD_HELP, METHOD_LABEL, STAGE_LABEL, stageOf, trendPerWeek, type Stage } from "./rules";
 import { focusTargets, isMeasured, TARGET_BY_ID, TARGETS, type Target } from "./targets";
 import { nextStoryChapter } from "./session";
 
@@ -27,6 +27,18 @@ export interface AreaRow {
   inFocus: boolean;
   method: TeachingMethod | null;
   flagged: boolean;
+  /** One line to show under the name: stage · how it's taught now · weekly trend. */
+  detail: string;
+}
+
+function areaDetail(stage: Stage | null, inFocus: boolean, method: TeachingMethod | null, trend: number | null): string {
+  return [
+    stage ? STAGE_LABEL[stage] : "Not measured yet",
+    inFocus && method ? METHOD_LABEL[method] : null,
+    trend !== null ? `${trend >= 0 ? "+" : ""}${trend} a week` : null,
+  ]
+    .filter(Boolean)
+    .join(" · ");
 }
 
 export interface WeeklyReport {
@@ -106,17 +118,22 @@ export function buildWeeklyReport(state: AppState, now = new Date()): WeeklyRepo
         const nowScore = latest?.targets[t.id]?.score ?? Math.round(m.estimate);
         const before = previous?.targets[t.id]?.score ?? null;
         const fs = state.focus[t.id];
+        const trend = trendPerWeek(series, now);
+        const stage = stageOf(m, series, m.stableSince, now);
+        const inFocus = focusIds.has(t.id);
+        const method = fs?.method ?? null;
         return {
           target: t.id,
           name: t.name,
           now: nowScore,
           before,
           delta: before === null ? null : nowScore - before,
-          trend: trendPerWeek(series, now),
-          stage: stageOf(m, series, m.stableSince, now),
-          inFocus: focusIds.has(t.id),
-          method: fs?.method ?? null,
+          trend,
+          stage,
+          inFocus,
+          method,
           flagged: !!fs?.flagged,
+          detail: areaDetail(stage, inFocus, method, trend),
         };
       })
       // Focus areas first, then the rest by score.

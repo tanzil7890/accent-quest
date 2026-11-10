@@ -1,4 +1,4 @@
-import { adaptCheckup, buildCheckup, CHECKUP_MINUTES } from "./checkups";
+import { adaptCheckup, buildCheckup, CHECKUP_MINUTES, checkupIntro, type CheckupIntro } from "./checkups";
 import { CONFIDENT_AREA_IDS } from "./confident";
 import type { LessonRequest, SpeechTask } from "./contract";
 import { LEVEL_BY_ID } from "./curriculum";
@@ -83,6 +83,8 @@ export interface Lesson {
   retryPenalty: number;
   /** Check-ups: how long it takes. */
   minutes: number | null;
+  /** Check-ups: the screen to show before the first item. */
+  intro: CheckupIntro | null;
   items: LessonItem[];
 }
 
@@ -146,7 +148,7 @@ export function buildLesson(
     mode: SessionMode,
     title: string,
     items: SessionItem[],
-    extra: { level?: Level; target?: string; kind?: CheckupKind; adaptive?: boolean; minutes?: number } = {},
+    extra: { level?: Level; target?: string; kind?: CheckupKind; adaptive?: boolean; minutes?: number; intro?: CheckupIntro } = {},
   ): { lesson: Lesson } => ({
     lesson: {
       mode,
@@ -161,6 +163,7 @@ export function buildLesson(
       adaptive: !!extra.adaptive,
       retryPenalty: RETRY_PENALTY,
       minutes: extra.minutes ?? null,
+      intro: extra.intro ?? null,
       items: items.map((item) => lessonItem(item, mode)),
     },
   });
@@ -215,10 +218,12 @@ export function buildLesson(
       if (kind === "speaking" && !opts.canScore)
         return blocked("needs-scoring", "Speech scoring is off", "The speaking check needs speech scoring, which isn't set up on this server.");
       const items = buildCheckup(kind, state, { canTalk: opts.canScore, now });
+      const retake = kind === "speaking" ? state.checks.some((c) => c.kind === "speaking") : !!state.speech;
       return lesson("checkup", CHECKUP_TITLES[kind], items, {
         kind,
         adaptive: kind !== "weekly" && kind !== "speaking",
         minutes: CHECKUP_MINUTES[kind],
+        intro: checkupIntro(kind, { retake, canScore: opts.canScore }),
       });
     }
   }

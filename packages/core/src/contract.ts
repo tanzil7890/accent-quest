@@ -108,10 +108,15 @@ export const RecordSessionSchema = z.object({
 export const RECORD_SESSION_MAX_BYTES = 300_000;
 
 const dailyGoal = z.number().int().min(10).max(1000);
+/**
+ * One of a list's ids. null clears it, and so does "" (clients that leave nil values out of
+ * a request, like the iPhone app, can't send null).
+ */
 const oneOf = (ids: readonly { id: string }[]) =>
   z
     .string()
-    .refine((v) => ids.some((x) => x.id === v))
+    .refine((v) => v === "" || ids.some((x) => x.id === v))
+    .transform((v) => (v === "" ? null : v))
     .nullable()
     .optional();
 

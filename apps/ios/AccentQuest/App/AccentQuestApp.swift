@@ -40,6 +40,9 @@ struct AccentQuestApp: App {
 
 enum AppTab: Hashable { case learn, progress, settings }
 
+/// Screens pushed inside the Progress tab.
+enum ProgressRoute: Hashable { case plan, report }
+
 /// The signed-in learner: their state, and the shared voice and recorder.
 @MainActor
 @Observable
@@ -55,6 +58,8 @@ final class AppSession {
     var phase: Phase = .loading
     var state: S.AppState?
     var tab: AppTab = .learn
+    /// What's pushed in the Progress tab (so Learn can open the plan or the weekly report).
+    var progressPath: [ProgressRoute] = []
     /// Bumped after a lesson is saved, so screens reload.
     var revision = 0
 
@@ -84,14 +89,33 @@ final class AppSession {
     func signedOut() {
         state = nil
         tab = .learn
+        progressPath = []
         phase = .signedOut
+    }
+
+    /// Open the plan or the weekly report in the Progress tab.
+    func open(_ route: ProgressRoute) {
+        progressPath = route == .report && state?.speech != nil ? [.plan, .report] : [route]
+        tab = .progress
     }
 
     func signOut() async {
         recorder.cancel()
         voice.stop()
-        if usesClerk { try? await Clerk.shared.auth.signOut() }
-        signedOut()
+        if usesClerk {
+            do {
+                try await Clerk.shared.auth.signOut()
+            } catch {
+                // E.g. the account was just deleted: ask Clerk for the client again, which has no session now.
+                _ = try? await Clerk.shared.refreshClient()
+            }
+            signedOut()
+        } else {
+            // Debug test server (no Clerk): start again as the same token's learner.
+            tab = .learn
+            progressPath = []
+            await signedIn()
+        }
     }
 }
 

@@ -143,3 +143,89 @@ export function speakingCheckDue(state: AppState, now = Date.now()): "first" | "
   if (!last) return "first";
   return now - Date.parse(last.at) >= SPEAKING_CHECK_EVERY_DAYS * 24 * 60 * 60 * 1000 ? "weekly" : null;
 }
+
+/* ---------------- the intro screen ---------------- */
+
+export interface CheckupIntro {
+  kind: CheckupKind;
+  title: string;
+  minutes: number;
+  summary: string;
+  /** What's in it, in order. `icon`: read, words, stress, melody, conversation, listen, copy, reframe, script, questions. */
+  parts: { icon: string; title: string; body: string }[];
+  /** How it works and what happens to the recordings. `icon`: tries, privacy, quiet, ai, kept. */
+  notes: { icon: string; text: string }[];
+}
+
+const INTRO_TITLES: Record<CheckupKind, string> = {
+  quick: "Your speech check-up",
+  full: "Your full check-up",
+  weekly: "Your weekly check-up",
+  speaking: "Your speaking check",
+};
+
+const INTRO_PARTS: Record<CheckupKind, CheckupIntro["parts"]> = {
+  quick: [
+    { icon: "read", title: "Read a short story", body: "Three sentences, out loud." },
+    { icon: "words", title: "Say some test words", body: "One word at a time." },
+    { icon: "stress", title: "Find the stress", body: "Listen and tap the strong syllable." },
+    { icon: "melody", title: "Ask two questions", body: "We listen to your melody." },
+  ],
+  full: [
+    { icon: "conversation", title: "A short conversation", body: "Three questions. Answer in your own words." },
+    { icon: "read", title: "Read a short story", body: "Three sentences, out loud." },
+    { icon: "words", title: "Say some test words", body: "One word at a time." },
+    { icon: "listen", title: "Hear the difference", body: "Which word did you hear?" },
+    { icon: "stress", title: "Stress and melody", body: "Tap the strong syllable; ask two questions." },
+    { icon: "copy", title: "Copy the model", body: "Two sentences, straight after the voice." },
+  ],
+  weekly: [
+    { icon: "read", title: "Read two sentences", body: "A new short passage each week." },
+    { icon: "words", title: "Fresh words", body: "New words for your focus sounds." },
+    { icon: "stress", title: "Stress and melody", body: "One of each." },
+    { icon: "conversation", title: "One question", body: "Answer in your own words." },
+  ],
+  speaking: [
+    { icon: "reframe", title: "Say it with confidence", body: "Turn one weak, hedgy sentence into a strong one." },
+    { icon: "script", title: "Read with authority", body: "Three short sentences, calm and steady." },
+    { icon: "questions", title: "Two questions", body: "Answer out loud, point first, inside the time." },
+  ],
+};
+
+/** The screen before a check-up: what's in it and how it works. `retake`: they've taken one before. */
+export function checkupIntro(kind: CheckupKind, opts: { retake: boolean; canScore: boolean }): CheckupIntro {
+  const speaking = kind === "speaking";
+  const notes: CheckupIntro["notes"] = [
+    {
+      icon: "tries",
+      text: speaking
+        ? "One try each. Speak the way you would at work — we want to hear your own style."
+        : "One try each, and we don't play the model first: we want to hear your own way of speaking.",
+    },
+  ];
+  if (speaking)
+    notes.push({
+      icon: "privacy",
+      text: "To count every “um”, your recording is sent to OpenAI to be written down word for word, and Claude reads the words to check your structure. We never store your voice or what you said — and it's fine to use made-up details.",
+    });
+  notes.push({ icon: "quiet", text: "A quiet room and headphones with a mic give the most accurate results. Noisy recordings are left out." });
+  if (kind === "full" && opts.canScore)
+    notes.push({
+      icon: "ai",
+      text: "In the conversation, an AI asks follow-up questions based on what you say. It only gets the words you said, never your voice, and they aren't stored.",
+    });
+  if (opts.retake && kind !== "weekly" && !speaking)
+    notes.push({ icon: "kept", text: "Your progress and graduated levels are kept. Your level order and focus areas will update." });
+  return {
+    kind,
+    title: INTRO_TITLES[kind],
+    minutes: CHECKUP_MINUTES[kind],
+    summary: speaking
+      ? "We measure how clearly and confidently you speak: point first, concise, confident words, fillers, pace, endings and variety."
+      : kind === "weekly"
+        ? "The same short format every week, so we can see real progress and adjust your plan."
+        : "We listen to how you speak today and build a course around what you need most.",
+    parts: INTRO_PARTS[kind],
+    notes,
+  };
+}

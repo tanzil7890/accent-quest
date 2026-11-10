@@ -133,6 +133,7 @@ export function openapiDocument(): Json {
       "/me": {
         get: op("getMe", "The learner's full state (created on first visit)", json(ref("AppState"))),
         patch: op("updateMe", "Update profile and settings", json(ref("AppState")), { requestBody: body("ProfilePatch") }),
+        delete: op("deleteAccount", "Delete the account and everything saved for it (can't be undone)", json(ref("AccountDeleted"))),
       },
       "/me/onboarding": { post: op("completeOnboarding", "Finish onboarding", json(ref("AppState")), { requestBody: body("OnboardingRequest") }) },
       "/me/progress": { delete: op("resetProgress", "Erase all progress (keeps the profile)", json(ref("AppState"))) },

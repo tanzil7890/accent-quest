@@ -8,6 +8,8 @@ import SwiftUI
 final class LessonRun {
     enum Phase {
         case loading
+        /// Check-ups: what's in it, before the first item.
+        case intro(S.CheckupIntro)
         case blocked(S.LessonBlocked)
         case failed(String)
         case playing
@@ -46,7 +48,13 @@ final class LessonRun {
                 index = 0
                 results = []
                 turns = []
-                phase = items.isEmpty ? .failed("This lesson has no items.") : .playing
+                if items.isEmpty {
+                    phase = .failed("This lesson has no items.")
+                } else if let intro = lesson.intro {
+                    phase = .intro(intro)
+                } else {
+                    phase = .playing
+                }
             case .blocked(let blocked):
                 phase = .blocked(blocked)
             }
@@ -98,6 +106,8 @@ struct LessonScreen: View {
                 Spacer()
                 ProgressView("Building your lesson…")
                 Spacer()
+            case .intro(let intro):
+                CheckupIntroView(intro: intro) { run.phase = .playing }
             case .blocked(let blocked):
                 BlockedView(blocked: blocked) { dismiss() }
             case .failed(let message):
@@ -166,11 +176,19 @@ struct LessonScreen: View {
             if run.mode == "exam" {
                 Label("Exam", systemImage: "graduationcap.fill").font(.caption.bold()).foregroundStyle(.orange)
             } else if run.mode != "practice" {
-                Text(run.mode.capitalized).font(.caption.bold()).foregroundStyle(Theme.violet)
+                Text(modeLabel).font(.caption.bold()).foregroundStyle(Theme.violet)
             }
         }
         .padding(.horizontal)
         .padding(.vertical, 12)
+    }
+
+    private var modeLabel: String {
+        switch run.mode {
+        case "checkup": return "Check-up"
+        case "roleplay": return "Role-play"
+        default: return run.mode.capitalized
+        }
     }
 }
 
@@ -197,6 +215,88 @@ struct ItemView: View {
             case .odd(let ex):
                 OddItemView(ex: ex, done: done)
             }
+        }
+    }
+}
+
+/// Before a check-up: how long it takes, its parts, and what to know (from the server's intro).
+private struct CheckupIntroView: View {
+    let intro: S.CheckupIntro
+    let start: () -> Void
+
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 16) {
+                Image(systemName: intro.kind.rawValue == "speaking" ? "person.wave.2.fill" : "stethoscope")
+                    .font(.title.bold())
+                    .foregroundStyle(.white)
+                    .frame(width: 60, height: 60)
+                    .background(Theme.violet, in: RoundedRectangle(cornerRadius: 16))
+                Text(intro.title).font(.largeTitle.bold())
+                Label("About \(Int(intro.minutes)) minutes", systemImage: "clock.fill")
+                    .font(.subheadline.bold())
+                    .foregroundStyle(Theme.violet)
+                Text(intro.summary).font(.body).foregroundStyle(.secondary)
+                VStack(spacing: 10) {
+                    ForEach(Array(intro.parts.enumerated()), id: \.offset) { _, part in
+                        HStack(alignment: .top, spacing: 12) {
+                            Image(systemName: Self.partIcon(part.icon))
+                                .font(.headline)
+                                .foregroundStyle(Theme.violet)
+                                .frame(width: 40, height: 40)
+                                .background(Theme.violet.opacity(0.12), in: RoundedRectangle(cornerRadius: 11))
+                            VStack(alignment: .leading, spacing: 3) {
+                                Text(part.title).font(.headline)
+                                Text(part.body).font(.subheadline).foregroundStyle(.secondary)
+                            }
+                            Spacer(minLength: 0)
+                        }
+                        .padding(12)
+                        .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 16))
+                    }
+                }
+                VStack(alignment: .leading, spacing: 10) {
+                    ForEach(Array(intro.notes.enumerated()), id: \.offset) { _, note in
+                        Label(note.text, systemImage: Self.noteIcon(note.icon))
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
+                }
+                .padding(.top, 4)
+            }
+            .padding()
+        }
+        .safeAreaInset(edge: .bottom) {
+            BigButton(title: "Start", color: Theme.violet, systemImage: "mic.fill", action: start)
+                .padding()
+                .background(.bar)
+        }
+    }
+
+    static func partIcon(_ id: String) -> String {
+        switch id {
+        case "read": return "book.fill"
+        case "words": return "textformat"
+        case "stress": return "ear.fill"
+        case "melody": return "arrow.up.right"
+        case "conversation": return "bubble.left.and.bubble.right.fill"
+        case "listen": return "headphones"
+        case "copy": return "doc.on.doc.fill"
+        case "reframe": return "wand.and.stars"
+        case "script": return "megaphone.fill"
+        case "questions": return "target"
+        default: return "sparkles"
+        }
+    }
+
+    static func noteIcon(_ id: String) -> String {
+        switch id {
+        case "tries": return "arrow.counterclockwise"
+        case "privacy": return "lock.fill"
+        case "quiet": return "speaker.slash.fill"
+        case "ai": return "sparkles"
+        case "kept": return "checkmark.seal.fill"
+        default: return "info.circle.fill"
         }
     }
 }

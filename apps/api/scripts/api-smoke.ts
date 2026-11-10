@@ -37,11 +37,13 @@ try {
 const userId = `smoke_${randomUUID()}`;
 const TOKEN = "smoke-token";
 const ORIGIN = "http://localhost:3457";
+const signInsDeleted: string[] = [];
 // Plain routes: always this learner. The speech stream checks the token it is sent.
 const app = createApp({
   authenticate: async (req) =>
     !req.url.includes("speech.local") || req.headers.get("authorization") === `Bearer ${TOKEN}` ? { userId, orgId: null, orgRole: null } : null,
   origins: [ORIGIN],
+  deleteSignIn: async (id) => void signInsDeleted.push(id),
 });
 const server = serve({ fetch: app.fetch, port: 0, websocket: { server: new WebSocketServer({ noServer: true }) } });
 await new Promise((r) => server.once("listening", r));
@@ -300,6 +302,10 @@ try {
 
   const reset = await call("DELETE", "/me/progress");
   ok(reset.status === 200 && (reset.data as AppState).xp === 0 && !!(reset.data as AppState).profile && shape("AppState", reset.data), "DELETE /me/progress keeps the profile");
+
+  const gone = await call("DELETE", "/me");
+  const left = await getDb().select({ id: schema.users.id }).from(schema.users).where(eq(schema.users.id, userId));
+  ok(gone.status === 200 && shape("AccountDeleted", gone.data) && left.length === 0 && signInsDeleted.includes(userId), "DELETE /me deletes the account and the sign-in", gone.data);
 } finally {
   await getDb().delete(schema.users).where(eq(schema.users.id, userId));
   const left = await getDb().select({ id: schema.users.id }).from(schema.users).where(eq(schema.users.id, userId));

@@ -70,7 +70,9 @@ struct HomeScreen: View {
         case .level(let a): path.append(a.levelId)
         case .screen(let a):
             switch a.screen.rawValue {
-            case "progress", "report", "plan": session.tab = .progress
+            case "plan": session.open(.plan)
+            case "report": session.open(.report)
+            case "progress": session.tab = .progress
             case "settings": session.tab = .settings
             default: break
             }

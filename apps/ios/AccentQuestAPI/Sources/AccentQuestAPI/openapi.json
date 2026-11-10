@@ -19,6 +19,19 @@
       }
     },
     "schemas": {
+      "AccountDeleted": {
+        "type": "object",
+        "properties": {
+          "deleted": {
+            "type": "boolean",
+            "const": true
+          }
+        },
+        "required": [
+          "deleted"
+        ],
+        "description": "DELETE /v1/me: the account and everything saved for it are gone."
+      },
       "Action": {
         "description": "Where a button or suggestion leads, for clients that don't use the website's routes.",
         "oneOf": [
@@ -507,6 +520,10 @@
           },
           "flagged": {
             "type": "boolean"
+          },
+          "detail": {
+            "type": "string",
+            "description": "One line to show under the name: stage · how it's taught now · weekly trend."
           }
         },
         "required": [
@@ -517,7 +534,8 @@
           "delta",
           "trend",
           "inFocus",
-          "flagged"
+          "flagged",
+          "detail"
         ]
       },
       "AttemptRules": {
@@ -616,6 +634,73 @@
         "required": [
           "kind",
           "reason"
+        ]
+      },
+      "CheckupIntro": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "$ref": "#/components/schemas/CheckupKind"
+          },
+          "title": {
+            "type": "string"
+          },
+          "minutes": {
+            "type": "number"
+          },
+          "summary": {
+            "type": "string"
+          },
+          "parts": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "icon": {
+                  "type": "string"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "body": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "icon",
+                "title",
+                "body"
+              ]
+            },
+            "description": "What's in it, in order. `icon`: read, words, stress, melody, conversation, listen, copy, reframe, script, questions."
+          },
+          "notes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "icon": {
+                  "type": "string"
+                },
+                "text": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "icon",
+                "text"
+              ]
+            },
+            "description": "How it works and what happens to the recordings. `icon`: tries, privacy, quiet, ai, kept."
+          }
+        },
+        "required": [
+          "kind",
+          "title",
+          "minutes",
+          "summary",
+          "parts",
+          "notes"
         ]
       },
       "CheckupKind": {
@@ -1503,6 +1588,10 @@
               "null"
             ],
             "description": "Check-ups: how long it takes."
+          },
+          "intro": {
+            "description": "Check-ups: the screen to show before the first item. May be null.",
+            "$ref": "#/components/schemas/CheckupIntro"
           },
           "items": {
             "type": "array",
@@ -3037,7 +3126,8 @@
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/PlanEvent"
-            }
+            },
+            "description": "Plan changes, newest first (up to 30)."
           },
           "checks": {
             "type": "array",
@@ -5818,6 +5908,67 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/AppState"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Feature or database not configured",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "operationId": "deleteAccount",
+        "summary": "Delete the account and everything saved for it (can't be undone)",
+        "security": [
+          {
+            "clerkSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AccountDeleted"
                 }
               }
             }

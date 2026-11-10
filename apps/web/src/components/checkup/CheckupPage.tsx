@@ -21,7 +21,7 @@ import {
 import type { AppState, CheckupKind, SpeechProfile } from "@accent-quest/core/types";
 import { celebrate } from "@/lib/celebrate";
 import type { SessionItem } from "@accent-quest/core/session";
-import { adaptCheckup, buildCheckup, CHECKUP_MINUTES } from "@accent-quest/core/checkups";
+import { adaptCheckup, buildCheckup, checkupIntro } from "@accent-quest/core/checkups";
 import { getAppState, recordSession, type ItemResult, type SessionOutcome } from "@/lib/store";
 import { speechRecognitionSupported } from "@/hooks/useSpeechCapture";
 import { useFeatures } from "@/lib/features";
@@ -46,40 +46,20 @@ export function CheckupPage({ kind = "auto" }: { kind?: CheckupKind | "auto" }) 
   return <CheckupFlow key={`${bfcacheId}-${effective}`} state={state} kind={effective} canScore={features.scoring} />;
 }
 
-const PARTS: Record<CheckupKind, { icon: LucideIcon; title: string; body: string }[]> = {
-  quick: [
-    { icon: BookOpen, title: "Read a short story", body: "Three sentences, out loud." },
-    { icon: Type, title: "Say some test words", body: "One word at a time." },
-    { icon: Ear, title: "Find the stress", body: "Listen and tap the strong syllable." },
-    { icon: MoveUpRight, title: "Ask two questions", body: "We listen to your melody." },
-  ],
-  full: [
-    { icon: MessageCircle, title: "A short conversation", body: "Three questions. Answer in your own words." },
-    { icon: BookOpen, title: "Read a short story", body: "Three sentences, out loud." },
-    { icon: Type, title: "Say some test words", body: "One word at a time." },
-    { icon: Headphones, title: "Hear the difference", body: "Which word did you hear?" },
-    { icon: Ear, title: "Stress and melody", body: "Tap the strong syllable; ask two questions." },
-    { icon: Copy, title: "Copy the model", body: "Two sentences, straight after the voice." },
-  ],
-  weekly: [
-    { icon: BookOpen, title: "Read two sentences", body: "A new short passage each week." },
-    { icon: Type, title: "Fresh words", body: "New words for your focus sounds." },
-    { icon: Ear, title: "Stress and melody", body: "One of each." },
-    { icon: MessageCircle, title: "One question", body: "Answer in your own words." },
-  ],
-  speaking: [
-    { icon: Wand2, title: "Say it with confidence", body: "Turn one weak, hedgy sentence into a strong one." },
-    { icon: Megaphone, title: "Read with authority", body: "Three short sentences, calm and steady." },
-    { icon: Target, title: "Two questions", body: "Answer out loud, point first, inside the time." },
-  ],
+// The intro's words come from core (checkupIntro), the same as the iPhone app; the website adds icons.
+const PART_ICONS: Record<string, LucideIcon> = {
+  read: BookOpen,
+  words: Type,
+  stress: Ear,
+  melody: MoveUpRight,
+  conversation: MessageCircle,
+  listen: Headphones,
+  copy: Copy,
+  reframe: Wand2,
+  script: Megaphone,
+  questions: Target,
 };
-
-const TITLES: Record<CheckupKind, string> = {
-  quick: "Your speech check-up",
-  full: "Your full check-up",
-  weekly: "Your weekly check-up",
-  speaking: "Your speaking check",
-};
+const NOTE_ICONS: Record<string, LucideIcon> = { tries: Sparkles, privacy: MessageCircle, quiet: Headphones, ai: MessageCircle, kept: Sparkles };
 
 function CheckupFlow({ state, kind, canScore }: { state: AppState; kind: CheckupKind; canScore: boolean }) {
   const nativeLanguage = state.profile?.nativeLanguage ?? null;
@@ -93,6 +73,7 @@ function CheckupFlow({ state, kind, canScore }: { state: AppState; kind: Checkup
   // Speaking checks need Azure's free-speech scoring; the others can fall back to the browser.
   const [unsupported] = useState(() => (speaking ? !canScore : !canScore && !speechRecognitionSupported()));
   const back = retake && !speaking ? "/plan" : "/learn";
+  const intro = checkupIntro(kind, { retake, canScore });
 
   const finish = async (results: ItemResult[]) => {
     setSaving({ results });
@@ -141,64 +122,40 @@ function CheckupFlow({ state, kind, canScore }: { state: AppState; kind: Checkup
               <Stethoscope className="size-10" strokeWidth={2.3} />
             )}
           </span>
-          <h1 className="text-3xl font-black tracking-tight">{TITLES[kind]}</h1>
+          <h1 className="text-3xl font-black tracking-tight">{intro.title}</h1>
           <p className="mt-2 max-w-md font-semibold text-muted">
-            About {CHECKUP_MINUTES[kind]} minutes.{" "}
-            {speaking
-              ? "We measure how clearly and confidently you speak: point first, concise, confident words, fillers, pace, endings and variety."
-              : kind === "weekly"
-                ? "The same short format every week, so we can see real progress and adjust your plan."
-                : "We listen to how you speak today and build a course around what you need most."}
+            About {intro.minutes} minutes. {intro.summary}
           </p>
         </div>
 
         <ol className="grid gap-3 sm:grid-cols-2">
-          {PARTS[kind].map(({ icon: Icon, title, body }, i) => (
-            <li key={title} className="flex items-start gap-3 rounded-2xl bg-canvas p-4">
-              <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white text-violet-700">
-                <Icon className="size-5" strokeWidth={2.4} />
-              </span>
-              <span>
-                <span className="block text-xs font-black uppercase tracking-wide text-muted">Part {i + 1}</span>
-                <span className="block font-black">{title}</span>
-                <span className="block text-sm font-semibold text-muted">{body}</span>
-              </span>
-            </li>
-          ))}
+          {intro.parts.map(({ icon, title, body }, i) => {
+            const Icon = PART_ICONS[icon] ?? Sparkles;
+            return (
+              <li key={title} className="flex items-start gap-3 rounded-2xl bg-canvas p-4">
+                <span className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-white text-violet-700">
+                  <Icon className="size-5" strokeWidth={2.4} />
+                </span>
+                <span>
+                  <span className="block text-xs font-black uppercase tracking-wide text-muted">Part {i + 1}</span>
+                  <span className="block font-black">{title}</span>
+                  <span className="block text-sm font-semibold text-muted">{body}</span>
+                </span>
+              </li>
+            );
+          })}
         </ol>
 
         <Card className="grid gap-2 p-4 text-sm font-semibold text-ink-soft">
-          <p className="flex items-start gap-2">
-            <Sparkles className="mt-0.5 size-4 shrink-0 text-violet-600" />
-            {speaking
-              ? "One try each. Speak the way you would at work — we want to hear your own style."
-              : "One try each, and we don't play the model first: we want to hear your own way of speaking."}
-          </p>
-          {speaking && (
-            <p className="flex items-start gap-2">
-              <MessageCircle className="mt-0.5 size-4 shrink-0 text-violet-600" />
-              To count every “um”, your recording is sent to OpenAI to be written down word for word, and Claude reads
-              the words to check your structure. We never store your voice or what you said — and it&apos;s fine to use
-              made-up details.
-            </p>
-          )}
-          <p className="flex items-start gap-2">
-            <Headphones className="mt-0.5 size-4 shrink-0 text-violet-600" />
-            A quiet room and headphones with a mic give the most accurate results. Noisy recordings are left out.
-          </p>
-          {kind === "full" && canScore && (
-            <p className="flex items-start gap-2">
-              <MessageCircle className="mt-0.5 size-4 shrink-0 text-violet-600" />
-              In the conversation, an AI asks follow-up questions based on what you say. It only gets the words you
-              said, never your voice, and they aren&apos;t stored.
-            </p>
-          )}
-          {retake && kind !== "weekly" && !speaking && (
-            <p className="flex items-start gap-2">
-              <Sparkles className="mt-0.5 size-4 shrink-0 text-violet-600" />
-              Your progress and graduated levels are kept. Your level order and focus areas will update.
-            </p>
-          )}
+          {intro.notes.map(({ icon, text }) => {
+            const Icon = NOTE_ICONS[icon] ?? Sparkles;
+            return (
+              <p key={text} className="flex items-start gap-2">
+                <Icon className="mt-0.5 size-4 shrink-0 text-violet-600" />
+                {text}
+              </p>
+            );
+          })}
         </Card>
 
         {unsupported && (

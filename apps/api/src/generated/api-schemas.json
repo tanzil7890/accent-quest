@@ -1,4 +1,17 @@
 {
+  "AccountDeleted": {
+    "type": "object",
+    "properties": {
+      "deleted": {
+        "type": "boolean",
+        "const": true
+      }
+    },
+    "required": [
+      "deleted"
+    ],
+    "description": "DELETE /v1/me: the account and everything saved for it are gone."
+  },
   "Action": {
     "description": "Where a button or suggestion leads, for clients that don't use the website's routes.",
     "oneOf": [
@@ -510,6 +523,10 @@
       },
       "flagged": {
         "type": "boolean"
+      },
+      "detail": {
+        "type": "string",
+        "description": "One line to show under the name: stage · how it's taught now · weekly trend."
       }
     },
     "required": [
@@ -522,7 +539,8 @@
       "stage",
       "inFocus",
       "method",
-      "flagged"
+      "flagged",
+      "detail"
     ]
   },
   "AttemptRules": {
@@ -628,6 +646,73 @@
       {
         "type": "null"
       }
+    ]
+  },
+  "CheckupIntro": {
+    "type": "object",
+    "properties": {
+      "kind": {
+        "$ref": "#/components/schemas/CheckupKind"
+      },
+      "title": {
+        "type": "string"
+      },
+      "minutes": {
+        "type": "number"
+      },
+      "summary": {
+        "type": "string"
+      },
+      "parts": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "icon": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "body": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "icon",
+            "title",
+            "body"
+          ]
+        },
+        "description": "What's in it, in order. `icon`: read, words, stress, melody, conversation, listen, copy, reframe, script, questions."
+      },
+      "notes": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "icon": {
+              "type": "string"
+            },
+            "text": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "icon",
+            "text"
+          ]
+        },
+        "description": "How it works and what happens to the recordings. `icon`: tries, privacy, quiet, ai, kept."
+      }
+    },
+    "required": [
+      "kind",
+      "title",
+      "minutes",
+      "summary",
+      "parts",
+      "notes"
     ]
   },
   "CheckupKind": {
@@ -1533,6 +1618,17 @@
         ],
         "description": "Check-ups: how long it takes."
       },
+      "intro": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/CheckupIntro"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Check-ups: the screen to show before the first item."
+      },
       "items": {
         "type": "array",
         "items": {
@@ -1548,6 +1644,7 @@
       "adaptive",
       "retryPenalty",
       "minutes",
+      "intro",
       "items"
     ]
   },
@@ -3133,7 +3230,8 @@
         "type": "array",
         "items": {
           "$ref": "#/components/schemas/PlanEvent"
-        }
+        },
+        "description": "Plan changes, newest first (up to 30)."
       },
       "checks": {
         "type": "array",

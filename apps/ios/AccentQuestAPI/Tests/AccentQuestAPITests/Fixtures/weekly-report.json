@@ -64,7 +64,8 @@
       "stage": "improving",
       "inFocus": true,
       "method": "standard",
-      "flagged": false
+      "flagged": false,
+      "detail": "Improving · Regular practice"
     },
     {
       "target": "th-sounds",
@@ -76,7 +77,8 @@
       "stage": "improving",
       "inFocus": true,
       "method": "standard",
-      "flagged": false
+      "flagged": false,
+      "detail": "Improving · Regular practice"
     },
     {
       "target": "intonation",
@@ -88,7 +90,8 @@
       "stage": "learning",
       "inFocus": true,
       "method": "standard",
-      "flagged": false
+      "flagged": false,
+      "detail": "Learning · Regular practice"
     },
     {
       "target": "word-stress",
@@ -100,7 +103,8 @@
       "stage": "stable",
       "inFocus": false,
       "method": null,
-      "flagged": false
+      "flagged": false,
+      "detail": "Stable"
     },
     {
       "target": "open-vowels",
@@ -112,7 +116,8 @@
       "stage": "new",
       "inFocus": false,
       "method": null,
-      "flagged": false
+      "flagged": false,
+      "detail": "New"
     },
     {
       "target": "american-r",
@@ -124,7 +129,8 @@
       "stage": "new",
       "inFocus": false,
       "method": null,
-      "flagged": false
+      "flagged": false,
+      "detail": "New"
     },
     {
       "target": "endings",
@@ -136,7 +142,8 @@
       "stage": "new",
       "inFocus": false,
       "method": null,
-      "flagged": false
+      "flagged": false,
+      "detail": "New"
     },
     {
       "target": "v-w-b",
@@ -148,7 +155,8 @@
       "stage": "new",
       "inFocus": false,
       "method": null,
-      "flagged": false
+      "flagged": false,
+      "detail": "New"
     }
   ],
   "confident": [
@@ -162,7 +170,8 @@
       "stage": "new",
       "inFocus": true,
       "method": "standard",
-      "flagged": false
+      "flagged": false,
+      "detail": "New · Regular practice"
     }
   ],
   "wins": [
@@ -174,7 +183,7 @@
   ],
   "changes": [
     {
-      "id": "28c5189e-c832-4625-894f-c9a19bf18b0b",
+      "id": "d749a791-77d1-4659-a2a7-1138094ea162",
       "at": "2026-09-06T10:00:00.000Z",
       "target": "word-stress",
       "kind": "review",

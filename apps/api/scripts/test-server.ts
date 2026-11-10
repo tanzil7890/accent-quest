@@ -34,6 +34,8 @@ const origins = (process.env.WEB_ORIGINS ?? "http://localhost:3457").split(",").
 const app = createApp({
   authenticate: async (req) => (req.headers.get("authorization") === `Bearer ${token}` ? { userId, orgId: null, orgRole: null } : null),
   origins,
+  // The learner isn't a Clerk user: "delete account" only removes its saved data.
+  deleteSignIn: async () => {},
 });
 const server = serve({ fetch: app.fetch, port, websocket: { server: new WebSocketServer({ noServer: true, maxPayload: 256 * 1024 }) } }, () =>
   console.log(`Test API on http://localhost:${port}/v1 for a temporary learner (${userId}). Ctrl+C deletes it.`),
