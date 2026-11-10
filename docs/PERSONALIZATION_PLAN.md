@@ -491,6 +491,7 @@ native-language packs) stay accent-only.
 - `src/lib/confident.ts` — tracks, roles, the seven areas, 3 phases × 10 levels (91 exercises).
 - `src/server/speaking.ts` + `/api/speaking` — Whisper verbatim transcript and Claude labels, in
   parallel (~3 s). Either can fail; the browser then scores with Azure's transcript / without labels.
+  (Since step 3 this all runs inside the backend's speech stream — see §12.)
 - Speaking check = check-up kind `speaking` (bank use `speaking`, 12 items, 4 per check). Accent
   check-up timing, plans and reports ignore it (`accentChecks`).
 - Lessons: 6 items (exam 7), plus one item for the weakest other Clear & Confident area (< 75) or a
@@ -546,6 +547,32 @@ Decisions (user): native **Swift** iPhone app later; backend on **Node.js** (Hon
   real database, Claude, OpenAI and Azure with a temporary learner), production builds of both,
   website → API from a real browser (CORS), signed-out redirect.
 
-Next (step 3): move speech scoring into the backend (stream audio to the API) so the iPhone app
-needs no scoring code; then full response schemas in the OpenAPI file and server-built lesson and
-progress views for the Swift app (step 4).
+### Step 3 as built: speech scoring on the backend
+
+- `GET /v1/speech/stream` (WebSocket, one per attempt; protocol in `docs/SPEECH_STREAM.md`):
+  `start` (session token + task) → 16 kHz 16-bit mono PCM while the learner speaks → `stop`;
+  the server answers `ready`, `interim`, `processing`, then one `result` or `error`, and closes.
+- `apps/api/src/speech/` — `session.ts` (sign-in on the first message, audio held while it's
+  checked, limits: 15 s scripted / 90 s free, 3 open attempts per learner, rate limits),
+  `azure.ts` (Azure pronunciation assessment in Node; same settings as the old browser session),
+  `wav.ts` (the recording for Whisper). Pitch is measured on the server from the same audio
+  (`createPitchTracker`, 43 ms frames), so it lines up with Azure's word timings.
+- `packages/core/src/speech-task.ts` — the task for an exercise, and attempt → score (accent:
+  `assessWord/Phrase/Intonation/Talk`; Clear & Confident: measures + Whisper + Claude →
+  `scoreSpeaking`). Every client gets identical scores.
+- Website: `src/lib/speech-stream.ts` replaces the in-browser Azure SDK (removed, with
+  `/v1/speech/token` and `/v1/speaking`). Browser recognition stays as the fallback for words
+  and sentences when the server has no Azure key.
+- Gotcha: Node 22+ has a global WebSocket that the Azure SDK prefers but which can't send the
+  key header (Azure closes with 1006). `azure.ts` sets the SDK's `forceNpmWebSocket`; the SDK
+  version is pinned exactly because that switch is internal.
+- Fixed on the way: the Clear & Confident Stop button was disabled while recording; a pace
+  message called a normal speed "slow" when the real problem was missed pause marks.
+- Verified: 334 logic checks (session behaviour with a fake scorer incl. a scoring failure, 16 kHz pitch, WAV, every
+  spoken item makes a valid task); `npm run smoke` streams voice-model speech over a real
+  WebSocket to real Azure, Whisper and Claude (sentence 95 and ended by itself; result 0.8 s
+  after Stop for 11 s of free speech; fillers kept; refusals); the website's own stream client
+  against a real local API; the production bundle; a WebSocket from the website's page in a browser.
+
+Next (step 4): full response schemas in the OpenAPI file and server-built lesson and progress
+views for the Swift app.

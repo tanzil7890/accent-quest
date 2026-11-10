@@ -3,22 +3,12 @@
 import { Fragment, useEffect, useState, type ReactNode } from "react";
 import { Lightbulb, Megaphone, MessageSquareQuote, Scissors, Target, Timer, Wand2 } from "lucide-react";
 import type { AnswerExercise, DeliverExercise, ReframeExercise } from "@accent-quest/core/types";
-import { speechMetrics } from "@accent-quest/core/assessment";
-import {
-  AREA,
-  AREA_LABEL,
-  endingsOf,
-  markTranscript,
-  pausesAtMarks,
-  scoreSpeaking,
-  type Judge,
-  type SpeakingKind,
-  type SpeakingResult,
-} from "@accent-quest/core/speaking";
+import type { SpokenAnswer } from "@accent-quest/core/contract";
+import { AREA, AREA_LABEL, markTranscript, type SpeakingKind } from "@accent-quest/core/speaking";
 import { scoreLabel } from "@accent-quest/core/scoring";
-import { spokenText } from "@accent-quest/core/confident";
+import { CONFIDENT_AREA_IDS, spokenText } from "@accent-quest/core/confident";
 import { stopSpeaking } from "@/lib/tts";
-import { CAPTURE_ERROR_TEXT, FREE_SPEECH_MAX_MS, type CaptureError, type CaptureResult } from "@/hooks/useSpeechCapture";
+import { CAPTURE_ERROR_TEXT, FREE_SPEECH_MAX_MS, type CaptureError } from "@/hooks/useSpeechCapture";
 import { ListenButtons, MicButton, PlayYours } from "../audio";
 import { Button, cx } from "../ui";
 import { Footer, InlineError } from "./Footer";
@@ -27,20 +17,13 @@ import { RETRY_PENALTY, type ExerciseProps } from "./exercises";
 import { apiFetch } from "@/lib/api";
 
 /*
- * Clear & Confident exercises. Each records free speech (Azure: timing, pace, melody), then
- * asks the server for a word-for-word transcript (so "um" and "uh" count) and, for questions,
- * Claude's structure labels. The score itself is computed here by fixed rules
- * (lib/speaking.ts), so it's instant once the transcript is back.
+ * Clear & Confident exercises. Each records free speech that streams to the server, which
+ * measures timing, pace and melody as it arrives, then adds a word-for-word transcript (so
+ * "um" and "uh" count) and, for questions, Claude's structure labels, and scores it all by
+ * fixed rules (core/speaking.ts). The result comes back ready to show.
  */
 
-interface Attempt {
-  result: SpeakingResult;
-  transcript: string;
-  verbatim: boolean;
-  judge: Judge | null;
-  audioUrl: string | null;
-  speech: ReturnType<typeof speechMetrics>;
-}
+type Attempt = SpokenAnswer & { audioUrl: string | null };
 
 /** The voice service reads at most this many characters at once. */
 const MAX_TTS_CHARS = 300;
@@ -56,7 +39,6 @@ function useSpeakingAttempt(
   const { capture } = props;
   const [attempts, setAttempts] = useState<Attempt[]>([]);
   const [error, setError] = useState<CaptureError | null>(null);
-  const [reading, setReading] = useState(false);
   const [seconds, setSeconds] = useState(0);
   const maxMs = Math.min(FREE_SPEECH_MAX_MS, opts.limit ? (opts.limit + 20) * 1000 : 45_000);
 
@@ -73,62 +55,31 @@ function useSpeakingAttempt(
     return () => window.clearInterval(t);
   }, [status, stop, maxMs]);
 
-  async function analyse(res: CaptureResult): Promise<Attempt> {
-    const a = res.assessment!;
-    const metrics = speechMetrics(a, res.pitch);
-    const endings = endingsOf(a.words, res.pitch);
-    const marks = opts.script?.includes(" / ") ? pausesAtMarks(opts.script, a.words) : null;
-    let server: { transcript: string | null; judge: Judge | null } | null = null;
-    try {
-      const form = new FormData();
-      if (res.audioUrl) form.append("audio", await fetch(res.audioUrl).then((r) => r.blob()), "answer");
-      form.append("kind", opts.kind);
-      form.append("seconds", String(metrics?.seconds ?? 0));
-      form.append("fallback", a.text.slice(0, 2000));
-      if (opts.prompt) form.append("prompt", opts.prompt.slice(0, 400));
-      if (opts.limit) form.append("limit", String(opts.limit));
-      const r = await apiFetch("/speaking", { method: "POST", body: form });
-      if (r.ok) server = (await r.json()) as { transcript: string | null; judge: Judge | null };
-    } catch {
-      // Score with what we have.
-    }
-    const transcript = server?.transcript || a.text;
-    const result = scoreSpeaking({
-      kind: opts.kind,
-      focus: opts.focus,
-      transcript,
-      verbatim: !!server?.transcript,
-      metrics,
-      endings,
-      judge: server?.judge ?? null,
-      limit: opts.limit,
-      weak: opts.weak,
-      model: opts.model,
-      marks,
-    });
-    if (isLowAudio(a)) result.quality = "low";
-    return { result, transcript, verbatim: !!server?.transcript, judge: server?.judge ?? null, audioUrl: res.audioUrl, speech: metrics };
-  }
-
   async function record() {
     setError(null);
     setSeconds(0);
     stopSpeaking();
-    const res = await capture.start(undefined, { freeSpeech: true });
-    if (res.error || !res.assessment) {
+    const res = await capture.start({
+      kind: "speaking",
+      exercise: opts.kind,
+      // Only a Clear & Confident area counts as this item's focus.
+      focus: opts.focus && CONFIDENT_AREA_IDS.has(opts.focus) ? opts.focus : null,
+      prompt: opts.prompt?.trim().slice(0, 400) || undefined,
+      limit: opts.limit,
+      script: opts.script,
+      weak: opts.weak,
+      model: opts.model,
+    });
+    if (res.error || !res.answer) {
       setError(res.error ?? "other");
       return;
     }
-    setReading(true);
-    try {
-      const attempt = await analyse(res);
-      setAttempts((xs) => [...xs, attempt]);
-    } finally {
-      setReading(false);
-    }
+    const answer = res.answer;
+    setAttempts((xs) => [...xs, { ...answer, audioUrl: res.audioUrl }]);
   }
 
-  const busy = capture.status !== "idle" || reading;
+  // Recording or waiting for the result.
+  const busy = capture.status !== "idle";
   const last = attempts.at(-1) ?? null;
   // The attempt that counts: best score after the retry penalty.
   const best = attempts.reduce<{ i: number; v: number } | null>((acc, at, i) => {
@@ -152,11 +103,8 @@ function useSpeakingAttempt(
     });
   };
 
-  return { attempts, last, error, reading, seconds, busy, record, finish };
+  return { attempts, last, error, seconds, busy, record, finish };
 }
-
-const isLowAudio = (a: NonNullable<CaptureResult["assessment"]>) =>
-  (typeof a.snr === "number" && a.snr < 10) || (typeof a.confidence === "number" && a.confidence < 0.35);
 
 /* ---------------- result pieces ---------------- */
 
@@ -247,7 +195,7 @@ function RecordArea({
   limit?: number;
 }) {
   const { capture } = props;
-  const { seconds, reading, last } = attempt;
+  const { seconds, last } = attempt;
   const over = limit !== undefined && seconds > limit;
   return (
     <div className="mt-6 flex flex-col items-center gap-2">
@@ -257,7 +205,7 @@ function RecordArea({
         level={capture.level}
         onStart={attempt.record}
         onStop={capture.stop}
-        disabled={disabled || attempt.busy || (!!last && capture.status === "idle")}
+        disabled={disabled || (!!last && capture.status === "idle")}
       />
       <p className="min-h-6 max-w-md text-center text-base font-bold text-muted">
         {capture.status === "listening" ? (
@@ -266,7 +214,7 @@ function RecordArea({
             {limit !== undefined ? (over ? `${seconds - limit}s over — wrap up` : `${limit - seconds}s left`) : `${seconds}s`}
             {limit === undefined && " — tap stop when you're done"}
           </span>
-        ) : capture.status === "processing" || reading ? (
+        ) : capture.status === "processing" ? (
           "Listening back…"
         ) : capture.status === "starting" ? (
           "Getting the mic ready…"

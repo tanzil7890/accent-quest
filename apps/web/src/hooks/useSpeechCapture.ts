@@ -1,19 +1,21 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from "react";
+import type { SpeechErrorCode, SpeechTask, SpokenAnswer } from "@accent-quest/core/contract";
 import { detectPitch, type PitchPoint } from "@accent-quest/core/pitch";
-import type { Alternative } from "@accent-quest/core/scoring";
-import type { Assessment } from "@accent-quest/core/assessment";
+import type { Alternative, SpeechScore } from "@accent-quest/core/scoring";
+import { isScripted } from "@accent-quest/core/speech-task";
 import { getFeatures } from "@/lib/features";
-import { prewarmAzure, startAzureAssessment, type AzureSession } from "@/lib/azure-speech";
+import { openSpeechStream, SignedOutError, type SpeechStream } from "@/lib/speech-stream";
 
 /*
  * One tap records the learner three ways at once:
- *  - speech scoring: Azure pronunciation assessment when the server has a key (phoneme-level
- *    scores against the target text), otherwise the browser's SpeechRecognition (en-US),
- *  - a pitch tracker for intonation,
+ *  - speech scoring: the mic audio streams to the server, which scores it (Azure
+ *    pronunciation assessment, pitch, transcript) and sends back the finished result;
+ *    without a server key, the browser's SpeechRecognition (en-US) for scripted items,
+ *  - a pitch tracker (for the browser fallback's intonation scoring),
  *  - a MediaRecorder clip so they can play themselves back against the model.
- * The speech engine decides when the utterance is over (it stops on silence).
+ * Scripted items end by themselves when the learner stops talking; free speech ends on Stop.
  */
 
 interface SRAlternative {
@@ -47,16 +49,41 @@ interface SpeechRecognitionLike {
 }
 type SRConstructor = new () => SpeechRecognitionLike;
 
-export type CaptureError = "unsupported" | "not-allowed" | "no-mic" | "no-speech" | "network" | "aborted" | "other";
+export type CaptureError =
+  | "unsupported"
+  | "not-allowed"
+  | "no-mic"
+  | "no-speech"
+  | "network"
+  | "signed-out"
+  | "busy"
+  | "aborted"
+  | "other";
 
 export interface CaptureResult {
+  /** Browser recognition (fallback): what it heard. */
   alternatives: Alternative[];
   audioUrl: string | null;
   pitch: PitchPoint[];
-  /** Present when Azure scored the attempt. */
-  assessment?: Assessment;
+  /** Scored on the server: accent items. */
+  score?: SpeechScore;
+  /** Scored on the server: Clear & Confident. */
+  answer?: SpokenAnswer;
+  /** What the server heard. */
+  transcript?: string;
   error?: CaptureError;
 }
+
+const STREAM_ERRORS: Record<SpeechErrorCode | "network", CaptureError> = {
+  "no-speech": "no-speech",
+  unauthorized: "signed-out",
+  "too-many": "busy",
+  network: "network",
+  unavailable: "network",
+  timeout: "network",
+  "bad-request": "other",
+  "not-configured": "unsupported",
+};
 
 export type CaptureStatus = "idle" | "starting" | "listening" | "processing";
 
@@ -76,6 +103,8 @@ export const CAPTURE_ERROR_TEXT: Record<CaptureError, string> = {
   "no-mic": "No microphone found. Plug one in or check your system settings.",
   "no-speech": "We didn't hear anything. Tap the mic and speak right away.",
   network: "The speech service couldn't be reached. Check your connection and try again.",
+  "signed-out": "Your session has ended. Refresh the page and sign in again.",
+  busy: "Too many recordings at once. Wait a moment and try again.",
   aborted: "Recording stopped.",
   other: "Something went wrong with the recording. Please try again.",
 };
@@ -165,7 +194,7 @@ export function useSpeechCapture() {
   const streamRef = useRef<MediaStream | null>(null);
   const ctxRef = useRef<AudioContext | null>(null);
   const recRef = useRef<SpeechRecognitionLike | null>(null);
-  const azureRef = useRef<AzureSession | null>(null);
+  const serverRef = useRef<SpeechStream | null>(null);
   const urlsRef = useRef<string[]>([]);
 
   const ensureAudio = useCallback(async () => {
@@ -185,15 +214,15 @@ export function useSpeechCapture() {
   }, []);
 
   /**
-   * Record one utterance. Pass the target text to get Azure pronunciation scoring, or
-   * `{ freeSpeech: true }` for an unscripted answer (Azure only; ends when stop() is called).
+   * Record one attempt at `task`. Scripted items (a word or a sentence) can fall back to the
+   * browser's recognition; free speech needs the server and ends when stop() is called.
    */
-  const start = useCallback(async (referenceText?: string, opts: { freeSpeech?: boolean } = {}): Promise<CaptureResult> => {
+  const start = useCallback(async (task: SpeechTask): Promise<CaptureResult> => {
     const Recognizer = getRecognizer();
-    const freeSpeech = !!opts.freeSpeech;
-    const useAzure = (freeSpeech || !!referenceText) && (await getFeatures()).scoring;
-    if (freeSpeech && !useAzure) return { alternatives: [], audioUrl: null, pitch: [], error: "unsupported" };
-    if (!useAzure && !Recognizer) return { alternatives: [], audioUrl: null, pitch: [], error: "unsupported" };
+    const freeSpeech = !isScripted(task);
+    const useServer = (await getFeatures()).scoring;
+    if (freeSpeech && !useServer) return { alternatives: [], audioUrl: null, pitch: [], error: "unsupported" };
+    if (!useServer && !Recognizer) return { alternatives: [], audioUrl: null, pitch: [], error: "unsupported" };
 
     setStatus("starting");
     setInterim("");
@@ -216,25 +245,22 @@ export function useSpeechCapture() {
       }
     }
 
-    // Open the Azure session before the mic tap starts, so no speech is lost.
-    let azure: AzureSession | null = null;
-    if (useAzure) {
+    // Open the server stream before the mic tap starts (it queues audio until connected).
+    let server: SpeechStream | null = null;
+    let signedOut = false;
+    if (useServer) {
       if (stream && ctx) {
         try {
-          azure = await startAzureAssessment({
-            referenceText: referenceText ?? "",
-            sampleRate: ctx.sampleRate,
-            onInterim: setInterim,
-            freeSpeech,
-          });
-          azureRef.current = azure;
+          server = await openSpeechStream({ task, sampleRate: ctx.sampleRate, onInterim: setInterim });
+          serverRef.current = server;
         } catch (err) {
-          console.warn("[capture] Azure unavailable, using browser recognition:", err);
+          signedOut = err instanceof SignedOutError;
+          console.warn("[capture] server scoring unavailable, using browser recognition:", err);
         }
       }
-      if (!azure && (!Recognizer || freeSpeech)) {
+      if (!server && (!Recognizer || freeSpeech)) {
         setStatus("idle");
-        return { alternatives: [], audioUrl: null, pitch: [], error: stream ? "network" : "no-mic" };
+        return { alternatives: [], audioUrl: null, pitch: [], error: !stream ? "no-mic" : signedOut ? "signed-out" : "network" };
       }
     }
 
@@ -248,7 +274,7 @@ export function useSpeechCapture() {
       const onFrame = (buf: Float32Array) => {
         // Timestamp from the audio clock, so main-thread jank can't distort the contour.
         const t = (frames++ * FRAME * 1000) / sampleRate;
-        azure?.push(buf);
+        server?.push(buf);
         const f = detectPitch(buf, sampleRate);
         if (f) pitch.push({ t, f });
         if (t - lastLevelAt >= 50) {
@@ -294,23 +320,28 @@ export function useSpeechCapture() {
         recorder.stop();
       });
 
-    if (azure) {
+    if (server) {
       setStatus("listening");
-      const session = azure;
+      const session = server;
       const safety = window.setTimeout(() => session.stop(), freeSpeech ? FREE_SPEECH_MAX_MS : MAX_MS);
-      const outcome = await session.result;
+      // The mic and the playback clip stop as soon as the server stops listening; scoring
+      // (and, for Clear & Confident, the transcript and Claude) finishes after that.
+      await session.listening;
       window.clearTimeout(safety);
-      azureRef.current = null;
       setStatus("processing");
       stopPitch();
       const audioUrl = await stopRecorder();
+      const outcome = await session.result;
+      serverRef.current = null;
       setStatus("idle");
-      if (!outcome.assessment) return { alternatives: [], audioUrl, pitch, error: outcome.error ?? "other" };
+      if (outcome.error) return { alternatives: [], audioUrl, pitch, error: STREAM_ERRORS[outcome.error] };
       return {
-        alternatives: [{ transcript: outcome.text, confidence: 0 }],
+        alternatives: [{ transcript: outcome.transcript, confidence: 0 }],
         audioUrl,
         pitch,
-        assessment: outcome.assessment,
+        score: outcome.score,
+        answer: outcome.answer,
+        transcript: outcome.transcript,
       };
     }
 
@@ -393,17 +424,12 @@ export function useSpeechCapture() {
   }, [ensureAudio]);
 
   const stop = useCallback(() => {
-    if (azureRef.current) {
+    if (serverRef.current) {
       setStatus("processing");
-      azureRef.current.stop();
+      serverRef.current.stop();
     } else {
       recRef.current?.stop();
     }
-  }, []);
-
-  // Load the Azure SDK and a token in the background so the first tap is instant.
-  useEffect(() => {
-    void getFeatures().then((f) => f.scoring && prewarmAzure());
   }, []);
 
   // Release the mic when hidden or unmounted. Refs are cleared so the next recording
@@ -413,8 +439,8 @@ export function useSpeechCapture() {
     return () => {
       recRef.current?.abort();
       recRef.current = null;
-      azureRef.current?.abort();
-      azureRef.current = null;
+      serverRef.current?.abort();
+      serverRef.current = null;
       streamRef.current?.getTracks().forEach((t) => t.stop());
       streamRef.current = null;
       void ctxRef.current?.close();

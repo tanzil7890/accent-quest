@@ -22,7 +22,7 @@ import {
   type SpeechScore,
 } from "@accent-quest/core/scoring";
 import { analyzeContour } from "@accent-quest/core/pitch";
-import { assessIntonation, assessPhrase, assessTalk, assessWord } from "@accent-quest/core/assessment";
+import { speechTaskFor } from "@accent-quest/core/speech-task";
 import type { ItemResult } from "@accent-quest/core/progress";
 
 /**
@@ -430,19 +430,15 @@ function SpeakCard({
   async function record() {
     setError(null);
     stopSpeaking();
-    const res = await capture.start(text);
+    const res = await capture.start(speechTaskFor(ex)!);
     if (res.error) {
       setError(res.error);
       return;
     }
-    const a = res.assessment;
-    const result = a
-      ? ex.kind === "word"
-        ? assessWord(ex.word, ex.contrast, a)
-        : ex.kind === "phrase"
-          ? assessPhrase(ex.text, a)
-          : assessIntonation(ex.text, ex.pattern, a, analyzeContour(res.pitch))
-      : ex.kind === "word"
+    // Scored on the server; the browser's own recognition is the fallback.
+    const result =
+      res.score ??
+      (ex.kind === "word"
         ? scoreWord(ex.word, ex.contrast, res.alternatives)
         : ex.kind === "phrase"
           ? scorePhrase(ex.text, res.alternatives)
@@ -451,7 +447,7 @@ function SpeakCard({
               ex.pattern,
               res.alternatives,
               analyzeContour(res.pitch),
-            );
+            ));
     setAttempts((a) => [...a, { result, audioUrl: res.audioUrl }]);
   }
 
@@ -829,12 +825,12 @@ function TalkCard({ item, capture, onDone, ex, history }: ExerciseProps & { ex: 
     setError(null);
     setSeconds(0);
     stopSpeaking();
-    const res = await capture.start(undefined, { freeSpeech: true });
-    if (res.error || !res.assessment) {
+    const res = await capture.start({ kind: "talk" });
+    if (res.error || !res.score) {
       setError(res.error ?? "other");
       return;
     }
-    setResult({ score: assessTalk(res.assessment, res.pitch), audioUrl: res.audioUrl, transcript: res.assessment.text });
+    setResult({ score: res.score, audioUrl: res.audioUrl, transcript: res.transcript ?? res.score.heard });
   }
 
   const done = () => {

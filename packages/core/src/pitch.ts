@@ -63,6 +63,35 @@ export function detectPitch(buf: Float32Array, sampleRate: number): number | nul
   return null;
 }
 
+/** Pitch frame length in seconds (2048 samples at 48 kHz, the length the website has always used). */
+export const PITCH_FRAME_SECONDS = 2048 / 48_000;
+
+/**
+ * Pitch track of a live stream. Feed audio in chunks of any size: it is cut into fixed
+ * frames, so each point's time follows the audio clock (ms since the first sample) and
+ * lines up with the speech scorer's word timings for the same audio.
+ */
+export function createPitchTracker(sampleRate: number) {
+  const size = Math.round(sampleRate * PITCH_FRAME_SECONDS);
+  const frame = new Float32Array(size);
+  const points: PitchPoint[] = [];
+  let fill = 0;
+  let frames = 0;
+  return {
+    points,
+    push(samples: Float32Array) {
+      for (let i = 0; i < samples.length; i++) {
+        frame[fill++] = samples[i];
+        if (fill < size) continue;
+        const t = (frames++ * size * 1000) / sampleRate;
+        const f = detectPitch(frame, sampleRate);
+        if (f) points.push({ t, f });
+        fill = 0;
+      }
+    },
+  };
+}
+
 const median = (xs: number[]) => {
   const s = [...xs].sort((a, b) => a - b);
   const m = Math.floor(s.length / 2);

@@ -7,7 +7,11 @@ import {
   ProfilePatchSchema,
   RecordSessionSchema,
   RoleplayRequestSchema,
-  SpeakingFieldsSchema,
+  SPEECH_MAX_SECONDS,
+  SPEECH_SAMPLE_RATE,
+  SpeechClientMessageSchema,
+  SpeechStartSchema,
+  SpeechTaskSchema,
 } from "@accent-quest/core/contract";
 
 /*
@@ -15,9 +19,12 @@ import {
  * with, so it can't drift. Served at GET /v1/openapi.json; Apple's swift-openapi-generator
  * turns it into a typed Swift client for the iPhone app.
  *
- * Request bodies are complete. Large responses (the learner's full state) are described by
- * their top-level fields for now; their full schemas come with the iPhone app work, when the
- * backend also starts returning ready-made lesson and progress views.
+ * Request bodies are complete. Large responses (the learner's full state, a score) are
+ * described by their top-level fields for now; their full schemas come with the iPhone app
+ * work, when the backend also starts returning ready-made lesson and progress views.
+ *
+ * Live speech scoring is a WebSocket, which OpenAPI can't describe as a conversation: the
+ * path documents the handshake, and the messages are under components.schemas (Speech*).
  */
 
 type Json = Record<string, unknown>;
@@ -29,6 +36,41 @@ const FREE_OBJECT = (description: string): Json => ({ type: "object", descriptio
 const APP_STATE = FREE_OBJECT(
   "The learner's full state (AppState in @accent-quest/core/types): profile, xp, streak, levels, sounds, checks, focus, events, content.",
 );
+
+/** What the server sends on the speech stream. Scores are outlined (see SpeechScore and SpokenAnswer in @accent-quest/core). */
+const SPEECH_SERVER_MESSAGE: Json = {
+  oneOf: [
+    { type: "object", properties: { type: { const: "ready" } }, required: ["type"] },
+    { type: "object", properties: { type: { const: "interim" }, text: { type: "string" } }, required: ["type", "text"] },
+    { type: "object", properties: { type: { const: "processing" } }, required: ["type"] },
+    {
+      type: "object",
+      description: "Accent items: the score, word marks and sound issues (SpeechScore).",
+      properties: {
+        type: { const: "result" },
+        kind: { enum: ["word", "phrase", "intonation", "talk"] },
+        score: FREE_OBJECT("SpeechScore"),
+        transcript: { type: "string" },
+      },
+      required: ["type", "kind", "score", "transcript"],
+    },
+    {
+      type: "object",
+      description: "Clear & Confident: area scores, transcript, structure labels and speaking measures (SpokenAnswer).",
+      properties: { type: { const: "result" }, kind: { const: "speaking" }, answer: FREE_OBJECT("SpokenAnswer") },
+      required: ["type", "kind", "answer"],
+    },
+    {
+      type: "object",
+      properties: {
+        type: { const: "error" },
+        error: { enum: ["bad-request", "unauthorized", "too-many", "not-configured", "no-speech", "timeout", "unavailable"] },
+        message: { type: "string" },
+      },
+      required: ["type", "error", "message"],
+    },
+  ],
+};
 
 const json = (schema: Json, description = "OK") => ({ description, content: { "application/json": { schema } } });
 const body = (schema: Json) => ({ required: true, content: { "application/json": { schema } } });
@@ -54,6 +96,12 @@ export function openapiDocument(): Json {
     servers: [{ url: `/${API_VERSION}` }],
     components: {
       securitySchemes: { clerkSession: { type: "http", scheme: "bearer", bearerFormat: "Clerk session JWT" } },
+      schemas: {
+        SpeechTask: schemaOf(SpeechTaskSchema),
+        SpeechStart: schemaOf(SpeechStartSchema),
+        SpeechClientMessage: schemaOf(SpeechClientMessageSchema),
+        SpeechServerMessage: SPEECH_SERVER_MESSAGE,
+      },
     },
     paths: {
       "/health": { get: { summary: "Health check (no sign-in)", responses: { "200": json({ type: "object" }) } } },
@@ -108,43 +156,21 @@ export function openapiDocument(): Json {
           responses: { ...errors, "200": json({ type: "object", properties: { question: { type: "string" } }, required: ["question"] }) },
         }),
       },
-      "/speaking": {
-        post: op("Clear & Confident: word-for-word transcript and structure labels for one spoken answer", {
-          requestBody: {
-            required: true,
-            content: {
-              "multipart/form-data": {
-                schema: {
-                  ...schemaOf(SpeakingFieldsSchema),
-                  properties: {
-                    ...((schemaOf(SpeakingFieldsSchema).properties as Json) ?? {}),
-                    audio: { type: "string", format: "binary", description: "The recording (webm, m4a, wav or ogg; max 4 MB)" },
-                  },
-                },
-              },
-            },
-          },
+      "/speech/stream": {
+        get: {
+          summary: "Live speech scoring (WebSocket)",
+          description:
+            "Open as a WebSocket, one per recorded attempt. Send `SpeechStart` (JSON, with the session token), then the microphone audio as binary " +
+            `messages (${SPEECH_SAMPLE_RATE / 1000} kHz, 16-bit signed little-endian, mono PCM), then \`{"type":"stop"}\`. The server sends ` +
+            "`SpeechServerMessage`s: `ready`, `interim`, `processing`, then one `result` or `error`, and closes. " +
+            `It listens at most ${SPEECH_MAX_SECONDS.scripted} s for a word or sentence and ${SPEECH_MAX_SECONDS.free} s for free speech. ` +
+            "Full protocol: docs/SPEECH_STREAM.md.",
           responses: {
-            ...errors,
-            "200": json({
-              type: "object",
-              properties: { transcript: { type: ["string", "null"] }, judge: { type: ["object", "null"] } },
-              required: ["transcript", "judge"],
-            }),
+            "101": { description: "Switching to the WebSocket protocol" },
+            "403": json(ERROR, "A web page from another site"),
+            "426": json(ERROR, "Not a WebSocket request"),
           },
-        }),
-      },
-      "/speech/token": {
-        post: op("A short-lived Azure Speech token for on-device scoring", {
-          responses: {
-            ...errors,
-            "200": json({
-              type: "object",
-              properties: { token: { type: "string" }, region: { type: "string" }, expiresAt: { type: "number" } },
-              required: ["token", "region", "expiresAt"],
-            }),
-          },
-        }),
+        },
       },
       "/tts": {
         get: op("Natural-voice audio for a short text", {

@@ -35,13 +35,21 @@ function timezone(): string {
 /** The full URL of an API path ("/me" → "http://localhost:4000/v1/me"). */
 export const apiUrl = (path: string) => `${API_URL}/${API_VERSION}${path}`;
 
+/** The WebSocket URL of a full API path ("/v1/speech/stream" → "ws://localhost:4000/v1/speech/stream"). */
+export const apiSocketUrl = (fullPath: string) => `${API_URL.replace(/^http/, "ws")}${fullPath}`;
+
 /**
- * fetch() against the API with the learner's session token and time zone. Waits (briefly)
- * for Clerk to load on first use, so calls made while the page is starting aren't anonymous.
+ * The learner's current session token, or null when signed out. Waits (briefly) for Clerk
+ * to load on first use, so calls made while the page is starting aren't anonymous.
  */
-export async function apiFetch(path: string, init: RequestInit = {}): Promise<Response> {
+export async function sessionToken(): Promise<string | null> {
   await Promise.race([ready, new Promise((r) => setTimeout(r, 5000))]);
-  const token = getToken ? await getToken().catch(() => null) : null;
+  return getToken ? await getToken().catch(() => null) : null;
+}
+
+/** fetch() against the API with the learner's session token and time zone. */
+export async function apiFetch(path: string, init: RequestInit = {}): Promise<Response> {
+  const token = await sessionToken();
   const headers = new Headers(init.headers);
   if (token) headers.set("Authorization", `Bearer ${token}`);
   headers.set("x-timezone", timezone());

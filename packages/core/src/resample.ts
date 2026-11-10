@@ -23,3 +23,10 @@ export function createPcm16Resampler(inputRate: number, outputRate = 16_000) {
     return out.subarray(0, n);
   };
 }
+
+/** 16-bit PCM samples → floats in [-1, 1) (what the pitch tracker reads). */
+export function pcm16ToFloat32(pcm: Int16Array): Float32Array {
+  const out = new Float32Array(pcm.length);
+  for (let i = 0; i < pcm.length; i++) out[i] = pcm[i] / 0x8000;
+  return out;
+}

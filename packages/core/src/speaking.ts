@@ -437,8 +437,9 @@ function messageFor(input: SpeakingInput, areas: Record<string, number>, fillers
   if (kept < 0.4) return "Keep the same message — just say it without the softeners.";
   const problems: { area: string; text: string }[] = [];
   const marks = input.marks;
+  // Missed marks lower the pace score, so they count as a pace problem.
   if (marks && marks.total && marks.hits < marks.total)
-    problems.push({ area: AREA.fillers, text: `You paused at ${marks.hits} of ${marks.total} marks. Stop completely at each ⏸ — silence, not “um”.` });
+    problems.push({ area: AREA.pace, text: `You paused at ${marks.hits} of ${marks.total} marks. Stop completely at each ⏸ — silence, not “um”.` });
   if (input.judge && input.judge.point !== "yes")
     problems.push({ area: AREA.point, text: "Lead with your answer: make the first sentence the bottom line." });
   if (fillers.length) problems.push({ area: AREA.fillers, text: `${plural(fillers.length, "filler")}: ${tally(fillers)}. Pause silently instead.` });
@@ -446,8 +447,9 @@ function messageFor(input: SpeakingInput, areas: Record<string, number>, fillers
   if (input.endings.rises) problems.push({ area: AREA.endings, text: `Your voice went up at the end ${plural(input.endings.rises, "time")}. Let statements fall.` });
   if (input.judge && (input.judge.concise === "rambling" || input.judge.concise === "off-topic" || input.judge.concise === "some-padding"))
     problems.push({ area: AREA.concise, text: "Cut the extra words: say it once, then stop." });
+  // Pace can also be low from missed pause marks (above): only name the speed when it's off.
   const m = input.metrics;
-  if (m && areas[AREA.pace] !== undefined && areas[AREA.pace] < 80)
+  if (m && areas[AREA.pace] !== undefined && areas[AREA.pace] < 80 && (m.wpm > PACE.MAX || m.wpm < PACE.MIN))
     problems.push({
       area: AREA.pace,
       text: m.wpm > PACE.MAX ? `${m.wpm} words a minute is rushed. Slow down and pause between ideas.` : `${m.wpm} words a minute is slow. Keep a steadier pace.`,

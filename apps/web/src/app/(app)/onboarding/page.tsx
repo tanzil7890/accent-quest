@@ -10,7 +10,6 @@ import type { Track } from "@accent-quest/core/types";
 import { packFor } from "@accent-quest/core/packs";
 import { completeOnboarding } from "@/lib/store";
 import { scorePhrase } from "@accent-quest/core/scoring";
-import { assessPhrase } from "@accent-quest/core/assessment";
 import { useFeatures } from "@/lib/features";
 import { MIC_CHECK_PHRASE as MIC_PHRASE } from "@accent-quest/core/phrases";
 import { CAPTURE_ERROR_TEXT, speechRecognitionSupported, useSpeechCapture, type CaptureError } from "@/hooks/useSpeechCapture";
@@ -374,12 +373,12 @@ function MicCheck() {
 
   const run = async () => {
     setError(null);
-    const res = await capture.start(MIC_PHRASE);
+    const res = await capture.start({ kind: "phrase", text: MIC_PHRASE });
     if (res.error) {
       setError(res.error);
       return;
     }
-    const s = res.assessment ? assessPhrase(MIC_PHRASE, res.assessment) : scorePhrase(MIC_PHRASE, res.alternatives);
+    const s = res.score ?? scorePhrase(MIC_PHRASE, res.alternatives);
     setHeard({ text: s.heard, score: s.score });
   };
 

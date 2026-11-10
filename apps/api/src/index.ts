@@ -1,4 +1,5 @@
 import { serve } from "@hono/node-server";
+import { WebSocketServer } from "ws";
 import { createApp } from "./app";
 import { clerkAuthenticator } from "./auth";
 
@@ -25,6 +26,10 @@ const port = Number(process.env.PORT ?? 4000);
 
 const app = createApp({ authenticate: clerkAuthenticator(origins), origins });
 
-serve({ fetch: app.fetch, port }, (info) => {
+// Live speech scoring (/v1/speech/stream) runs over WebSockets on the same port.
+// Audio arrives in small chunks; 256 KB per message is far more than any client sends.
+const websocket = { server: new WebSocketServer({ noServer: true, maxPayload: 256 * 1024, perMessageDeflate: false }) };
+
+serve({ fetch: app.fetch, port, websocket }, (info) => {
   console.log(`Accent Quest API listening on http://localhost:${info.port}/v1 (web origins: ${origins.join(", ")})`);
 });

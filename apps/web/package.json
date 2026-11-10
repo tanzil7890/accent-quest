@@ -15,7 +15,6 @@
     "@clerk/nextjs": "^7.9.25",
     "canvas-confetti": "^1.9.4",
     "lucide-react": "^1.52.0",
-    "microsoft-cognitiveservices-speech-sdk": "^1.52.0",
     "next": "16.4.5",
     "react": "19.3.0",
     "react-dom": "19.3.0"

@@ -11,13 +11,14 @@ import {
   RECORD_SESSION_MAX_BYTES,
   RecordSessionSchema,
   RoleplayRequestSchema,
-  SpeakingFieldsSchema,
+  SPEECH_STREAM_PATH,
 } from "@accent-quest/core/contract";
+import { upgradeWebSocket } from "@hono/node-server";
 import type { AuthInfo, Authenticate } from "./auth";
 import { clerk } from "./auth";
 import { openapiDocument } from "./openapi";
 import { COACH_MODEL, CoachError, coachSession } from "@/server/coach";
-import { config, features } from "@/server/config";
+import { features } from "@/server/config";
 import { getDb, schema } from "@/server/db";
 import { followUp } from "@/server/followups";
 import { errorResponse, hasDatabase, noDatabase, readBody, requestTimezone } from "@/server/http";
@@ -33,15 +34,18 @@ import {
 } from "@/server/progress-repo";
 import { allow, notConfigured, tooMany } from "@/server/rate-limit";
 import { nextLine } from "@/server/roleplay";
-import { judgeAnswer, MAX_AUDIO_BYTES, transcribeVerbatim } from "@/server/speaking";
+import { judgeAnswer, transcribeVerbatim } from "@/server/speaking";
+import { startAzureRecognition } from "@/speech/azure";
+import { SpeechSession, type SpeechDeps } from "@/speech/session";
 import { teamSummary } from "@/server/team";
 import { synthesizeChecked } from "@/server/voice";
 
 /*
  * The Accent Quest API: one backend for the website and the iPhone app. Every route lives
  * under /v1; all except /v1/health and /v1/openapi.json need a signed-in learner (a Clerk
- * session token in `Authorization: Bearer …`). Request shapes are the contract in
- * @accent-quest/core/contract. Recordings and transcripts are never stored.
+ * session token in `Authorization: Bearer …`, or in the first message on the speech
+ * stream). Request shapes are the contract in @accent-quest/core/contract. Recordings and
+ * transcripts are never stored.
  */
 
 type Env = { Variables: { auth: AuthInfo } };
@@ -50,11 +54,13 @@ export interface AppOptions {
   authenticate: Authenticate;
   /** Web origins allowed to call the API from a browser (CORS). Native apps don't need this. */
   origins: string[];
+  /** Replace parts of live speech scoring (tests). */
+  speech?: Partial<SpeechDeps>;
 }
 
 const noStore = { "Cache-Control": "no-store" } as const;
 
-export function createApp({ authenticate, origins }: AppOptions) {
+export function createApp({ authenticate, origins, speech }: AppOptions) {
   const app = new Hono<Env>();
 
   app.use(
@@ -76,6 +82,57 @@ export function createApp({ authenticate, origins }: AppOptions) {
 
   app.get(`/${API_VERSION}/health`, (c) => c.json({ ok: true, version: API_VERSION, database: hasDatabase() }));
   app.get(`/${API_VERSION}/openapi.json`, (c) => c.json(openapiDocument()));
+
+  /**
+   * Live speech scoring: one WebSocket per recorded attempt (protocol in
+   * docs/SPEECH_STREAM.md). Browsers can't put a token in a WebSocket's headers, so the
+   * sign-in check happens on the first message instead of in the middleware below.
+   */
+  const speechDeps: SpeechDeps = {
+    authenticate,
+    recognize: startAzureRecognition,
+    features,
+    allow,
+    transcribe: transcribeVerbatim,
+    judge: judgeAnswer,
+    roleOf: async (userId) =>
+      hasDatabase()
+        ? ((await getDb().select({ role: schema.users.role }).from(schema.users).where(eq(schema.users.id, userId)))[0]?.role ?? null)
+        : null,
+    ...speech,
+  };
+  app.get(
+    SPEECH_STREAM_PATH,
+    async (c, next) => {
+      // A web page may only open the stream from our own website (native apps send no Origin).
+      const origin = c.req.header("origin");
+      if (origin && !origins.includes(origin)) return c.json({ error: "Origin not allowed." }, 403);
+      await next();
+    },
+    upgradeWebSocket(() => {
+      let session: SpeechSession | null = null;
+      return {
+        onOpen(_event, ws) {
+          session = new SpeechSession(
+            (msg) => ws.readyState === 1 && ws.send(JSON.stringify(msg)),
+            () => ws.close(1000),
+            speechDeps,
+          );
+        },
+        onMessage(event, _ws) {
+          if (typeof event.data === "string") session?.text(event.data);
+          else if (event.data instanceof ArrayBuffer) session?.binary(event.data);
+        },
+        onClose() {
+          session?.disconnected();
+        },
+        onError() {
+          session?.disconnected();
+        },
+      };
+    }),
+    (c) => c.json({ error: "Open this address as a WebSocket." }, 426),
+  );
 
   /* ---------- signed in ---------- */
 
@@ -220,78 +277,6 @@ export function createApp({ authenticate, origins }: AppOptions) {
       console.warn("[roleplay]", (err as Error).message);
       return c.json({ error: "The role-play partner is unavailable." }, 502);
     }
-  });
-
-  /**
-   * Clear & Confident: one spoken answer in (multipart: `audio` file + fields), the
-   * word-for-word transcript and Claude's structure labels out. Both run at once; either
-   * may be null. Neither the recording nor the transcript is stored.
-   */
-  v1.post("/speaking", async (c) => {
-    const { userId } = c.get("auth");
-    if (!allow(`speaking:${userId}`, 12)) return tooMany();
-    if (Number(c.req.header("content-length") ?? 0) > MAX_AUDIO_BYTES + 20_000) return c.json({ error: "Recording too large" }, 413);
-    let form: FormData;
-    try {
-      form = await c.req.raw.formData();
-    } catch {
-      return c.json({ error: "Invalid request" }, 400);
-    }
-    const parsed = SpeakingFieldsSchema.safeParse(Object.fromEntries([...form.entries()].filter(([, v]) => typeof v === "string")));
-    if (!parsed.success) return c.json({ error: "Invalid request" }, 400);
-    const { kind, prompt, fallback, seconds, limit } = parsed.data;
-    const audio = form.get("audio");
-    const on = features();
-
-    const transcribe = async (): Promise<string | null> => {
-      if (!on.voice || !(audio instanceof Blob) || audio.size === 0 || audio.size > MAX_AUDIO_BYTES) return null;
-      try {
-        return await transcribeVerbatim(audio);
-      } catch (err) {
-        console.warn("[speaking] transcription failed:", (err as Error).message);
-        return null;
-      }
-    };
-    const judge = async () => {
-      const text = fallback ?? "";
-      if (kind !== "answer" || !on.coach || !prompt || text.split(/\s+/).filter(Boolean).length < 5) return null;
-      try {
-        const role = hasDatabase()
-          ? ((await getDb().select({ role: schema.users.role }).from(schema.users).where(eq(schema.users.id, userId)))[0]?.role ?? null)
-          : null;
-        return await judgeAnswer({ prompt, transcript: text, seconds, limit: limit ?? 60, role });
-      } catch (err) {
-        console.warn("[speaking] judge failed:", (err as Error).message);
-        return null;
-      }
-    };
-    const [transcript, labels] = await Promise.all([transcribe(), judge()]);
-    return c.json({ transcript, judge: labels }, 200, noStore);
-  });
-
-  /**
-   * A short-lived Azure Speech token so the device can run pronunciation scoring directly
-   * against Azure (the key stays here). Tokens last 10 minutes; one is reused for 9.
-   */
-  let speechToken: { token: string; region: string; expiresAt: number } | null = null;
-  v1.post("/speech/token", async (c) => {
-    const { userId } = c.get("auth");
-    if (!features().scoring) return notConfigured("Pronunciation scoring");
-    if (!allow(`token:${userId}`, 20)) return tooMany();
-    const now = Date.now();
-    if (!speechToken || speechToken.expiresAt - now < 60_000) {
-      const region = config.azureRegion()!;
-      const res = await fetch(`https://${region}.api.cognitive.microsoft.com/sts/v1.0/issueToken`, {
-        method: "POST",
-        headers: { "Ocp-Apim-Subscription-Key": config.azureKey()! },
-      });
-      if (!res.ok) {
-        console.error("[speech-token] Azure returned", res.status);
-        return c.json({ error: res.status === 401 ? "Azure Speech key or region is wrong." : "Azure Speech is unavailable." }, 502);
-      }
-      speechToken = { token: await res.text(), region, expiresAt: now + 9 * 60_000 };
-    }
-    return c.json(speechToken, 200, noStore);
   });
 
   /** Natural-voice audio for text that isn't pre-generated (lesson audio is static files on the website). */

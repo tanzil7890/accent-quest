@@ -23,7 +23,7 @@ export { CoachRequestSchema } from "./coach-types";
 export interface Features {
   /** Natural OpenAI voice for model audio. Falls back to the device's voice. */
   voice: boolean;
-  /** Azure pronunciation assessment. Falls back to the browser's speech recognition. */
+  /** Speech scoring on the server (/v1/speech/stream). Without it the website falls back to the browser's speech recognition. */
   scoring: boolean;
   /** Claude: coach notes, interviewer, role-play partner, structure labels. */
   coach: boolean;
@@ -170,32 +170,99 @@ export interface NextLine {
   question: string;
 }
 
-/* ---------------- Clear & Confident ---------------- */
+/* ---------------- live speech scoring ---------------- */
 
-/** Form fields sent with a spoken answer (multipart/form-data; the recording is the `audio` file). */
-export const SpeakingFieldsSchema = z.object({
-  kind: z.enum(["answer", "deliver", "reframe"]),
-  prompt: z.string().max(400).optional(),
-  /** The scorer's own transcript, used if word-for-word transcription fails. */
-  fallback: z.string().max(2000).optional(),
-  seconds: z.coerce.number().min(0).max(120),
-  limit: z.coerce.number().min(5).max(120).optional(),
+/*
+ * Every recording is scored on the server, over one WebSocket per attempt at
+ * /v1/speech/stream (the full protocol is in docs/SPEECH_STREAM.md):
+ *
+ *   client → server   1. `start` (JSON text): the learner's session token and what they're saying
+ *                     2. the microphone audio as binary messages while they speak:
+ *                        16 kHz, 16-bit signed little-endian, mono PCM, any chunk size
+ *                     3. `stop` (JSON text) when they tap Stop
+ *   server → client   `ready`, live `interim` text, `processing` once it stops listening
+ *                     (scripted items stop by themselves at the end of the sentence),
+ *                     then exactly one `result` or `error`, and the server closes the socket.
+ *
+ * Audio and transcripts are used for this one result and never stored.
+ */
+
+export const SPEECH_STREAM_PATH = `/${API_VERSION}/speech/stream`;
+export const SPEECH_SAMPLE_RATE = 16_000;
+/** Longest the server listens, in seconds: a scripted item, and free speech. */
+export const SPEECH_MAX_SECONDS = { scripted: 15, free: 90 } as const;
+
+const said = (max: number) => z.string().trim().min(1).max(max);
+
+export const SpeechTaskSchema = z.discriminatedUnion("kind", [
+  /** Say one word. Minimal-pair drills pass the word it must not sound like. */
+  z.object({ kind: z.literal("word"), text: said(60), contrast: said(60).optional() }),
+  /** Read or repeat a sentence. */
+  z.object({ kind: z.literal("phrase"), text: said(400) }),
+  /** Say a sentence with a rising or falling ending. */
+  z.object({ kind: z.literal("intonation"), text: said(400), pattern: z.enum(["rise", "fall"]) }),
+  /** Speak freely (accent check-up): pronunciation plus pace, pauses, rhythm and pitch range. */
+  z.object({ kind: z.literal("talk") }),
+  /** Clear & Confident: one spoken answer, a scripted delivery, or a reframed sentence. */
+  z.object({
+    kind: z.literal("speaking"),
+    exercise: z.enum(["answer", "deliver", "reframe"]),
+    /** The area this item was written for (it counts double). */
+    focus: z
+      .string()
+      .refine((id) => CONFIDENT_AREA_IDS.has(id))
+      .nullable(),
+    /** Answers: the question, and the time limit in seconds. */
+    prompt: said(400).optional(),
+    limit: z.number().int().min(5).max(120).optional(),
+    /** Deliveries: the script (" / " marks a pause). */
+    script: said(1000).optional(),
+    /** Reframes: the weak sentence and one strong version. */
+    weak: said(400).optional(),
+    model: said(400).optional(),
+  }),
+]);
+export type SpeechTask = z.infer<typeof SpeechTaskSchema>;
+export type SpeechTaskKind = SpeechTask["kind"];
+
+export const SpeechStartSchema = z.object({
+  type: z.literal("start"),
+  /** The learner's Clerk session token (browsers can't set headers on a WebSocket). */
+  token: z.string().min(1).max(8000),
+  task: SpeechTaskSchema,
 });
 
-/** The word-for-word transcript (null if unavailable) and Claude's structure labels (answers only). */
-export interface SpeakingResponse {
-  transcript: string | null;
+export const SpeechClientMessageSchema = z.discriminatedUnion("type", [SpeechStartSchema, z.object({ type: z.literal("stop") })]);
+
+export type SpeechErrorCode =
+  | "bad-request"
+  | "unauthorized"
+  | "too-many"
+  | "not-configured"
+  | "no-speech"
+  | "timeout"
+  | "unavailable";
+
+/** Clear & Confident: everything the result screen shows for one attempt. */
+export interface SpokenAnswer {
+  result: import("./speaking").SpeakingResult;
+  /** Word for word when `verbatim` (fillers kept), otherwise the scorer's own transcript. */
+  transcript: string;
+  verbatim: boolean;
+  /** Claude's structure labels (answers only; null if unavailable). */
   judge: import("./speaking").Judge | null;
+  speech: import("./types").SpeechMetrics | null;
 }
 
-/* ---------------- speech ---------------- */
+export type SpeechServerMessage =
+  | { type: "ready" }
+  | { type: "interim"; text: string }
+  | { type: "processing" }
+  | { type: "result"; kind: "word" | "phrase" | "intonation" | "talk"; score: import("./scoring").SpeechScore; transcript: string }
+  | { type: "result"; kind: "speaking"; answer: SpokenAnswer }
+  | { type: "error"; error: SpeechErrorCode; message: string };
 
-/** A short-lived Azure Speech token for scoring on the device (the key never leaves the server). */
-export interface SpeechToken {
-  token: string;
-  region: string;
-  expiresAt: number;
-}
+/* ---------------- voice ---------------- */
 
 /** Longest text the voice endpoint will read aloud. */
 export const MAX_TTS_CHARS = 300;

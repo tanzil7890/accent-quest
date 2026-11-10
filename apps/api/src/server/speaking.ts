@@ -8,22 +8,20 @@ import { config } from "./config";
 /*
  * Clear & Confident: what the learner said, word for word, and how it was structured.
  *
- * Transcription: Azure's recogniser (which scores pace and melody in the browser) silently
- * drops "um" and "uh". Whisper, prompted with a disfluent example, keeps them — so for this
- * course the recording is sent to OpenAI once, only to be transcribed. It is never stored.
+ * Transcription: Azure's recogniser (which measures pace and melody) silently drops "um" and
+ * "uh". Whisper, prompted with a disfluent example, keeps them — so for this course the
+ * speech stream (src/speech/session.ts) sends the recording to OpenAI once, only to be
+ * transcribed. It is never stored.
  *
  * Structure: Claude reads the transcript (text only, not stored) and returns labels —
  * did the first sentence answer the question, how tight was it — plus a shorter version of
- * the learner's own answer and one tip. Fixed rules in lib/speaking.ts turn the labels into
+ * the learner's own answer and one tip. Fixed rules in core/speaking.ts turn the labels into
  * scores, so Claude labels; it doesn't pick numbers.
  */
 
 /** A disfluent prompt makes Whisper write fillers down instead of cleaning them up. */
 const VERBATIM_PROMPT = "Umm, so, uh, let me think, like, hmm... Okay, um, here's what I'm, uh, thinking.";
 export const TRANSCRIBE_MODEL = "whisper-1";
-/** Recordings longer than the longest answer (75 s) at a generous bitrate. */
-export const MAX_AUDIO_BYTES = 4_000_000;
-
 export async function transcribeVerbatim(audio: Blob): Promise<string> {
   const apiKey = config.openaiKey();
   if (!apiKey) throw new Error("OPENAI_API_KEY is not set");

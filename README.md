@@ -10,10 +10,10 @@ One repository (npm workspaces), three parts:
 
 ```
                  ┌───────────────────────────────┐
-                 │ apps/api — the backend (Node) │  database, sign-in checks, Claude,
-                 │ http://localhost:4000/v1      │  OpenAI, Azure tokens, progress rules
+                 │ apps/api — the backend (Node) │  database, sign-in checks, speech scoring
+                 │ http://localhost:4000/v1      │  (Azure), Claude, OpenAI, progress rules
                  └───────────────┬───────────────┘
-                     /v1 API (JSON, Bearer token)
+          /v1 API (JSON, Bearer token) + live speech stream (WebSocket)
                  ┌───────────────┴───────────────┐
       ┌──────────▼───────────┐       ┌───────────▼──────────┐
       │ apps/web (Next.js)   │       │ iPhone app (Swift)   │
@@ -26,6 +26,10 @@ One repository (npm workspaces), three parts:
 - **apps/api** — Node.js + [Hono](https://hono.dev). Every route is under `/v1` and needs the
   learner's Clerk session token in `Authorization: Bearer …` (except `/v1/health` and
   `/v1/openapi.json`). The website and the iPhone app use the same API.
+- **Speech scoring runs on the backend.** Each recording streams to `/v1/speech/stream` (a
+  WebSocket) while the learner speaks; the backend scores it with Azure as the audio arrives,
+  measures pitch, adds the transcript (and Claude's labels for Clear & Confident) and sends back
+  the finished result. Clients only capture audio. Protocol: [`docs/SPEECH_STREAM.md`](docs/SPEECH_STREAM.md).
 - **apps/web** — the Next.js website. It has no API routes of its own: everything goes through
   `src/lib/api.ts` to the backend, with the signed-in learner's token.
 - **packages/core** — plain TypeScript with no browser or server dependencies. Request shapes
@@ -42,8 +46,8 @@ cp apps/web/.env.example apps/web/.env.local   # website: Clerk keys + NEXT_PUBL
 npm run db:migrate           # once: create the database tables
 npm run audio:generate       # once, after adding OPENAI_API_KEY
 npm run dev                  # backend on :4000 and website on :3457 together
-npm test                     # 306 logic checks (scoring, rules, lessons, graduation …)
-npm run smoke                # every API route end to end with a temporary learner (costs a few cents)
+npm test                     # 334 logic checks (scoring, rules, lessons, graduation, speech stream …)
+npm run smoke                # every API route + the speech stream end to end, temporary learner (a few cents)
 npm run typecheck            # all three packages
 npm run build                # backend bundle (apps/api/dist) + website
 ```
@@ -54,9 +58,12 @@ Run one part on its own with `npm run dev:api` or `npm run dev:web`.
 
 - **Backend → Railway.** Root directory: the repo. Build command `npm install && npm run build -w @accent-quest/api`,
   start command `npm run start -w @accent-quest/api`, health check `/v1/health`. Set the variables
-  from `apps/api/.env.example` (Railway provides `PORT`); set `WEB_ORIGINS` to the website's URL.
+  from `apps/api/.env.example` (Railway provides `PORT`); set `WEB_ORIGINS` to the website's URL
+  (it also decides which web pages may open the speech stream). Railway supports WebSockets on the
+  same port; nothing extra to set up.
 - **Website → any Next.js host** (e.g. Vercel, root directory `apps/web`). Set `NEXT_PUBLIC_API_URL`
-  to the Railway URL plus the two Clerk keys.
+  to the Railway URL plus the two Clerk keys. The speech stream uses the same address
+  (`https://` becomes `wss://` automatically).
 
 ## Accounts and saved progress
 
@@ -101,13 +108,13 @@ the browser's built-in version, so the app always works. **Settings → AI featu
 | Feature | Service | Key(s) | Fallback |
 | --- | --- | --- | --- |
 | Natural American model voice | OpenAI `gpt-4o-mini-tts`, steered to General American | `OPENAI_API_KEY` (optional `OPENAI_TTS_VOICE`, default `marin`) | Browser speech synthesis |
-| Sound-by-sound scoring | Azure AI Speech pronunciation assessment (phoneme scores, what you said instead, fluency, rhythm and intonation) | `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION` | Browser speech recognition (Chrome, Edge, Safari) |
+| Sound-by-sound scoring | Azure AI Speech pronunciation assessment, run by the backend (phoneme scores, what you said instead, fluency, rhythm and intonation) | `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION` | Website: browser speech recognition (Chrome, Edge, Safari) for words and sentences |
 | AI coach | Anthropic Claude (`claude-opus-5-5`, structured output) | `ANTHROPIC_API_KEY` | Hidden |
 
 **How each one runs:**
 
 - **Voice.** `npm run audio:generate` creates every lesson clip once, at normal and slow speed (about 400 short MP3s, roughly 6,400 characters in total), saves them under `apps/web/public/audio/`, and records them in `apps/web/src/lib/audio-manifest.json`. They're served as static files, so learners never trigger voice charges. Other text, like the coach's practice sentences, goes through the API's `/v1/tts`, which has a length cap, a rate limit and a cache. Re-run the script after editing the curriculum; it only generates missing clips.
-- **Scoring.** The browser gets a short-lived token from the API's `/v1/speech/token` (the key never leaves the server) and streams the learner's mic audio straight to Azure. Azure scoring also works in Firefox.
+- **Scoring.** The website streams the learner's mic audio (16 kHz PCM) to the API's `/v1/speech/stream`, which passes it to Azure as it arrives, measures pitch on the same audio and sends back the finished score, so results are ready about a second after the learner stops. Words and sentences end by themselves when the learner stops talking. The Azure key never leaves the server, and it works in every browser with a microphone (Firefox included).
 - **Coach.** After each session, the API's `/v1/coach` sends Claude the exercises, scores and measured issues (never audio). Claude returns a summary, one or two sounds to focus on with a concrete fix, and three practice sentences. Server-side refusal fallbacks are enabled. The coach never grades; graduation stays based on measured scores.
 
 All paid routes are rate-limited per learner in memory (`apps/api/src/server/rate-limit.ts`). If you run more than one server instance, swap that for a shared store such as Redis.
@@ -177,10 +184,11 @@ course off keeps its progress.
 
 - **Seven measured areas:** point first, concise, confident words (no hedging), filler words, pace &
   pauses, strong endings (statements fall) and vocal variety. Scoring rules: `packages/core/src/speaking.ts`.
-- **How an answer is measured:** Azure gives timing, pace and pitch; Whisper (the API's `/v1/speaking`) writes a
-  word-for-word transcript so "um" and "uh" count (Azure drops them); Claude labels structure (point
-  first yes/partly/no, concise 1–5) and writes a tighter version of the learner's own answer. Fixed
-  rules turn the labels into scores. Neither the recording nor the transcript is stored.
+- **How an answer is measured** (all on the backend, in one speech-stream attempt): Azure gives timing,
+  pace and pitch; Whisper writes a word-for-word transcript so "um" and "uh" count (Azure drops
+  them); Claude labels structure (point first yes/partly/no, concise 1–5) and writes a tighter
+  version of the learner's own answer. Fixed rules turn the labels into scores. Neither the
+  recording nor the transcript is stored.
 - **10 levels in 3 phases** (`packages/core/src/confident.ts`), with new exercise types: answer a question
   against a countdown, read a script with authority, and reframe a weak sentence. Same graduation rules.
 - **Speaking check** (`/speaking-check`, 4 min): sets the starting point; areas at 85+ can be tested
@@ -216,6 +224,7 @@ You get streaks, a daily XP goal, daily quests, an activity heatmap, skill trend
 packages/core/src/              shared logic (website + backend)
   curriculum.ts, confident.ts     the two courses: levels, phases, exercises (edit content here)
   contract.ts                     API request schemas and response types (the API contract)
+  speech-task.ts                  one recorded attempt → its score (run by the backend for every client)
   progress.ts                     XP, streak and graduation rules (enforced by the backend)
   mastery.ts                      graduation rules, unlocking, test-out
   targets.ts, rules.ts            areas, estimates, stages, the weekly rules, teaching methods
@@ -231,6 +240,7 @@ apps/api/                       the backend (Node + Hono)
   src/app.ts                      every /v1 route
   src/auth.ts                     Clerk session-token check (Bearer)
   src/openapi.ts                  GET /v1/openapi.json
+  src/speech/                     live speech scoring: the stream session, Azure, WAV for Whisper
   src/server/db/                  Drizzle schema and Neon connection
   src/server/progress-repo.ts     reads and atomic writes of learner progress
   src/server/*.ts                 Claude (coach, interviewer, role-play, content), OpenAI voice and
@@ -242,8 +252,9 @@ apps/web/                       the website (Next.js)
   src/app/                        pages (no API routes)
   src/lib/api.ts                  calls the backend with the learner's Clerk token
   src/lib/store.ts                the learner's progress in the browser, loaded from / saved via the API
-  src/lib/azure-speech.ts, tts.ts Azure scoring session; model voice (static clips → API → browser)
-  src/hooks/useSpeechCapture.ts   mic capture: Azure or browser recognition + pitch + recording
+  src/lib/speech-stream.ts        streams one recording to the backend and gets the score back
+  src/lib/tts.ts                  model voice (static clips → API → browser)
+  src/hooks/useSpeechCapture.ts   mic capture: server scoring (or browser recognition) + recording
   src/components/                 lesson player, exercise cards, check-ups, plan, report, team
   src/proxy.ts                    Clerk on every page; signed-out visitors go to sign-in
   public/audio/                   pre-generated model voice clips
@@ -252,4 +263,4 @@ apps/web/                       the website (Next.js)
 ## Notes and limits
 
 - The graduation targets (70–80%) were tuned for browser scoring. Azure's scoring is stricter and more detailed, so re-check them against real learner data once Azure is on.
-- **Privacy.** With Azure on, recordings are sent to Microsoft to be scored. In Clear & Confident answers they are also sent to OpenAI (Whisper) to be transcribed word for word, and the transcript text goes to Anthropic to label structure; none of it is stored by the app. The coach (Anthropic) only receives text and scores. In fallback mode, Chrome sends speech to Google's recognition service. Tell your users this in your privacy policy.
+- **Privacy.** With Azure on, recordings stream to the app's backend, which passes them to Microsoft to be scored and keeps nothing. In Clear & Confident answers they are also sent to OpenAI (Whisper) to be transcribed word for word, and the transcript text goes to Anthropic to label structure; none of it is stored by the app. The coach (Anthropic) only receives text and scores. In fallback mode, Chrome sends speech to Google's recognition service. Tell your users this in your privacy policy.

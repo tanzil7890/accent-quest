@@ -46,6 +46,13 @@ import { confidentMaterialFor, buildReviewSession, REVIEW_MAX_ANSWERS } from "@a
 import { CONFIDENT_METHODS, CONFIDENT_ALT_TIPS, spokenText } from "@accent-quest/core/confident";
 import { pausesAtMarks } from "@accent-quest/core/speaking";
 import { boostersDue } from "@accent-quest/core/rules";
+import { SpeechClientMessageSchema, SpeechTaskSchema, type SpeechServerMessage, type SpeechTask } from "@accent-quest/core/contract";
+import { createPitchTracker } from "@accent-quest/core/pitch";
+import { pcm16ToFloat32 } from "@accent-quest/core/resample";
+import { speechTaskFor } from "@accent-quest/core/speech-task";
+import { SpeechSession, type SpeechDeps } from "../src/speech/session";
+import type { RecognitionOutcome, RecognizeOptions } from "../src/speech/azure";
+import { wavFile } from "../src/speech/wav";
 
 let fails = 0;
 const ok = (cond: boolean, msg: string, extra?: unknown) => {
@@ -1100,6 +1107,270 @@ function story(target: string, chapters = 5): GeneratedItem[] {
   }
   ok(rejected, "check-up items still can't be slipped into a review");
 }
+
+/* ---------------- live speech scoring (server) ---------------- */
+await (async () => {
+  // Pitch tracking on the server's 16 kHz audio: a voiced sound gliding up or down at the end.
+  const voiced = (hz: (t: number) => number, seconds: number) => {
+    const out = new Float32Array(Math.round(seconds * 16_000));
+    let phase = 0;
+    for (let i = 0; i < out.length; i++) {
+      phase += (2 * Math.PI * hz(i / 16_000)) / 16_000;
+      out[i] = 0.3 * (Math.sin(phase) + 0.5 * Math.sin(2 * phase) + 0.25 * Math.sin(3 * phase));
+    }
+    return out;
+  };
+  const glide = (from: number, to: number) => (t: number) => (t < 0.7 ? from : from + ((to - from) * (t - 0.7)) / 0.4);
+  const track = (samples: Float32Array, chunk: number) => {
+    const tracker = createPitchTracker(16_000);
+    for (let i = 0; i < samples.length; i += chunk) tracker.push(samples.subarray(i, i + chunk));
+    return tracker.points;
+  };
+  const up = voiced(glide(150, 230), 1.1);
+  const down = voiced(glide(220, 140), 1.1);
+  ok(analyzeContour(track(up, 1600)).pattern === "rise" && analyzeContour(track(down, 1600)).pattern === "fall", "server pitch: rises and falls are heard at 16 kHz");
+  const a1 = track(up, 1600);
+  const a2 = track(up, 333);
+  ok(a1.length > 20 && JSON.stringify(a1) === JSON.stringify(a2), "server pitch: the same points whatever the chunk size", a1.length);
+  ok(Math.abs(a1[1].t - a1[0].t - (683 / 16)) < 0.01 && Math.abs(a1[5].f - 150) < 3, "server pitch: 43 ms frames on the audio clock, accurate Hz", a1.slice(0, 2));
+  const f = pcm16ToFloat32(new Int16Array([-32768, 0, 16384]));
+  ok(f[0] === -1 && f[1] === 0 && f[2] === 0.5, "PCM samples convert to floats");
+
+  // The transcriber gets a valid WAV file.
+  const wav = new Uint8Array(await wavFile([new Uint8Array([1, 0, 2, 0]), new Uint8Array([3, 0])], 16_000).arrayBuffer());
+  const view = new DataView(wav.buffer);
+  const tag = (at: number) => String.fromCharCode(...wav.slice(at, at + 4));
+  ok(wav.length === 50 && tag(0) === "RIFF" && tag(8) === "WAVE" && view.getUint32(24, true) === 16_000 && view.getUint32(40, true) === 6 && wav[44] === 1, "WAV header + data");
+
+  // Every spoken item in every course and bank can be sent to the scorer.
+  const spoken = [...LEVELS.flatMap((l) => l.pool), ...CONFIDENT_LEVELS.flatMap((l) => l.pool), ...BANK.map((b) => b.ex)];
+  const bad = spoken
+    .map((ex) => ({ ex, task: speechTaskFor(ex, { focus: AREA.point }) }))
+    .filter(({ ex, task }) => isSpeaking(ex) && !SpeechTaskSchema.safeParse(task).success)
+    .map(({ ex }) => ex.id);
+  ok(bad.length === 0 && spoken.filter(isSpeaking).length > 300, "every spoken item makes a valid scoring task", { bad: bad.slice(0, 5), spoken: spoken.filter(isSpeaking).length });
+  const parses = (task: unknown) => SpeechTaskSchema.safeParse(task).success;
+  ok(
+    !parses({ kind: "phrase", text: "  " }) &&
+      !parses({ kind: "word", text: "x".repeat(61) }) &&
+      !parses({ kind: "sing", text: "la" }) &&
+      !parses({ kind: "speaking", exercise: "answer", focus: "nope" }) &&
+      !parses({ kind: "speaking", exercise: "answer", focus: null, limit: 3 }) &&
+      parses({ kind: "speaking", exercise: "deliver", focus: null, script: "Revenue grew / costs fell." }),
+    "scoring tasks are validated",
+  );
+  ok(
+    !SpeechClientMessageSchema.safeParse({ type: "start", task: { kind: "talk" } }).success && SpeechClientMessageSchema.safeParse({ type: "stop" }).success,
+    "stream messages are validated (start needs a token)",
+  );
+
+  // The session, with a fake scorer: what a client sees, message by message.
+  const said = (text: string): Assessment => ({
+    text,
+    accuracy: 90,
+    fluency: 90,
+    completeness: 100,
+    prosody: 85,
+    pron: 90,
+    snr: 30,
+    confidence: 0.9,
+    words: text
+      .replace(/[.,]/g, "")
+      .split(" ")
+      .map((word, i) => ({ word, score: 90, errorType: "None", monotone: false, offset: 0.2 + i * 0.4, duration: 0.3, phonemes: [{ phoneme: "ə", score: 90, duration: 0.1 }] })),
+  });
+  interface Fake {
+    opts?: RecognizeOptions;
+    bytes: number[];
+    ended: boolean;
+    aborted: boolean;
+  }
+  /** `endAfter`: the scorer ends by itself after this many bytes (a scripted sentence). */
+  const fakeScorer = (outcome: RecognitionOutcome, endAfter?: number) => {
+    const fake: Fake = { bytes: [], ended: false, aborted: false };
+    const recognize: SpeechDeps["recognize"] = (opts) => {
+      fake.opts = opts;
+      let resolve!: (o: RecognitionOutcome) => void;
+      const result = new Promise<RecognitionOutcome>((r) => (resolve = r));
+      return {
+        write(pcm) {
+          fake.bytes.push(...new Uint8Array(pcm));
+          opts.onInterim(`heard ${fake.bytes.length}`);
+          if (endAfter !== undefined && fake.bytes.length >= endAfter) resolve(outcome);
+        },
+        end() {
+          fake.ended = true;
+          resolve(outcome);
+        },
+        abort() {
+          fake.aborted = true;
+        },
+        result,
+      };
+    };
+    return { fake, recognize };
+  };
+  const learner = { userId: "u-speech", orgId: null, orgRole: null };
+  const calls = { transcribe: [] as Blob[], judge: 0 };
+  const base: SpeechDeps = {
+    authenticate: async (req) => (req.headers.get("authorization") === "Bearer good" ? learner : null),
+    recognize: fakeScorer({ assessment: null, text: "", error: "no-speech" }).recognize,
+    features: () => ({ voice: true, scoring: true, coach: true }),
+    allow: () => true,
+    transcribe: async (wav) => {
+      calls.transcribe.push(wav);
+      return "Um, so we help clinics, uh, book patients faster and cut no-shows.";
+    },
+    judge: async () => {
+      calls.judge++;
+      return { point: "yes", concise: "tight", tighter: "We help clinics book patients faster.", tip: "Start with the result." };
+    },
+    roleOf: async () => "founder",
+  };
+  const open = (deps: Partial<SpeechDeps> = {}) => {
+    const sent: SpeechServerMessage[] = [];
+    let closes = 0;
+    const session = new SpeechSession((m) => sent.push(m), () => closes++, { ...base, ...deps });
+    return { session, sent, closes: () => closes, types: () => sent.map((m) => m.type).filter((t) => t !== "interim").join(",") };
+  };
+  const start = (task: SpeechTask, token = "good") => JSON.stringify({ type: "start", token, task });
+  const tick = () => new Promise((r) => setTimeout(r, 5));
+  const pcm = (...bytes: number[]) => new Uint8Array(bytes).buffer;
+
+  // Audio sent while the sign-in is being checked is kept, in order; odd-sized chunks stay whole samples.
+  let letIn!: () => void;
+  const slowAuth: SpeechDeps["authenticate"] = (req) => new Promise((r) => (letIn = () => r(req.headers.get("authorization") === "Bearer good" ? learner : null)));
+  const phrase = fakeScorer({ assessment: said("Clear and to the point."), text: "Clear and to the point." });
+  const s1 = open({ authenticate: slowAuth, recognize: phrase.recognize });
+  s1.session.text(start({ kind: "phrase", text: "Clear and to the point." }));
+  s1.session.binary(pcm(1, 2, 3));
+  s1.session.binary(pcm(4, 5, 6, 7, 8));
+  s1.session.text(JSON.stringify({ type: "stop" }));
+  letIn();
+  await tick();
+  ok(phrase.fake.bytes.join() === "1,2,3,4,5,6,7,8" && phrase.fake.opts?.referenceText === "Clear and to the point." && !phrase.fake.opts.continuous, "early audio is replayed in order, whole samples, scored against the text", phrase.fake.bytes);
+  const r1 = s1.sent.find((m) => m.type === "result");
+  ok(s1.types() === "ready,processing,result" && r1?.type === "result" && r1.kind === "phrase" && r1.score.score === 90 && s1.closes() === 1, "stop before ready still ends cleanly: ready → processing → result → close", s1.types());
+  s1.session.binary(pcm(9, 9));
+  s1.session.text(JSON.stringify({ type: "stop" }));
+  ok(s1.sent.length === new Set(s1.sent).size && s1.types() === "ready,processing,result" && s1.closes() === 1, "nothing happens after the result");
+
+  // A scripted sentence ends by itself; interim text is passed on.
+  const word = fakeScorer({ assessment: said("sheep"), text: "sheep" }, 4);
+  const s2 = open({ recognize: word.recognize });
+  s2.session.text(start({ kind: "word", text: "sheep", contrast: "ship" }));
+  await tick();
+  s2.session.binary(pcm(0, 1, 0, 1));
+  await tick();
+  ok(s2.types() === "ready,processing,result" && s2.sent.some((m) => m.type === "interim") && word.fake.ended, "a word ends by itself: processing, then the score", s2.types());
+
+  // Refusals.
+  const s3 = open();
+  s3.session.text(start({ kind: "talk" }, "bad"));
+  await tick();
+  const e3 = s3.sent[0];
+  ok(e3?.type === "error" && e3.error === "unauthorized" && s3.closes() === 1, "a bad token is refused and the socket closed");
+  const s4 = open({ features: () => ({ voice: true, scoring: false, coach: true }) });
+  s4.session.text(start({ kind: "talk" }));
+  await tick();
+  ok(s4.sent[0]?.type === "error" && (s4.sent[0] as { error: string }).error === "not-configured", "no Azure key: not-configured");
+  const s5 = open();
+  s5.session.text("not json");
+  const s6 = open();
+  s6.session.text(start({ kind: "talk" }));
+  s6.session.text(start({ kind: "talk" }));
+  ok((s5.sent[0] as { error?: string })?.error === "bad-request" && (s6.sent[0] as { error?: string })?.error === "bad-request", "garbage and a second start are refused");
+  const s7 = open({ startTimeoutMs: 10 });
+  await new Promise((r) => setTimeout(r, 30));
+  ok((s7.sent[0] as { error?: string })?.error === "timeout" && s7.closes() === 1, "no start in time: timeout");
+  const s8 = open({ allow: () => false });
+  s8.session.text(start({ kind: "talk" }));
+  await tick();
+  ok((s8.sent[0] as { error?: string })?.error === "too-many", "rate limit: too-many");
+
+  // At most three open attempts per learner.
+  const held = [0, 1, 2].map(() => open({ recognize: fakeScorer({ assessment: said("a b c d e f"), text: "" }).recognize }));
+  held.forEach((h) => h.session.text(start({ kind: "talk" })));
+  await tick();
+  const fourth = open();
+  fourth.session.text(start({ kind: "talk" }));
+  await tick();
+  ok(held.every((h) => h.types() === "ready") && (fourth.sent[0] as { error?: string })?.error === "too-many", "a fourth open attempt is refused");
+  held[0].session.disconnected();
+  const fifth = open({ recognize: fakeScorer({ assessment: null, text: "" }).recognize });
+  fifth.session.text(start({ kind: "talk" }));
+  await tick();
+  ok(fifth.types() === "ready", "leaving frees a slot");
+  [held[1], held[2], fifth].forEach((h) => h.session.disconnected());
+
+  // Leaving mid-recording stops the scorer and sends nothing more.
+  const talk = fakeScorer({ assessment: said("a b c d e f"), text: "" });
+  const s9 = open({ recognize: talk.recognize });
+  s9.session.text(start({ kind: "talk" }));
+  await tick();
+  s9.session.binary(pcm(1, 0));
+  s9.session.disconnected();
+  await tick();
+  ok(talk.fake.aborted && s9.types() === "ready" && talk.fake.opts?.continuous === true, "disconnecting aborts the scorer");
+
+  // The longest recording: the server stops listening by itself.
+  const long = fakeScorer({ assessment: said("Clear and to the point."), text: "" });
+  const s10 = open({ recognize: long.recognize });
+  s10.session.text(start({ kind: "phrase", text: "Clear and to the point." }));
+  await tick();
+  for (let i = 0; i < 16; i++) s10.session.binary(new ArrayBuffer(32_000)); // 16 s at 16 kHz
+  await tick();
+  ok(long.fake.ended && long.fake.bytes.length === 15 * 32_000 && s10.types() === "ready,processing,result", "15 s cap for a sentence; extra audio ignored", long.fake.bytes.length);
+
+  // Clear & Confident: transcript from the recording (WAV), Claude labels for answers only.
+  const answerText = "So we help clinics book patients faster and cut no-shows in half.";
+  const ans = fakeScorer({ assessment: said(answerText), text: answerText });
+  const s11 = open({ recognize: ans.recognize });
+  s11.session.text(start({ kind: "speaking", exercise: "answer", focus: AREA.fillers, prompt: "What does your company do?", limit: 30 }));
+  await tick();
+  s11.session.binary(pcm(1, 0, 2, 0));
+  s11.session.text(JSON.stringify({ type: "stop" }));
+  await tick();
+  const r11 = s11.sent.find((m) => m.type === "result");
+  const wavSent = calls.transcribe.at(-1);
+  ok(
+    r11?.type === "result" && r11.kind === "speaking" && r11.answer.verbatim && r11.answer.result.fillers.length === 2 && r11.answer.judge?.point === "yes" && calls.judge === 1,
+    "answer: word-for-word transcript (fillers counted) + Claude's labels",
+    r11,
+  );
+  ok(wavSent?.type === "audio/wav" && wavSent.size === 48, "the transcriber gets the streamed audio as WAV", wavSent?.size);
+  const del = fakeScorer({ assessment: said(answerText), text: answerText });
+  const s12 = open({ recognize: del.recognize, transcribe: async () => Promise.reject(new Error("down")) });
+  s12.session.text(start({ kind: "speaking", exercise: "deliver", focus: AREA.pace, script: "So we help clinics / book patients faster." }));
+  await tick();
+  s12.session.binary(pcm(1, 0));
+  s12.session.text(JSON.stringify({ type: "stop" }));
+  await tick();
+  const r12 = s12.sent.find((m) => m.type === "result");
+  ok(r12?.type === "result" && r12.kind === "speaking" && !r12.answer.verbatim && r12.answer.transcript === answerText && !r12.answer.judge && calls.judge === 1, "delivery: no Claude call; transcriber down → the scorer's transcript");
+
+  const quiet = open({ recognize: fakeScorer({ assessment: null, text: "", error: "no-speech" }).recognize });
+  quiet.session.text(start({ kind: "talk" }));
+  await tick();
+  quiet.session.text(JSON.stringify({ type: "stop" }));
+  await tick();
+  ok((quiet.sent.at(-1) as { error?: string })?.error === "no-speech" && quiet.closes() === 1, "nothing said → no-speech");
+
+  // A scoring bug ends that attempt with an error instead of crashing the server.
+  const broken = fakeScorer({ assessment: { ...said("Hello there friend."), words: null as unknown as Assessment["words"] }, text: "Hello there friend." });
+  const s13 = open({ recognize: broken.recognize });
+  s13.session.text(start({ kind: "phrase", text: "Hello there friend." }));
+  await tick();
+  s13.session.text(JSON.stringify({ type: "stop" }));
+  await tick();
+  ok((s13.sent.at(-1) as { error?: string })?.error === "unavailable" && s13.closes() === 1, "a scoring failure is reported, not thrown", s13.types());
+
+  // Pace advice names what was actually wrong (a fine speed isn't called slow).
+  const marksMissed = scoreSpeaking({ kind: "deliver", focus: AREA.pace, transcript: answerText, verbatim: true, metrics: { wpm: 146, pausesPerMin: 0, clarity: 95, fluency: 90, prosody: 80, rhythm: null, pitchRange: 6, seconds: 3 }, endings: { measured: 1, falls: 1, rises: 0 }, marks: { hits: 0, total: 1 } });
+  ok(marksMissed.message.startsWith("You paused at 0 of 1") && !marksMissed.message.includes("slow"), "missed pause marks aren't reported as slow speech", marksMissed.message);
+  const rushed = scoreSpeaking({ kind: "deliver", focus: AREA.pace, transcript: answerText, verbatim: true, metrics: { wpm: 200, pausesPerMin: 0, clarity: 95, fluency: 90, prosody: 80, rhythm: null, pitchRange: 6, seconds: 6 }, endings: { measured: 1, falls: 1, rises: 0 } });
+  ok(rushed.message.startsWith("200 words a minute is rushed"), "real speed problems are still named", rushed.message);
+})();
 
 console.log(fails ? `\n${fails} FAILED` : "\nALL PASSED");
 process.exit(fails ? 1 : 0);
