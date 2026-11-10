@@ -1,0 +1,383 @@
+[
+  {
+    "type": "ready"
+  },
+  {
+    "type": "interim",
+    "text": "I think this is"
+  },
+  {
+    "type": "processing"
+  },
+  {
+    "type": "result",
+    "kind": "phrase",
+    "score": {
+      "score": 87,
+      "heard": "I think this is the right path.",
+      "words": [
+        {
+          "word": "I",
+          "status": "ok"
+        },
+        {
+          "word": "think",
+          "status": "wrong",
+          "note": "TH sounded like S"
+        },
+        {
+          "word": "this",
+          "status": "ok"
+        },
+        {
+          "word": "is",
+          "status": "ok"
+        },
+        {
+          "word": "the",
+          "status": "ok"
+        },
+        {
+          "word": "right",
+          "status": "ok"
+        },
+        {
+          "word": "path.",
+          "status": "ok"
+        }
+      ],
+      "message": "In “think”, your TH sounded like the S in “see”.",
+      "engine": "azure",
+      "subscores": {
+        "accuracy": 86,
+        "fluency": 90,
+        "completeness": 100,
+        "prosody": 84
+      },
+      "issues": [
+        "“think”: TH (/θ/) sounded like S (/s/)"
+      ],
+      "details": [
+        {
+          "word": "think",
+          "what": "In “think”, your TH sounded like the S in “see”.",
+          "fix": "Your TH became an S. Put your tongue between your teeth, like “think”, not “sink”.",
+          "ipa": "/θ/ → /s/"
+        }
+      ],
+      "found": [
+        {
+          "word": "think",
+          "kind": "sound",
+          "expected": "θ",
+          "heard": "s"
+        }
+      ],
+      "phonemes": [
+        {
+          "p": "θ",
+          "pos": "start",
+          "s": 83,
+          "n": 7
+        },
+        {
+          "p": "ɪ",
+          "pos": "mid",
+          "s": 88,
+          "n": 7
+        }
+      ]
+    },
+    "transcript": "I think this is the right path."
+  },
+  {
+    "type": "result",
+    "kind": "intonation",
+    "score": {
+      "score": 95,
+      "heard": "I think this is the right path.",
+      "words": [
+        {
+          "word": "I",
+          "status": "ok"
+        },
+        {
+          "word": "think",
+          "status": "wrong",
+          "note": "TH sounded like S"
+        },
+        {
+          "word": "this",
+          "status": "ok"
+        },
+        {
+          "word": "is",
+          "status": "ok"
+        },
+        {
+          "word": "the",
+          "status": "ok"
+        },
+        {
+          "word": "right",
+          "status": "ok"
+        },
+        {
+          "word": "path.",
+          "status": "ok"
+        }
+      ],
+      "message": "Great melody — your voice rose at the end.",
+      "engine": "azure",
+      "subscores": {
+        "accuracy": 86,
+        "fluency": 90,
+        "completeness": 100,
+        "prosody": 84
+      },
+      "issues": [
+        "“think”: TH (/θ/) sounded like S (/s/)"
+      ],
+      "details": [
+        {
+          "word": "think",
+          "what": "In “think”, your TH sounded like the S in “see”.",
+          "fix": "Your TH became an S. Put your tongue between your teeth, like “think”, not “sink”.",
+          "ipa": "/θ/ → /s/"
+        }
+      ],
+      "found": [
+        {
+          "word": "think",
+          "kind": "sound",
+          "expected": "θ",
+          "heard": "s"
+        }
+      ],
+      "phonemes": [
+        {
+          "p": "θ",
+          "pos": "start",
+          "s": 83,
+          "n": 7
+        },
+        {
+          "p": "ɪ",
+          "pos": "mid",
+          "s": 88,
+          "n": 7
+        }
+      ],
+      "intonation": {
+        "pattern": "rise",
+        "delta": 4.2,
+        "contour": [
+          {
+            "t": 0,
+            "st": 0
+          },
+          {
+            "t": 43,
+            "st": 0
+          },
+          {
+            "t": 86,
+            "st": 0
+          },
+          {
+            "t": 129,
+            "st": 0
+          },
+          {
+            "t": 172,
+            "st": 0
+          },
+          {
+            "t": 215,
+            "st": 0
+          },
+          {
+            "t": 258,
+            "st": 0
+          },
+          {
+            "t": 301,
+            "st": 0
+          },
+          {
+            "t": 344,
+            "st": 0
+          },
+          {
+            "t": 387,
+            "st": 0
+          },
+          {
+            "t": 430,
+            "st": 0
+          },
+          {
+            "t": 473,
+            "st": 0
+          },
+          {
+            "t": 516,
+            "st": 0
+          },
+          {
+            "t": 559,
+            "st": 0
+          },
+          {
+            "t": 602,
+            "st": 0
+          },
+          {
+            "t": 645,
+            "st": 0
+          },
+          {
+            "t": 688,
+            "st": 0
+          },
+          {
+            "t": 731,
+            "st": 0
+          },
+          {
+            "t": 774,
+            "st": 0
+          },
+          {
+            "t": 817,
+            "st": 0
+          },
+          {
+            "t": 860,
+            "st": 0
+          },
+          {
+            "t": 903,
+            "st": 0
+          },
+          {
+            "t": 946,
+            "st": 0
+          },
+          {
+            "t": 989,
+            "st": 0
+          },
+          {
+            "t": 1032,
+            "st": 0
+          },
+          {
+            "t": 1075,
+            "st": 0
+          },
+          {
+            "t": 1118,
+            "st": 0
+          },
+          {
+            "t": 1161,
+            "st": 0
+          },
+          {
+            "t": 1204,
+            "st": 0
+          },
+          {
+            "t": 1247,
+            "st": 0
+          },
+          {
+            "t": 1290,
+            "st": 0
+          },
+          {
+            "t": 1333,
+            "st": 0.7264985032206105
+          },
+          {
+            "t": 1376,
+            "st": 1.4237339579834272
+          },
+          {
+            "t": 1419,
+            "st": 2.0939727747856374
+          },
+          {
+            "t": 1462,
+            "st": 2.739227852077408
+          },
+          {
+            "t": 1505,
+            "st": 3.3612950303128226
+          },
+          {
+            "t": 1548,
+            "st": 3.9617832203079697
+          },
+          {
+            "t": 1591,
+            "st": 4.542139479044758
+          },
+          {
+            "t": 1634,
+            "st": 4.822904747918404
+          },
+          {
+            "t": 1677,
+            "st": 5.10367001679205
+          }
+        ],
+        "expected": "rise"
+      }
+    },
+    "transcript": "I think this is the right path."
+  },
+  {
+    "type": "result",
+    "kind": "speaking",
+    "answer": {
+      "result": {
+        "score": 0,
+        "areas": {},
+        "fillers": [
+          "um",
+          "uh"
+        ],
+        "hedges": [
+          "i think"
+        ],
+        "message": "We didn't catch enough to measure. Try again and speak a little longer.",
+        "quality": "low"
+      },
+      "transcript": "Um, I think this is, uh, the right path.",
+      "verbatim": true,
+      "judge": {
+        "point": "partly",
+        "concise": "mostly-tight",
+        "tighter": "This is the right path.",
+        "tip": "Start with your answer."
+      },
+      "speech": {
+        "wpm": 147,
+        "pausesPerMin": 0,
+        "clarity": 86,
+        "fluency": 90,
+        "prosody": 84,
+        "rhythm": null,
+        "pitchRange": 4,
+        "seconds": 3
+      }
+    }
+  },
+  {
+    "type": "error",
+    "error": "no-speech",
+    "message": "We didn't hear anything."
+  }
+]

@@ -574,5 +574,32 @@ Decisions (user): native **Swift** iPhone app later; backend on **Node.js** (Hon
   after Stop for 11 s of free speech; fillers kept; refusals); the website's own stream client
   against a real local API; the production bundle; a WebSocket from the website's page in a browser.
 
-Next (step 4): full response schemas in the OpenAPI file and server-built lesson and progress
-views for the Swift app.
+### Step 4 as built: a Swift-ready API
+
+- **Lessons on the server** — `POST /v1/lessons` (`core/lessons.ts`): any lesson (practice, exam,
+  review, booster, story, role-play, check-up incl. the speaking check) from the same builders the
+  website uses, each item with its speech task, try rules (`attempts`), model-voice rules and
+  label; `record` says what to POST to /sessions. Locked lessons answer 409 with a reason (and the
+  checklist for a locked exam). `POST /v1/lessons/adapt` continues an adaptive check-up.
+  Clear & Confident role-play lines are scored as answers (40 s), as on the website.
+- **Screens on the server** — `core/views.ts`: `GET /v1/home` (courses, level path, daily quests
+  and next step, streak, suggestions with typed `action`s), `/levels/{id}`, `/progress`, `/plan`,
+  `/report/weekly`, `/roleplays`; public `GET /v1/options` (onboarding choices) and `/v1/audio`
+  (text → pre-made clip URL; the manifest moved to core). The website's daily quests, skill
+  stats, improvement, activity grid and badges now come from these same functions.
+- **Full OpenAPI** — responses generated from TypeScript types (`core/api-types.ts`,
+  ts-json-schema-generator), requests from the zod schemas, tagged unions → `oneOf` +
+  `discriminator`, readable `operationId`s; `npm run schemas` → `src/generated/api-schemas.json`.
+  Tests check real responses against it strictly (no missing or undocumented fields).
+- **Swift package** — `apps/ios/AccentQuestAPI`: swift-openapi-generator 1.14.2 builds the client;
+  `AccentQuestAPI.client(baseURL:token:)` signs requests with the Clerk token and time zone.
+  Its tests decode 21 real responses (built by the server code for a sample learner).
+- Gotcha: swift-openapi-generator skips `anyOf: [X, {type: null}]`, which silently dropped ~37
+  fields (even `AppState.profile`). The published description rewrites nullables (plain values
+  → `type: [X, "null"]`; references → optional, "May be null."); a test guards against regressions.
+- Fixed on the way: a pre-existing flaky booster test (counted only "listen" among ear-training items).
+- Verified: 352 logic checks; `npm run smoke` 44 checks against the real database and AI
+  services, every response validated against the description; `swift test` 5 tests (all fixtures
+  decode); typecheck, lint, both production builds.
+
+Next: the iPhone app itself (SwiftUI, Clerk iOS sign-in, audio capture → speech stream).

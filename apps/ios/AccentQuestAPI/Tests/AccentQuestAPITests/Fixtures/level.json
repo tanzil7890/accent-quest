@@ -1,0 +1,132 @@
+{
+  "level": {
+    "id": "tense-lax",
+    "track": "accent",
+    "step": 1,
+    "phaseId": "sounds",
+    "title": "Ship or Sheep?",
+    "subtitle": "Long vs. short vowels",
+    "skill": "Tense & lax vowels",
+    "intro": "American English contrasts tense vowels (sheep /i/, pool /u/) with short, relaxed ones (ship /ɪ/, pull /ʊ/). Mixing them up changes the word — it's the #1 thing that makes speech hard to understand.",
+    "tips": [
+      "/i/ as in sheep: smile slightly, keep your tongue high and tight, and hold it a little longer.",
+      "/ɪ/ as in ship: relax your face, let your jaw drop a tiny bit, keep it short.",
+      "/u/ as in pool: round your lips tightly, like blowing out a candle.",
+      "/ʊ/ as in pull: lips only slightly rounded — relaxed and short."
+    ],
+    "passScore": 70
+  },
+  "phase": {
+    "id": "sounds",
+    "number": 1,
+    "title": "Core Sounds"
+  },
+  "mastery": {
+    "status": "active",
+    "practiceCount": 6,
+    "daysPracticed": 6,
+    "baseline": 79,
+    "recentAvg": 91,
+    "improvement": 12,
+    "checks": [
+      {
+        "id": "sessions",
+        "label": "Complete 3 practice sessions",
+        "detail": "3/3 done",
+        "met": true,
+        "progress": 1
+      },
+      {
+        "id": "days",
+        "label": "Practice on 2 different days",
+        "detail": "2/2 days",
+        "met": true,
+        "progress": 1
+      },
+      {
+        "id": "accuracy",
+        "label": "Recent average of 70% or more",
+        "detail": "Currently 91%",
+        "met": true,
+        "progress": 1
+      },
+      {
+        "id": "improvement",
+        "label": "Beat your baseline: reach 87%",
+        "detail": "Baseline 79% → now 91% (+12)",
+        "met": true,
+        "progress": 1
+      }
+    ],
+    "checksMet": 4,
+    "examUnlocked": true,
+    "needsPracticeBeforeRetake": false,
+    "examPassScore": 75,
+    "lastExam": null,
+    "testOut": false
+  },
+  "blockedBy": null,
+  "sessions": [
+    {
+      "id": "p2",
+      "at": "2026-09-02T10:00:00.000Z",
+      "day": "2026-09-02",
+      "mode": "practice",
+      "levelId": "tense-lax",
+      "score": 79,
+      "xp": 82,
+      "items": 9
+    },
+    {
+      "id": "p3",
+      "at": "2026-09-03T10:00:00.000Z",
+      "day": "2026-09-03",
+      "mode": "practice",
+      "levelId": "tense-lax",
+      "score": 82,
+      "xp": 82,
+      "items": 9
+    },
+    {
+      "id": "p4",
+      "at": "2026-09-04T10:00:00.000Z",
+      "day": "2026-09-04",
+      "mode": "practice",
+      "levelId": "tense-lax",
+      "score": 85,
+      "xp": 86,
+      "items": 9
+    },
+    {
+      "id": "p5",
+      "at": "2026-09-05T10:00:00.000Z",
+      "day": "2026-09-05",
+      "mode": "practice",
+      "levelId": "tense-lax",
+      "score": 88,
+      "xp": 91,
+      "items": 9
+    },
+    {
+      "id": "p6",
+      "at": "2026-09-06T10:00:00.000Z",
+      "day": "2026-09-06",
+      "mode": "practice",
+      "levelId": "tense-lax",
+      "score": 91,
+      "xp": 91,
+      "items": 9
+    },
+    {
+      "id": "p7",
+      "at": "2026-09-07T10:00:00.000Z",
+      "day": "2026-09-07",
+      "mode": "practice",
+      "levelId": "tense-lax",
+      "score": 93,
+      "xp": 95,
+      "items": 9
+    }
+  ],
+  "focus": true
+}

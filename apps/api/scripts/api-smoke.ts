@@ -3,6 +3,8 @@
  * temporary learner (sign-in is replaced by a fixed test user; the row is deleted at the end).
  * Live speech scoring runs over a real WebSocket on a random local port, fed with speech
  * from the voice model, streamed in 100 ms chunks the way a phone or browser sends it.
+ * Every JSON response is checked against the generated API description (strictly: no
+ * missing or undocumented fields), so the iPhone app's Swift models match reality.
  *
  *   npm run smoke            (from the repo root)
  *
@@ -15,15 +17,16 @@ import { serve } from "@hono/node-server";
 import { eq } from "drizzle-orm";
 import OpenAI from "openai";
 import WebSocket, { WebSocketServer } from "ws";
-import { buildSpeakingCheck } from "@accent-quest/core/checkups";
 import { LEVELS } from "@accent-quest/core/curriculum";
-import { buildLevelSession } from "@accent-quest/core/session";
+import type { Lesson, LessonBlocked, LessonItem } from "@accent-quest/core/lessons";
 import type { AppState } from "@accent-quest/core/types";
+import type { HomeView } from "@accent-quest/core/views";
 import { SPEECH_STREAM_PATH, type SpeechServerMessage, type SpeechTask } from "@accent-quest/core/contract";
 import { createPcm16Resampler } from "@accent-quest/core/resample";
 import { createApp } from "../src/app";
 import { getDb, schema } from "../src/server/db";
 import { config } from "../src/server/config";
+import { schemaErrors } from "./schema-check";
 
 try {
   process.loadEnvFile(".env.local");
@@ -93,6 +96,7 @@ function stream(task: SpeechTask | null, audio: Int16Array, opts: { token?: stri
     ws.on("message", (data) => {
       const msg = JSON.parse(String(data)) as SpeechServerMessage;
       messages.push(msg);
+      streamed.push(msg);
       if (msg.type === "processing") listening = false;
       if (msg.type === "result" || msg.type === "error") wait = sentAt ? Date.now() - sentAt : 0;
     });
@@ -100,6 +104,8 @@ function stream(task: SpeechTask | null, audio: Int16Array, opts: { token?: stri
     ws.on("error", () => resolve({ messages, wait }));
   });
 }
+/** Every message the speech stream sent, checked against the description at the end. */
+const streamed: SpeechServerMessage[] = [];
 const final = (run: StreamRun) => run.messages.find((m) => m.type === "result" || m.type === "error");
 const scoreOf = (m: SpeechServerMessage | undefined) => (m?.type === "result" && m.kind !== "speaking" ? m.score : null);
 const answerOf = (m: SpeechServerMessage | undefined) => (m?.type === "result" && m.kind === "speaking" ? m.answer : null);
@@ -122,43 +128,84 @@ const call = async (method: string, path: string, body?: unknown) => {
   return { status: res.status, data, type };
 };
 
+/** Does a response match the API description? Adds the problems to the check's output. */
+const shape = (name: Parameters<typeof schemaErrors>[0], data: unknown) => {
+  const errs = schemaErrors(name, data);
+  if (errs.length) console.log(`  ${name} doesn't match the description:`, errs);
+  return errs.length === 0;
+};
+const resultsFor = (items: LessonItem[], score = 80) => items.map((i) => ({ exerciseId: i.ex.id, score, tries: 1, engine: "azure" as const }));
+
 try {
+  const options = await call("GET", "/options");
+  ok(options.status === 200 && shape("Options", options.data), "GET /options");
+  const audio = await call("GET", "/audio");
+  const clips = audio.data as { base: string; clips: Record<string, string> };
+  ok(audio.status === 200 && shape("AudioClips", audio.data) && Object.keys(clips.clips).length > 900 && clips.base.startsWith("http"), "GET /audio (voice clip list)", { base: clips.base, clips: Object.keys(clips.clips).length });
+
   const features = await call("GET", "/features");
-  ok(features.status === 200 && typeof (features.data as { voice: boolean }).voice === "boolean", "GET /features", features.data);
+  ok(features.status === 200 && shape("Features", features.data), "GET /features", features.data);
 
   const me = await call("GET", "/me");
-  ok(me.status === 200 && (me.data as AppState).profile === null, "GET /me creates the learner (not onboarded yet)");
+  ok(me.status === 200 && (me.data as AppState).profile === null && shape("AppState", me.data), "GET /me creates the learner (not onboarded yet)");
+  const early = await call("GET", "/home");
+  ok(early.status === 409 && shape("ApiError", early.data), "GET /home before onboarding: 409", early.data);
 
   const onboard = await call("POST", "/me/onboarding", { name: "Smoke", dailyGoal: 50, englishGoal: "work", tracks: ["accent", "confident"], mainTrack: "confident", role: "founder" });
   const state = onboard.data as AppState;
-  ok(onboard.status === 200 && state.profile?.mainTrack === "confident" && state.profile.tracks.length === 2, "POST /me/onboarding", state.profile);
+  ok(onboard.status === 200 && state.profile?.mainTrack === "confident" && state.profile.tracks.length === 2 && shape("AppState", state), "POST /me/onboarding", state.profile);
 
   const patch = await call("PATCH", "/me", { role: "manager", dailyGoal: 100 });
-  ok(patch.status === 200 && (patch.data as AppState).profile?.role === "manager", "PATCH /me");
+  ok(patch.status === 200 && (patch.data as AppState).profile?.role === "manager" && shape("AppState", patch.data), "PATCH /me");
   const badPatch = await call("PATCH", "/me", { tracks: ["confident"], mainTrack: "accent" });
-  ok(badPatch.status === 400, "PATCH /me rejects a main course that isn't taken", badPatch.data);
+  ok(badPatch.status === 400 && shape("ApiError", badPatch.data), "PATCH /me rejects a main course that isn't taken", badPatch.data);
 
-  const check = buildSpeakingCheck(state);
-  const saved = await call("POST", "/sessions", {
-    mode: "checkup",
-    kind: "speaking",
-    levelId: null,
-    results: check.map((i) => ({ exerciseId: i.ex.id, score: 70, tries: 1, engine: "azure", areas: { "cc-fillers": 60, "cc-hedges": 85 } })),
-  });
+  /* ---- lessons built by the server, played, and saved ---- */
+  const speakingLesson = await call("POST", "/lessons", { mode: "checkup", kind: "speaking" });
+  const sl = speakingLesson.data as Lesson;
+  ok(speakingLesson.status === 200 && shape("Lesson", sl) && sl.items.every((i) => i.speech?.kind === "speaking"), "POST /lessons (speaking check)", { items: sl.items?.length });
+  const saved = await call("POST", "/sessions", { ...sl.record, results: sl.items.map((i) => ({ ...resultsFor([i], 70)[0], areas: { "cc-fillers": 60, "cc-hedges": 85 } })) });
   const after = saved.data as { state: AppState; outcome: { xpGained: number } };
-  ok(saved.status === 200 && after.outcome.xpGained > 0 && after.state.checks.at(-1)?.kind === "speaking", "POST /sessions (speaking check)", after.outcome);
+  ok(saved.status === 200 && after.outcome.xpGained > 0 && after.state.checks.at(-1)?.kind === "speaking" && shape("SessionSaved", saved.data), "POST /sessions (the server-built speaking check)", after.outcome);
 
-  const lesson = buildLevelSession(LEVELS[0], "practice", after.state);
-  const practice = await call("POST", "/sessions", { mode: "practice", levelId: LEVELS[0].id, results: lesson.map((i) => ({ exerciseId: i.ex.id, score: 80, tries: 1, engine: "azure" })) });
-  ok(practice.status === 200 && (practice.data as { state: AppState }).state.levels[LEVELS[0].id]?.sessions.length === 1, "POST /sessions (accent lesson)");
+  const check = await call("POST", "/lessons", { mode: "checkup", kind: "auto" });
+  const cl = check.data as Lesson;
+  ok(check.status === 200 && shape("Lesson", cl) && cl.record.kind === "quick" && cl.adaptive, "POST /lessons (check-up: quick, adaptive)", { items: cl.items?.length, minutes: cl.minutes });
+  const upTo = cl.items.findIndex((i) => i.adaptAfter) + 1 || cl.items.length;
+  const adapt = await call("POST", "/lessons/adapt", { results: resultsFor(cl.items.slice(0, upTo), 55) });
+  ok(adapt.status === 200 && shape("AdaptedItems", adapt.data), "POST /lessons/adapt (next items from the answers)", { items: (adapt.data as { items: LessonItem[] }).items?.length });
+
+  const lesson = await call("POST", "/lessons", { mode: "practice", levelId: LEVELS[0].id });
+  const pl = lesson.data as Lesson;
+  ok(lesson.status === 200 && shape("Lesson", pl) && pl.level?.id === LEVELS[0].id && pl.items.some((i) => i.speech), "POST /lessons (practice)", { items: pl.items?.length, spoken: pl.items?.filter((i) => i.speech).length });
+  const practice = await call("POST", "/sessions", { ...pl.record, results: resultsFor(pl.items) });
+  ok(practice.status === 200 && (practice.data as { state: AppState }).state.levels[LEVELS[0].id]?.sessions.length === 1 && shape("SessionSaved", practice.data), "POST /sessions (the server-built lesson saves)");
+  const exam = await call("POST", "/lessons", { mode: "exam", levelId: LEVELS[0].id });
+  const blocked = exam.data as LessonBlocked;
+  ok(exam.status === 409 && blocked.reason === "exam-locked" && !!blocked.mastery && shape("LessonBlocked", blocked), "POST /lessons (exam not unlocked yet: 409 + checklist)", blocked.message);
+  const badLesson = await call("POST", "/lessons", { mode: "practice" });
+  ok(badLesson.status === 400, "POST /lessons validates the request");
+  const roleLesson = await call("POST", "/lessons", { mode: "roleplay", scenario: "investor-pitch" });
+  ok(roleLesson.status === 200 && shape("Lesson", roleLesson.data) && (roleLesson.data as Lesson).items.some((i) => i.speech?.kind === "speaking"), "POST /lessons (role-play)");
   const locked = await call("POST", "/sessions", { mode: "practice", levelId: LEVELS[5].id, results: [{ exerciseId: LEVELS[5].pool[0].id, score: 90 }] });
   ok(locked.status === 400, "POST /sessions refuses a locked level", locked.data);
 
+  /* ---- screens built by the server ---- */
+  const home = await call("GET", "/home");
+  const hv = home.data as HomeView;
+  ok(home.status === 200 && shape("HomeView", hv) && hv.courses.length === 2 && hv.courses.every((c) => c.path.length > 0), "GET /home", { courses: hv.courses?.map((c) => `${c.track}: ${c.graduated}/${c.total}, next ${c.daily.cta.label}`) });
+  for (const [path, name] of [["/progress", "ProgressView"], ["/plan", "PlanView"], ["/report/weekly", "WeeklyReport"], ["/roleplays", "RoleplayList"], [`/levels/${LEVELS[0].id}`, "LevelView"]] as const) {
+    const r = await call("GET", path);
+    ok(r.status === 200 && shape(name, r.data), `GET ${path}`);
+  }
+  const noLevel = await call("GET", "/levels/nope");
+  ok(noLevel.status === 404, "GET /levels/:id 404 for an unknown level");
+
   const interview = await call("POST", "/interview", { turns: [{ question: "What do you do for work?", answer: "I run a small startup that helps clinics book patients." }] });
-  ok(interview.status === 200 && typeof (interview.data as { question: string }).question === "string", "POST /interview (Claude)", interview.data);
+  ok(interview.status === 200 && shape("NextLine", interview.data), "POST /interview (Claude)", interview.data);
 
   const roleplay = await call("POST", "/roleplay", { scenario: "investor-pitch", turns: [{ ai: "What are you building?", learner: "We help small clinics fill empty appointments." }] });
-  ok(roleplay.status === 200 && typeof (roleplay.data as { question: string }).question === "string", "POST /roleplay (Claude)", roleplay.data);
+  ok(roleplay.status === 200 && shape("NextLine", roleplay.data), "POST /roleplay (Claude)", roleplay.data);
 
   const coach = await call("POST", "/coach", {
     level: { title: LEVELS[0].title, skill: LEVELS[0].skill },
@@ -167,7 +214,7 @@ try {
     items: [{ text: "sheep", score: 60, issues: ["“sheep”: long EE (/i/) sounded like short I (/ɪ/)"] }],
     weakSkills: [],
   });
-  ok(coach.status === 200 && typeof (coach.data as { summary: string }).summary === "string", "POST /coach (Claude)", coach.status);
+  ok(coach.status === 200 && shape("CoachNotes", coach.data), "POST /coach (Claude)", coach.status);
 
   /* ---- live speech scoring over the WebSocket ---- */
   const [phraseAudio, wordAudio, riseAudio, talkAudio, answerAudio] = await Promise.all([
@@ -245,11 +292,14 @@ try {
   const tts = await call("GET", `/tts?text=${encodeURIComponent("Clear, confident and to the point.")}`);
   ok(tts.status === 200 && tts.type === "audio/mpeg" && (tts.data as ArrayBuffer).byteLength > 1000, "GET /tts (OpenAI voice)", { bytes: (tts.data as ArrayBuffer).byteLength });
 
+  const badMessages = streamed.filter((m) => schemaErrors("SpeechServerMessage", m).length);
+  ok(streamed.length > 20 && badMessages.length === 0, "every speech-stream message matches the description", { messages: streamed.length, bad: badMessages.slice(0, 2) });
+
   const team = await call("GET", "/team");
-  ok(team.status === 400, "GET /team needs a company workspace", team.data);
+  ok(team.status === 400 && shape("ApiError", team.data), "GET /team needs a company workspace", team.data);
 
   const reset = await call("DELETE", "/me/progress");
-  ok(reset.status === 200 && (reset.data as AppState).xp === 0 && !!(reset.data as AppState).profile, "DELETE /me/progress keeps the profile");
+  ok(reset.status === 200 && (reset.data as AppState).xp === 0 && !!(reset.data as AppState).profile && shape("AppState", reset.data), "DELETE /me/progress keeps the profile");
 } finally {
   await getDb().delete(schema.users).where(eq(schema.users.id, userId));
   const left = await getDb().select({ id: schema.users.id }).from(schema.users).where(eq(schema.users.id, userId));

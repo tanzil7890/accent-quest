@@ -1,0 +1,363 @@
+{
+  "mode": "checkup",
+  "title": "Your speech check-up",
+  "level": null,
+  "record": {
+    "mode": "checkup",
+    "levelId": null,
+    "kind": "quick"
+  },
+  "adaptive": true,
+  "retryPenalty": 10,
+  "minutes": 6,
+  "items": [
+    {
+      "key": "dx-passage-all-0-0",
+      "ex": {
+        "kind": "phrase",
+        "text": "Last Thursday, Vivian walked with her brother along the river.",
+        "id": "dx-passage-all-0"
+      },
+      "section": "Read aloud",
+      "role": "check",
+      "speech": {
+        "kind": "phrase",
+        "text": "Last Thursday, Vivian walked with her brother along the river."
+      },
+      "attempts": {
+        "max": 1,
+        "showModel": false,
+        "autoPlay": null
+      },
+      "label": {
+        "kind": "section",
+        "text": "Read aloud"
+      }
+    },
+    {
+      "key": "dx-passage-all-1-1",
+      "ex": {
+        "kind": "phrase",
+        "text": "They watched big ships leave the busy port.",
+        "id": "dx-passage-all-1"
+      },
+      "section": "Read aloud",
+      "role": "check",
+      "speech": {
+        "kind": "phrase",
+        "text": "They watched big ships leave the busy port."
+      },
+      "attempts": {
+        "max": 1,
+        "showModel": false,
+        "autoPlay": null
+      },
+      "label": {
+        "kind": "section",
+        "text": "Read aloud"
+      }
+    },
+    {
+      "key": "dx-passage-all-2-2",
+      "ex": {
+        "kind": "phrase",
+        "text": "It was the best view of the summer, and we took good photos too.",
+        "id": "dx-passage-all-2"
+      },
+      "section": "Read aloud",
+      "role": "check",
+      "speech": {
+        "kind": "phrase",
+        "text": "It was the best view of the summer, and we took good photos too."
+      },
+      "attempts": {
+        "max": 1,
+        "showModel": false,
+        "autoPlay": null
+      },
+      "label": {
+        "kind": "section",
+        "text": "Read aloud"
+      }
+    },
+    {
+      "key": "dx-probe-tense-lax-0-3",
+      "ex": {
+        "kind": "word",
+        "word": "cheap",
+        "contrast": "chip",
+        "id": "dx-probe-tense-lax-0"
+      },
+      "section": "Say the word",
+      "role": "check",
+      "speech": {
+        "kind": "word",
+        "text": "cheap",
+        "contrast": "chip"
+      },
+      "attempts": {
+        "max": 1,
+        "showModel": false,
+        "autoPlay": null
+      },
+      "label": {
+        "kind": "section",
+        "text": "Say the word"
+      }
+    },
+    {
+      "key": "dx-probe-open-vowels-0-4",
+      "ex": {
+        "kind": "word",
+        "word": "cap",
+        "contrast": "cup",
+        "id": "dx-probe-open-vowels-0"
+      },
+      "section": "Say the word",
+      "role": "check",
+      "speech": {
+        "kind": "word",
+        "text": "cap",
+        "contrast": "cup"
+      },
+      "attempts": {
+        "max": 1,
+        "showModel": false,
+        "autoPlay": null
+      },
+      "label": {
+        "kind": "section",
+        "text": "Say the word"
+      }
+    },
+    {
+      "key": "dx-probe-american-r-0-5",
+      "ex": {
+        "kind": "word",
+        "word": "road",
+        "contrast": "load",
+        "id": "dx-probe-american-r-0"
+      },
+      "section": "Say the word",
+      "role": "check",
+      "speech": {
+        "kind": "word",
+        "text": "road",
+        "contrast": "load"
+      },
+      "attempts": {
+        "max": 1,
+        "showModel": false,
+        "autoPlay": null
+      },
+      "label": {
+        "kind": "section",
+        "text": "Say the word"
+      }
+    },
+    {
+      "key": "dx-probe-th-sounds-0-6",
+      "ex": {
+        "kind": "word",
+        "word": "thick",
+        "contrast": "sick",
+        "id": "dx-probe-th-sounds-0"
+      },
+      "section": "Say the word",
+      "role": "check",
+      "speech": {
+        "kind": "word",
+        "text": "thick",
+        "contrast": "sick"
+      },
+      "attempts": {
+        "max": 1,
+        "showModel": false,
+        "autoPlay": null
+      },
+      "label": {
+        "kind": "section",
+        "text": "Say the word"
+      }
+    },
+    {
+      "key": "dx-probe-endings-0-7",
+      "ex": {
+        "kind": "word",
+        "word": "jumped",
+        "contrast": "jump",
+        "id": "dx-probe-endings-0"
+      },
+      "section": "Say the word",
+      "role": "check",
+      "speech": {
+        "kind": "word",
+        "text": "jumped",
+        "contrast": "jump"
+      },
+      "attempts": {
+        "max": 1,
+        "showModel": false,
+        "autoPlay": null
+      },
+      "label": {
+        "kind": "section",
+        "text": "Say the word"
+      }
+    },
+    {
+      "key": "dx-probe-v-w-b-0-8",
+      "ex": {
+        "kind": "word",
+        "word": "vet",
+        "contrast": "wet",
+        "id": "dx-probe-v-w-b-0"
+      },
+      "section": "Say the word",
+      "role": "check",
+      "adaptAfter": true,
+      "speech": {
+        "kind": "word",
+        "text": "vet",
+        "contrast": "wet"
+      },
+      "attempts": {
+        "max": 1,
+        "showModel": false,
+        "autoPlay": null
+      },
+      "label": {
+        "kind": "section",
+        "text": "Say the word"
+      }
+    },
+    {
+      "key": "dx-probe-word-stress-0-9",
+      "ex": {
+        "kind": "stress",
+        "word": "engineer",
+        "syllables": [
+          "en",
+          "gi",
+          "neer"
+        ],
+        "stressed": 2,
+        "id": "dx-probe-word-stress-0"
+      },
+      "section": "Find the stress",
+      "role": "check",
+      "speech": null,
+      "attempts": {
+        "max": 1,
+        "showModel": true,
+        "autoPlay": null
+      },
+      "label": {
+        "kind": "section",
+        "text": "Find the stress"
+      }
+    },
+    {
+      "key": "dx-probe-word-stress-1-10",
+      "ex": {
+        "kind": "stress",
+        "word": "develop",
+        "syllables": [
+          "de",
+          "vel",
+          "op"
+        ],
+        "stressed": 1,
+        "id": "dx-probe-word-stress-1"
+      },
+      "section": "Find the stress",
+      "role": "check",
+      "speech": null,
+      "attempts": {
+        "max": 1,
+        "showModel": true,
+        "autoPlay": null
+      },
+      "label": {
+        "kind": "section",
+        "text": "Find the stress"
+      }
+    },
+    {
+      "key": "dx-probe-word-stress-2-11",
+      "ex": {
+        "kind": "stress",
+        "word": "manager",
+        "syllables": [
+          "man",
+          "a",
+          "ger"
+        ],
+        "stressed": 0,
+        "id": "dx-probe-word-stress-2"
+      },
+      "section": "Find the stress",
+      "role": "check",
+      "speech": null,
+      "attempts": {
+        "max": 1,
+        "showModel": true,
+        "autoPlay": null
+      },
+      "label": {
+        "kind": "section",
+        "text": "Find the stress"
+      }
+    },
+    {
+      "key": "dx-probe-intonation-0-12",
+      "ex": {
+        "kind": "intonation",
+        "text": "Have you been here before?",
+        "pattern": "rise",
+        "id": "dx-probe-intonation-0"
+      },
+      "section": "Melody",
+      "role": "check",
+      "speech": {
+        "kind": "intonation",
+        "text": "Have you been here before?",
+        "pattern": "rise"
+      },
+      "attempts": {
+        "max": 1,
+        "showModel": false,
+        "autoPlay": null
+      },
+      "label": {
+        "kind": "section",
+        "text": "Melody"
+      }
+    },
+    {
+      "key": "dx-probe-intonation-1-13",
+      "ex": {
+        "kind": "intonation",
+        "text": "Where do you work?",
+        "pattern": "fall",
+        "id": "dx-probe-intonation-1"
+      },
+      "section": "Melody",
+      "role": "check",
+      "speech": {
+        "kind": "intonation",
+        "text": "Where do you work?",
+        "pattern": "fall"
+      },
+      "attempts": {
+        "max": 1,
+        "showModel": false,
+        "autoPlay": null
+      },
+      "label": {
+        "kind": "section",
+        "text": "Melody"
+      }
+    }
+  ]
+}

@@ -1,0 +1,299 @@
+{
+  "hasPlan": false,
+  "checkup": null,
+  "plan": null,
+  "focus": [],
+  "areas": [
+    {
+      "id": "tense-lax",
+      "name": "Long vs. short vowels",
+      "example": "sheep · ship · pool · pull",
+      "tip": "Long EE and OO are tight and held a little longer; short I and OO are relaxed and quick.",
+      "measured": false,
+      "now": null,
+      "start": null,
+      "status": {
+        "label": "Not measured yet",
+        "tone": "none"
+      },
+      "stage": null,
+      "stageLabel": null,
+      "trend": null,
+      "method": null,
+      "focusTip": null,
+      "reviewDue": null
+    },
+    {
+      "id": "open-vowels",
+      "name": "Open vowels",
+      "example": "cat · cut · hot · bed",
+      "tip": "Short A (cat) needs a wide-open jaw; short U (cup) is a tiny relaxed “uh”.",
+      "measured": false,
+      "now": null,
+      "start": null,
+      "status": {
+        "label": "Not measured yet",
+        "tone": "none"
+      },
+      "stage": null,
+      "stageLabel": null,
+      "trend": null,
+      "method": null,
+      "focusTip": null,
+      "reviewDue": null
+    },
+    {
+      "id": "american-r",
+      "name": "The American R",
+      "example": "right · her · car",
+      "tip": "Pull your tongue back and never let the tip touch the roof of your mouth. Say every R.",
+      "measured": false,
+      "now": null,
+      "start": null,
+      "status": {
+        "label": "Not measured yet",
+        "tone": "none"
+      },
+      "stage": null,
+      "stageLabel": null,
+      "trend": null,
+      "method": null,
+      "focusTip": null,
+      "reviewDue": null
+    },
+    {
+      "id": "th-sounds",
+      "name": "TH sounds",
+      "example": "think · this",
+      "tip": "Let your tongue tip peek out between your teeth and blow air past it.",
+      "measured": false,
+      "now": null,
+      "start": null,
+      "status": {
+        "label": "Not measured yet",
+        "tone": "none"
+      },
+      "stage": null,
+      "stageLabel": null,
+      "trend": null,
+      "method": null,
+      "focusTip": null,
+      "reviewDue": null
+    },
+    {
+      "id": "endings",
+      "name": "Word endings",
+      "example": "walked · dogs · asked",
+      "tip": "Finish every word: hold the final T, D, S or Z until it's clearly heard.",
+      "measured": false,
+      "now": null,
+      "start": null,
+      "status": {
+        "label": "Not measured yet",
+        "tone": "none"
+      },
+      "stage": null,
+      "stageLabel": null,
+      "trend": null,
+      "method": null,
+      "focusTip": null,
+      "reviewDue": null
+    },
+    {
+      "id": "v-w-b",
+      "name": "V, W and B",
+      "example": "very · west · berry",
+      "tip": "V: top teeth on your bottom lip. W: round your lips with no teeth. B: lips pop open.",
+      "measured": false,
+      "now": null,
+      "start": null,
+      "status": {
+        "label": "Not measured yet",
+        "tone": "none"
+      },
+      "stage": null,
+      "stageLabel": null,
+      "trend": null,
+      "method": null,
+      "focusTip": null,
+      "reviewDue": null
+    },
+    {
+      "id": "word-stress",
+      "name": "Word stress",
+      "example": "PHO-to-graph · pho-TOG-ra-phy",
+      "tip": "Make the stressed syllable longer, louder and higher; squash the others.",
+      "measured": false,
+      "now": null,
+      "start": null,
+      "status": {
+        "label": "Not measured yet",
+        "tone": "none"
+      },
+      "stage": null,
+      "stageLabel": null,
+      "trend": null,
+      "method": null,
+      "focusTip": null,
+      "reviewDue": null
+    },
+    {
+      "id": "reductions",
+      "name": "Rhythm",
+      "example": "I'm GON-na GRAB some COF-fee",
+      "tip": "Hit the important words long and strong; say the small words (to, a, of, and) short and quick.",
+      "measured": false,
+      "now": null,
+      "start": null,
+      "status": {
+        "label": "Not measured yet",
+        "tone": "none"
+      },
+      "stage": null,
+      "stageLabel": null,
+      "trend": null,
+      "method": null,
+      "focusTip": null,
+      "reviewDue": null
+    },
+    {
+      "id": "intonation",
+      "name": "Melody",
+      "example": "Are you coming? ↗ · Where are you from? ↘",
+      "tip": "Yes/no questions go up at the end; statements and WH-questions go down.",
+      "measured": false,
+      "now": null,
+      "start": null,
+      "status": {
+        "label": "Not measured yet",
+        "tone": "none"
+      },
+      "stage": null,
+      "stageLabel": null,
+      "trend": null,
+      "method": null,
+      "focusTip": null,
+      "reviewDue": null
+    }
+  ],
+  "reviewing": [],
+  "reviewDays": [
+    3,
+    7,
+    14,
+    30,
+    30
+  ],
+  "order": [
+    {
+      "levelId": "tense-lax",
+      "step": 1,
+      "title": "Ship or Sheep?",
+      "status": "active",
+      "testOut": false,
+      "focus": false,
+      "reason": null
+    },
+    {
+      "levelId": "open-vowels",
+      "step": 2,
+      "title": "Cat, Cut, Cot",
+      "status": "locked",
+      "testOut": false,
+      "focus": false,
+      "reason": null
+    },
+    {
+      "levelId": "american-r",
+      "step": 3,
+      "title": "The American R",
+      "status": "locked",
+      "testOut": false,
+      "focus": false,
+      "reason": null
+    },
+    {
+      "levelId": "th-sounds",
+      "step": 4,
+      "title": "TH Sounds",
+      "status": "locked",
+      "testOut": false,
+      "focus": false,
+      "reason": null
+    },
+    {
+      "levelId": "flap-t",
+      "step": 5,
+      "title": "The Flap T",
+      "status": "locked",
+      "testOut": false,
+      "focus": false,
+      "reason": null
+    },
+    {
+      "levelId": "endings",
+      "step": 6,
+      "title": "Endings Matter",
+      "status": "locked",
+      "testOut": false,
+      "focus": false,
+      "reason": null
+    },
+    {
+      "levelId": "v-w-b",
+      "step": 7,
+      "title": "V, W & B",
+      "status": "locked",
+      "testOut": false,
+      "focus": false,
+      "reason": null
+    },
+    {
+      "levelId": "word-stress",
+      "step": 8,
+      "title": "Word Stress",
+      "status": "locked",
+      "testOut": false,
+      "focus": false,
+      "reason": null
+    },
+    {
+      "levelId": "reductions",
+      "step": 9,
+      "title": "Rhythm & Reductions",
+      "status": "locked",
+      "testOut": false,
+      "focus": false,
+      "reason": null
+    },
+    {
+      "levelId": "intonation",
+      "step": 10,
+      "title": "Melody",
+      "status": "locked",
+      "testOut": false,
+      "focus": false,
+      "reason": null
+    },
+    {
+      "levelId": "linking",
+      "step": 11,
+      "title": "Linking & Flow",
+      "status": "locked",
+      "testOut": false,
+      "focus": false,
+      "reason": null
+    },
+    {
+      "levelId": "conversation",
+      "step": 12,
+      "title": "Real Conversations",
+      "status": "locked",
+      "testOut": false,
+      "focus": false,
+      "reason": null
+    }
+  ],
+  "events": [],
+  "checks": []
+}

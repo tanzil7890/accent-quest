@@ -1,0 +1,688 @@
+{
+  "version": 1,
+  "profile": {
+    "name": "Sam",
+    "language": "en",
+    "accent": "en-US",
+    "dailyGoal": 50,
+    "createdAt": "2026-09-01T09:00:00.000Z",
+    "nativeLanguage": "hi",
+    "englishGoal": "work",
+    "field": "tech",
+    "orgSharing": null,
+    "tracks": [
+      "accent",
+      "confident"
+    ],
+    "mainTrack": "accent",
+    "role": "founder"
+  },
+  "xp": 780,
+  "streak": {
+    "current": 8,
+    "best": 8,
+    "lastDay": "2026-09-08"
+  },
+  "days": {
+    "2026-09-01": {
+      "xp": 107,
+      "sessions": 1
+    },
+    "2026-09-02": {
+      "xp": 82,
+      "sessions": 1
+    },
+    "2026-09-03": {
+      "xp": 82,
+      "sessions": 1
+    },
+    "2026-09-04": {
+      "xp": 86,
+      "sessions": 1
+    },
+    "2026-09-05": {
+      "xp": 91,
+      "sessions": 1
+    },
+    "2026-09-06": {
+      "xp": 91,
+      "sessions": 1
+    },
+    "2026-09-07": {
+      "xp": 153,
+      "sessions": 2
+    },
+    "2026-09-08": {
+      "xp": 88,
+      "sessions": 2
+    }
+  },
+  "levels": {
+    "tense-lax": {
+      "sessions": [
+        {
+          "id": "p2",
+          "at": "2026-09-02T10:00:00.000Z",
+          "day": "2026-09-02",
+          "mode": "practice",
+          "levelId": "tense-lax",
+          "score": 79,
+          "xp": 82,
+          "items": 9
+        },
+        {
+          "id": "p3",
+          "at": "2026-09-03T10:00:00.000Z",
+          "day": "2026-09-03",
+          "mode": "practice",
+          "levelId": "tense-lax",
+          "score": 82,
+          "xp": 82,
+          "items": 9
+        },
+        {
+          "id": "p4",
+          "at": "2026-09-04T10:00:00.000Z",
+          "day": "2026-09-04",
+          "mode": "practice",
+          "levelId": "tense-lax",
+          "score": 85,
+          "xp": 86,
+          "items": 9
+        },
+        {
+          "id": "p5",
+          "at": "2026-09-05T10:00:00.000Z",
+          "day": "2026-09-05",
+          "mode": "practice",
+          "levelId": "tense-lax",
+          "score": 88,
+          "xp": 91,
+          "items": 9
+        },
+        {
+          "id": "p6",
+          "at": "2026-09-06T10:00:00.000Z",
+          "day": "2026-09-06",
+          "mode": "practice",
+          "levelId": "tense-lax",
+          "score": 91,
+          "xp": 91,
+          "items": 9
+        },
+        {
+          "id": "p7",
+          "at": "2026-09-07T10:00:00.000Z",
+          "day": "2026-09-07",
+          "mode": "practice",
+          "levelId": "tense-lax",
+          "score": 93,
+          "xp": 95,
+          "items": 9
+        }
+      ],
+      "graduatedAt": null
+    },
+    "cc-point": {
+      "sessions": [
+        {
+          "id": "cc1",
+          "at": "2026-09-07T10:00:00.000Z",
+          "day": "2026-09-07",
+          "mode": "practice",
+          "levelId": "cc-point",
+          "score": 78,
+          "xp": 58,
+          "items": 6
+        }
+      ],
+      "graduatedAt": null
+    }
+  },
+  "skills": {
+    "tense-lax": [
+      81,
+      79,
+      84,
+      84,
+      79,
+      79,
+      84,
+      82,
+      87,
+      87,
+      82,
+      82,
+      87,
+      85,
+      90,
+      90,
+      85,
+      85,
+      90,
+      88,
+      93,
+      93,
+      88,
+      88,
+      93,
+      91,
+      96,
+      96,
+      91,
+      91
+    ],
+    "open-vowels": [
+      82
+    ],
+    "american-r": [
+      82
+    ],
+    "th-sounds": [
+      48,
+      76,
+      76,
+      79,
+      82,
+      85,
+      85,
+      88,
+      96
+    ],
+    "endings": [
+      82
+    ],
+    "v-w-b": [
+      82
+    ],
+    "word-stress": [
+      48,
+      82,
+      82,
+      81,
+      84,
+      79,
+      90,
+      93,
+      88,
+      96
+    ],
+    "intonation": [
+      48,
+      82,
+      87,
+      82,
+      91,
+      91
+    ],
+    "cc-point": [
+      78,
+      78,
+      78,
+      78,
+      78,
+      78
+    ]
+  },
+  "reviews": [],
+  "sounds": {
+    "tense-lax": {
+      "estimate": 76.13478726702256,
+      "baseline": 48,
+      "observations": 18,
+      "checks": 1,
+      "lastSeen": "2026-09-07T10:00:00.000Z",
+      "contexts": {
+        "word": {
+          "estimate": 68.4909816073217,
+          "observations": 12
+        },
+        "sentence": {
+          "estimate": 85.75848641601564,
+          "observations": 6
+        }
+      },
+      "stage": "improving",
+      "stableSince": null
+    },
+    "open-vowels": {
+      "estimate": 82,
+      "baseline": 82,
+      "observations": 1,
+      "checks": 1,
+      "lastSeen": "2026-09-01T10:00:00.000Z",
+      "contexts": {
+        "word": {
+          "estimate": 82,
+          "observations": 1
+        }
+      },
+      "stage": "new",
+      "stableSince": null
+    },
+    "american-r": {
+      "estimate": 82,
+      "baseline": 82,
+      "observations": 1,
+      "checks": 1,
+      "lastSeen": "2026-09-01T10:00:00.000Z",
+      "contexts": {
+        "word": {
+          "estimate": 82,
+          "observations": 1
+        }
+      },
+      "stage": "new",
+      "stableSince": null
+    },
+    "th-sounds": {
+      "estimate": 64.91915593002504,
+      "baseline": 48,
+      "observations": 9,
+      "checks": 1,
+      "lastSeen": "2026-09-07T10:00:00.000Z",
+      "contexts": {
+        "word": {
+          "estimate": 52.71750000000001,
+          "observations": 3
+        },
+        "sentence": {
+          "estimate": 79.43092196289064,
+          "observations": 6
+        }
+      },
+      "stage": "improving",
+      "stableSince": null
+    },
+    "endings": {
+      "estimate": 82,
+      "baseline": 82,
+      "observations": 1,
+      "checks": 1,
+      "lastSeen": "2026-09-01T10:00:00.000Z",
+      "contexts": {
+        "word": {
+          "estimate": 82,
+          "observations": 1
+        }
+      },
+      "stage": "new",
+      "stableSince": null
+    },
+    "v-w-b": {
+      "estimate": 82,
+      "baseline": 82,
+      "observations": 1,
+      "checks": 1,
+      "lastSeen": "2026-09-01T10:00:00.000Z",
+      "contexts": {
+        "word": {
+          "estimate": 82,
+          "observations": 1
+        }
+      },
+      "stage": "new",
+      "stableSince": null
+    },
+    "word-stress": {
+      "estimate": 83.10936338281249,
+      "baseline": 71,
+      "observations": 10,
+      "checks": 3,
+      "lastSeen": "2026-09-07T10:00:00.000Z",
+      "contexts": {
+        "word": {
+          "estimate": 81.29489706314061,
+          "observations": 10
+        }
+      },
+      "stage": "stable",
+      "stableSince": "2026-09-06T10:00:00.000Z",
+      "reviewBox": 0,
+      "reviewDue": "2026-09-09T10:00:00.000Z"
+    },
+    "intonation": {
+      "estimate": 76.08398749999998,
+      "baseline": 65,
+      "observations": 6,
+      "checks": 2,
+      "lastSeen": "2026-09-07T10:00:00.000Z",
+      "contexts": {
+        "sentence": {
+          "estimate": 72.53434499999997,
+          "observations": 6
+        }
+      },
+      "stage": "learning",
+      "stableSince": null
+    },
+    "cc-endings": {
+      "estimate": 78,
+      "baseline": 78,
+      "observations": 1,
+      "checks": 0,
+      "lastSeen": "2026-09-07T10:00:00.000Z",
+      "contexts": {
+        "sentence": {
+          "estimate": 78,
+          "observations": 1
+        }
+      },
+      "stage": null,
+      "stableSince": null
+    },
+    "cc-fillers": {
+      "estimate": 60,
+      "baseline": 60,
+      "observations": 4,
+      "checks": 4,
+      "lastSeen": "2026-09-08T10:00:00.000Z",
+      "contexts": {
+        "sentence": {
+          "estimate": 60.00000000000001,
+          "observations": 2
+        },
+        "free": {
+          "estimate": 60.00000000000001,
+          "observations": 2
+        }
+      },
+      "stage": "new",
+      "stableSince": null
+    }
+  },
+  "speech": {
+    "profile": {
+      "id": "c1",
+      "at": "2026-09-01T10:00:00.000Z",
+      "kind": "quick",
+      "overall": 70,
+      "targets": {
+        "tense-lax": {
+          "score": 48,
+          "n": 1
+        },
+        "open-vowels": {
+          "score": 82,
+          "n": 1
+        },
+        "american-r": {
+          "score": 82,
+          "n": 1
+        },
+        "th-sounds": {
+          "score": 48,
+          "n": 1
+        },
+        "endings": {
+          "score": 82,
+          "n": 1
+        },
+        "v-w-b": {
+          "score": 82,
+          "n": 1
+        },
+        "word-stress": {
+          "score": 71,
+          "n": 3
+        },
+        "intonation": {
+          "score": 65,
+          "n": 2
+        }
+      },
+      "sounds": [],
+      "speech": null,
+      "imitation": null,
+      "dropped": 0
+    },
+    "plan": {
+      "id": "c1",
+      "at": "2026-09-01T10:00:00.000Z",
+      "order": [
+        "tense-lax",
+        "th-sounds",
+        "open-vowels",
+        "american-r",
+        "flap-t",
+        "endings",
+        "v-w-b",
+        "word-stress",
+        "intonation",
+        "reductions",
+        "linking",
+        "conversation"
+      ],
+      "testOut": [],
+      "focus": [
+        "tense-lax",
+        "th-sounds",
+        "word-stress"
+      ],
+      "reasons": {
+        "tense-lax": "Check-up score 48: one of your biggest opportunities.",
+        "open-vowels": "Check-up score 82: already good, just needs polish.",
+        "american-r": "Check-up score 82: already good, just needs polish.",
+        "th-sounds": "Check-up score 48: one of your biggest opportunities.",
+        "flap-t": "The check-up can't measure this one, so it stays in its usual place.",
+        "endings": "Check-up score 82: already good, just needs polish.",
+        "v-w-b": "Check-up score 82: already good, just needs polish.",
+        "word-stress": "Check-up score 71: a priority for you.",
+        "reductions": "Not measured in your check-up, so it stays in its usual place.",
+        "intonation": "Check-up score 65: a priority for you.",
+        "linking": "Puts everything together, so it stays near the end.",
+        "conversation": "Puts everything together, so it stays near the end."
+      }
+    }
+  },
+  "seen": {
+    "dx-passage-all-0": "2026-09-01T10:00:00.000Z",
+    "dx-passage-all-1": "2026-09-01T10:00:00.000Z",
+    "dx-passage-all-2": "2026-09-01T10:00:00.000Z",
+    "dx-probe-tense-lax-0": "2026-09-01T10:00:00.000Z",
+    "dx-probe-open-vowels-0": "2026-09-01T10:00:00.000Z",
+    "dx-probe-american-r-0": "2026-09-01T10:00:00.000Z",
+    "dx-probe-th-sounds-0": "2026-09-01T10:00:00.000Z",
+    "dx-probe-endings-0": "2026-09-01T10:00:00.000Z",
+    "dx-probe-v-w-b-0": "2026-09-01T10:00:00.000Z",
+    "dx-probe-word-stress-0": "2026-09-01T10:00:00.000Z",
+    "dx-probe-word-stress-1": "2026-09-01T10:00:00.000Z",
+    "dx-probe-word-stress-2": "2026-09-01T10:00:00.000Z",
+    "dx-probe-intonation-0": "2026-09-01T10:00:00.000Z",
+    "dx-probe-intonation-1": "2026-09-01T10:00:00.000Z",
+    "tense-lax-2": "2026-09-06T10:00:00.000Z",
+    "tense-lax-0": "2026-09-07T10:00:00.000Z",
+    "pk-hi-th-sounds-0": "2026-09-02T10:00:00.000Z",
+    "tense-lax-3": "2026-09-07T10:00:00.000Z",
+    "tense-lax-7": "2026-09-04T10:00:00.000Z",
+    "pk-hi-word-stress-0": "2026-09-02T10:00:00.000Z",
+    "tense-lax-10": "2026-09-04T10:00:00.000Z",
+    "tense-lax-13": "2026-09-06T10:00:00.000Z",
+    "wb-th-sounds-thing": "2026-09-02T10:00:00.000Z",
+    "tense-lax-4": "2026-09-03T10:00:00.000Z",
+    "pk-hi-th-sounds-2": "2026-09-03T10:00:00.000Z",
+    "tense-lax-5": "2026-09-07T10:00:00.000Z",
+    "pk-hi-word-stress-2": "2026-09-03T10:00:00.000Z",
+    "tense-lax-6": "2026-09-07T10:00:00.000Z",
+    "tense-lax-16": "2026-09-04T10:00:00.000Z",
+    "wb-word-stress-design": "2026-09-03T10:00:00.000Z",
+    "pk-hi-th-sounds-1": "2026-09-04T10:00:00.000Z",
+    "pk-hi-intonation-0": "2026-09-04T10:00:00.000Z",
+    "wb-intonation-is-it-going-to-rain-today": "2026-09-04T10:00:00.000Z",
+    "dx-format-th-sounds-1": "2026-09-05T10:00:00.000Z",
+    "tense-lax-1": "2026-09-05T10:00:00.000Z",
+    "pk-hi-word-stress-1": "2026-09-05T10:00:00.000Z",
+    "tense-lax-15": "2026-09-05T10:00:00.000Z",
+    "tense-lax-14": "2026-09-05T10:00:00.000Z",
+    "dx-pulse-th-sounds-1": "2026-09-05T10:00:00.000Z",
+    "wb-th-sounds-chain-clothe": "2026-09-06T10:00:00.000Z",
+    "pk-hi-word-stress-3": "2026-09-06T10:00:00.000Z",
+    "tense-lax-9": "2026-09-06T10:00:00.000Z",
+    "tense-lax-18": "2026-09-06T10:00:00.000Z",
+    "wb-word-stress-event": "2026-09-06T10:00:00.000Z",
+    "intonation-3": "2026-09-07T10:00:00.000Z",
+    "wb-th-sounds-chain-their": "2026-09-07T10:00:00.000Z",
+    "tense-lax-19": "2026-09-07T10:00:00.000Z",
+    "wb-word-stress-success": "2026-09-07T10:00:00.000Z",
+    "wb-intonation-who-is-coming-to-the-party": "2026-09-07T10:00:00.000Z",
+    "cc-point-7": "2026-09-07T10:00:00.000Z",
+    "cc-point-6": "2026-09-07T10:00:00.000Z",
+    "cc-point-8": "2026-09-07T10:00:00.000Z",
+    "cc-point-10": "2026-09-07T10:00:00.000Z",
+    "cc-point-3": "2026-09-07T10:00:00.000Z",
+    "cc-point-4": "2026-09-07T10:00:00.000Z",
+    "dx-speaking-all-9": "2026-09-08T10:00:00.000Z",
+    "dx-speaking-all-6": "2026-09-08T10:00:00.000Z",
+    "dx-speaking-all-4": "2026-09-08T10:00:00.000Z",
+    "dx-speaking-all-1": "2026-09-08T10:00:00.000Z",
+    "dx-talk-roleplay-0": "2026-09-08T10:00:00.000Z",
+    "dx-talk-roleplay-1": "2026-09-08T10:00:00.000Z",
+    "dx-talk-roleplay-2": "2026-09-08T10:00:00.000Z",
+    "dx-talk-roleplay-3": "2026-09-08T10:00:00.000Z",
+    "dx-talk-roleplay-4": "2026-09-08T10:00:00.000Z"
+  },
+  "checks": [
+    {
+      "id": "c1",
+      "at": "2026-09-01T10:00:00.000Z",
+      "kind": "quick",
+      "overall": 70,
+      "targets": {
+        "tense-lax": {
+          "score": 48,
+          "n": 1
+        },
+        "open-vowels": {
+          "score": 82,
+          "n": 1
+        },
+        "american-r": {
+          "score": 82,
+          "n": 1
+        },
+        "th-sounds": {
+          "score": 48,
+          "n": 1
+        },
+        "endings": {
+          "score": 82,
+          "n": 1
+        },
+        "v-w-b": {
+          "score": 82,
+          "n": 1
+        },
+        "word-stress": {
+          "score": 71,
+          "n": 3
+        },
+        "intonation": {
+          "score": 65,
+          "n": 2
+        }
+      },
+      "sounds": [],
+      "speech": null,
+      "imitation": null,
+      "dropped": 0
+    },
+    {
+      "id": "sc",
+      "at": "2026-09-08T10:00:00.000Z",
+      "kind": "speaking",
+      "overall": 72,
+      "targets": {
+        "cc-fillers": {
+          "score": 60,
+          "n": 4
+        }
+      },
+      "sounds": [],
+      "speech": null,
+      "imitation": null,
+      "dropped": 0
+    }
+  ],
+  "focus": {
+    "tense-lax": {
+      "method": "standard",
+      "methodSince": "2026-09-01T10:00:00.000Z",
+      "methodChanges": 0,
+      "dose": 1,
+      "boosterDue": false,
+      "flagged": false,
+      "tip": null,
+      "checkedAt": "2026-09-01T10:00:00.000Z"
+    },
+    "th-sounds": {
+      "method": "standard",
+      "methodSince": "2026-09-01T10:00:00.000Z",
+      "methodChanges": 0,
+      "dose": 1,
+      "boosterDue": false,
+      "flagged": false,
+      "tip": null,
+      "checkedAt": "2026-09-01T10:00:00.000Z"
+    },
+    "intonation": {
+      "method": "standard",
+      "methodSince": "2026-09-03T10:00:00.000Z",
+      "methodChanges": 0,
+      "dose": 1,
+      "boosterDue": false,
+      "flagged": false,
+      "tip": null,
+      "checkedAt": "2026-09-01T10:00:00.000Z"
+    },
+    "cc-fillers": {
+      "method": "standard",
+      "methodSince": "2026-09-08T10:00:00.000Z",
+      "methodChanges": 0,
+      "dose": 1,
+      "boosterDue": false,
+      "flagged": false,
+      "tip": null,
+      "checkedAt": "2026-09-08T10:00:00.000Z"
+    }
+  },
+  "events": [
+    {
+      "id": "06a04234-0742-4434-830a-6884ac817e86",
+      "at": "2026-09-06T10:00:00.000Z",
+      "target": "word-stress",
+      "kind": "maintenance",
+      "reason": "Word stress is at 81 now. It leaves your focus list and moves to regular review."
+    },
+    {
+      "id": "6b3d5579-d101-49c1-b4ba-53530a86428c",
+      "at": "2026-09-06T10:00:00.000Z",
+      "target": "word-stress",
+      "kind": "review",
+      "reason": "Word stress is stable now, so it moves to spaced review: a quick check in 3 days, then 7, 14 and 30."
+    },
+    {
+      "id": "11095a91-6ece-487b-ac8a-9f294c60c00d",
+      "at": "2026-09-06T10:00:00.000Z",
+      "target": "word-stress",
+      "kind": "stage",
+      "reason": "Word stress moved up: Learning → Stable."
+    },
+    {
+      "id": "c87e5c85-97f5-4f4d-9068-069f4c8b1850",
+      "at": "2026-09-06T10:00:00.000Z",
+      "target": "th-sounds",
+      "kind": "stage",
+      "reason": "TH sounds moved up: Learning → Improving."
+    },
+    {
+      "id": "01c708e2-3edb-4e0f-87e6-bf88ddfeb3cd",
+      "at": "2026-09-04T10:00:00.000Z",
+      "target": "tense-lax",
+      "kind": "stage",
+      "reason": "Long vs. short vowels moved up: Learning → Improving."
+    }
+  ],
+  "content": [],
+  "trouble": [],
+  "boosters": []
+}

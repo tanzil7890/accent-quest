@@ -1,0 +1,538 @@
+{
+  "hasPlan": true,
+  "checkup": {
+    "id": "c1",
+    "at": "2026-09-01T10:00:00.000Z",
+    "kind": "quick",
+    "overall": 70,
+    "targets": {
+      "tense-lax": {
+        "score": 48,
+        "n": 1
+      },
+      "open-vowels": {
+        "score": 82,
+        "n": 1
+      },
+      "american-r": {
+        "score": 82,
+        "n": 1
+      },
+      "th-sounds": {
+        "score": 48,
+        "n": 1
+      },
+      "endings": {
+        "score": 82,
+        "n": 1
+      },
+      "v-w-b": {
+        "score": 82,
+        "n": 1
+      },
+      "word-stress": {
+        "score": 71,
+        "n": 3
+      },
+      "intonation": {
+        "score": 65,
+        "n": 2
+      }
+    },
+    "sounds": [],
+    "speech": null,
+    "imitation": null,
+    "dropped": 0
+  },
+  "plan": {
+    "id": "c1",
+    "at": "2026-09-01T10:00:00.000Z",
+    "order": [
+      "tense-lax",
+      "th-sounds",
+      "open-vowels",
+      "american-r",
+      "flap-t",
+      "endings",
+      "v-w-b",
+      "word-stress",
+      "intonation",
+      "reductions",
+      "linking",
+      "conversation"
+    ],
+    "testOut": [],
+    "focus": [
+      "tense-lax",
+      "th-sounds",
+      "word-stress"
+    ],
+    "reasons": {
+      "tense-lax": "Check-up score 48: one of your biggest opportunities.",
+      "open-vowels": "Check-up score 82: already good, just needs polish.",
+      "american-r": "Check-up score 82: already good, just needs polish.",
+      "th-sounds": "Check-up score 48: one of your biggest opportunities.",
+      "flap-t": "The check-up can't measure this one, so it stays in its usual place.",
+      "endings": "Check-up score 82: already good, just needs polish.",
+      "v-w-b": "Check-up score 82: already good, just needs polish.",
+      "word-stress": "Check-up score 71: a priority for you.",
+      "reductions": "Not measured in your check-up, so it stays in its usual place.",
+      "intonation": "Check-up score 65: a priority for you.",
+      "linking": "Puts everything together, so it stays near the end.",
+      "conversation": "Puts everything together, so it stays near the end."
+    }
+  },
+  "focus": [
+    {
+      "id": "th-sounds",
+      "name": "TH sounds",
+      "example": "think · this",
+      "tip": "Let your tongue tip peek out between your teeth and blow air past it.",
+      "measured": true,
+      "now": 65,
+      "start": 48,
+      "status": {
+        "label": "Needs work",
+        "tone": "bad"
+      },
+      "stage": "improving",
+      "stageLabel": "Improving",
+      "trend": null,
+      "method": "Regular practice",
+      "focusTip": null,
+      "reviewDue": null
+    },
+    {
+      "id": "tense-lax",
+      "name": "Long vs. short vowels",
+      "example": "sheep · ship · pool · pull",
+      "tip": "Long EE and OO are tight and held a little longer; short I and OO are relaxed and quick.",
+      "measured": true,
+      "now": 76,
+      "start": 48,
+      "status": {
+        "label": "Getting there",
+        "tone": "ok"
+      },
+      "stage": "improving",
+      "stageLabel": "Improving",
+      "trend": null,
+      "method": "Regular practice",
+      "focusTip": null,
+      "reviewDue": null
+    },
+    {
+      "id": "intonation",
+      "name": "Melody",
+      "example": "Are you coming? ↗ · Where are you from? ↘",
+      "tip": "Yes/no questions go up at the end; statements and WH-questions go down.",
+      "measured": true,
+      "now": 76,
+      "start": 65,
+      "status": {
+        "label": "Getting there",
+        "tone": "ok"
+      },
+      "stage": "learning",
+      "stageLabel": "Learning",
+      "trend": null,
+      "method": "Regular practice",
+      "focusTip": null,
+      "reviewDue": null
+    }
+  ],
+  "areas": [
+    {
+      "id": "tense-lax",
+      "name": "Long vs. short vowels",
+      "example": "sheep · ship · pool · pull",
+      "tip": "Long EE and OO are tight and held a little longer; short I and OO are relaxed and quick.",
+      "measured": true,
+      "now": 76,
+      "start": 48,
+      "status": {
+        "label": "Getting there",
+        "tone": "ok"
+      },
+      "stage": "improving",
+      "stageLabel": "Improving",
+      "trend": null,
+      "method": "Regular practice",
+      "focusTip": null,
+      "reviewDue": null
+    },
+    {
+      "id": "open-vowels",
+      "name": "Open vowels",
+      "example": "cat · cut · hot · bed",
+      "tip": "Short A (cat) needs a wide-open jaw; short U (cup) is a tiny relaxed “uh”.",
+      "measured": true,
+      "now": 82,
+      "start": 82,
+      "status": {
+        "label": "Getting there",
+        "tone": "ok"
+      },
+      "stage": "new",
+      "stageLabel": "New",
+      "trend": null,
+      "method": null,
+      "focusTip": null,
+      "reviewDue": null
+    },
+    {
+      "id": "american-r",
+      "name": "The American R",
+      "example": "right · her · car",
+      "tip": "Pull your tongue back and never let the tip touch the roof of your mouth. Say every R.",
+      "measured": true,
+      "now": 82,
+      "start": 82,
+      "status": {
+        "label": "Getting there",
+        "tone": "ok"
+      },
+      "stage": "new",
+      "stageLabel": "New",
+      "trend": null,
+      "method": null,
+      "focusTip": null,
+      "reviewDue": null
+    },
+    {
+      "id": "th-sounds",
+      "name": "TH sounds",
+      "example": "think · this",
+      "tip": "Let your tongue tip peek out between your teeth and blow air past it.",
+      "measured": true,
+      "now": 65,
+      "start": 48,
+      "status": {
+        "label": "Needs work",
+        "tone": "bad"
+      },
+      "stage": "improving",
+      "stageLabel": "Improving",
+      "trend": null,
+      "method": "Regular practice",
+      "focusTip": null,
+      "reviewDue": null
+    },
+    {
+      "id": "endings",
+      "name": "Word endings",
+      "example": "walked · dogs · asked",
+      "tip": "Finish every word: hold the final T, D, S or Z until it's clearly heard.",
+      "measured": true,
+      "now": 82,
+      "start": 82,
+      "status": {
+        "label": "Getting there",
+        "tone": "ok"
+      },
+      "stage": "new",
+      "stageLabel": "New",
+      "trend": null,
+      "method": null,
+      "focusTip": null,
+      "reviewDue": null
+    },
+    {
+      "id": "v-w-b",
+      "name": "V, W and B",
+      "example": "very · west · berry",
+      "tip": "V: top teeth on your bottom lip. W: round your lips with no teeth. B: lips pop open.",
+      "measured": true,
+      "now": 82,
+      "start": 82,
+      "status": {
+        "label": "Getting there",
+        "tone": "ok"
+      },
+      "stage": "new",
+      "stageLabel": "New",
+      "trend": null,
+      "method": null,
+      "focusTip": null,
+      "reviewDue": null
+    },
+    {
+      "id": "word-stress",
+      "name": "Word stress",
+      "example": "PHO-to-graph · pho-TOG-ra-phy",
+      "tip": "Make the stressed syllable longer, louder and higher; squash the others.",
+      "measured": true,
+      "now": 83,
+      "start": 71,
+      "status": {
+        "label": "Getting there",
+        "tone": "ok"
+      },
+      "stage": "stable",
+      "stageLabel": "Stable",
+      "trend": null,
+      "method": null,
+      "focusTip": null,
+      "reviewDue": "2026-09-09T10:00:00.000Z"
+    },
+    {
+      "id": "reductions",
+      "name": "Rhythm",
+      "example": "I'm GON-na GRAB some COF-fee",
+      "tip": "Hit the important words long and strong; say the small words (to, a, of, and) short and quick.",
+      "measured": false,
+      "now": null,
+      "start": null,
+      "status": {
+        "label": "Not measured yet",
+        "tone": "none"
+      },
+      "stage": null,
+      "stageLabel": null,
+      "trend": null,
+      "method": null,
+      "focusTip": null,
+      "reviewDue": null
+    },
+    {
+      "id": "intonation",
+      "name": "Melody",
+      "example": "Are you coming? ↗ · Where are you from? ↘",
+      "tip": "Yes/no questions go up at the end; statements and WH-questions go down.",
+      "measured": true,
+      "now": 76,
+      "start": 65,
+      "status": {
+        "label": "Getting there",
+        "tone": "ok"
+      },
+      "stage": "learning",
+      "stageLabel": "Learning",
+      "trend": null,
+      "method": "Regular practice",
+      "focusTip": null,
+      "reviewDue": null
+    }
+  ],
+  "reviewing": [
+    {
+      "id": "word-stress",
+      "name": "Word stress",
+      "example": "PHO-to-graph · pho-TOG-ra-phy",
+      "tip": "Make the stressed syllable longer, louder and higher; squash the others.",
+      "measured": true,
+      "now": 83,
+      "start": 71,
+      "status": {
+        "label": "Getting there",
+        "tone": "ok"
+      },
+      "stage": "stable",
+      "stageLabel": "Stable",
+      "trend": null,
+      "method": null,
+      "focusTip": null,
+      "reviewDue": "2026-09-09T10:00:00.000Z"
+    }
+  ],
+  "reviewDays": [
+    3,
+    7,
+    14,
+    30,
+    30
+  ],
+  "order": [
+    {
+      "levelId": "tense-lax",
+      "step": 1,
+      "title": "Ship or Sheep?",
+      "status": "active",
+      "testOut": false,
+      "focus": true,
+      "reason": "Check-up score 48: one of your biggest opportunities."
+    },
+    {
+      "levelId": "th-sounds",
+      "step": 2,
+      "title": "TH Sounds",
+      "status": "locked",
+      "testOut": false,
+      "focus": true,
+      "reason": "Check-up score 48: one of your biggest opportunities."
+    },
+    {
+      "levelId": "open-vowels",
+      "step": 3,
+      "title": "Cat, Cut, Cot",
+      "status": "locked",
+      "testOut": false,
+      "focus": false,
+      "reason": "Check-up score 82: already good, just needs polish."
+    },
+    {
+      "levelId": "american-r",
+      "step": 4,
+      "title": "The American R",
+      "status": "locked",
+      "testOut": false,
+      "focus": false,
+      "reason": "Check-up score 82: already good, just needs polish."
+    },
+    {
+      "levelId": "flap-t",
+      "step": 5,
+      "title": "The Flap T",
+      "status": "locked",
+      "testOut": false,
+      "focus": false,
+      "reason": "The check-up can't measure this one, so it stays in its usual place."
+    },
+    {
+      "levelId": "endings",
+      "step": 6,
+      "title": "Endings Matter",
+      "status": "locked",
+      "testOut": false,
+      "focus": false,
+      "reason": "Check-up score 82: already good, just needs polish."
+    },
+    {
+      "levelId": "v-w-b",
+      "step": 7,
+      "title": "V, W & B",
+      "status": "locked",
+      "testOut": false,
+      "focus": false,
+      "reason": "Check-up score 82: already good, just needs polish."
+    },
+    {
+      "levelId": "word-stress",
+      "step": 8,
+      "title": "Word Stress",
+      "status": "locked",
+      "testOut": false,
+      "focus": true,
+      "reason": "Check-up score 71: a priority for you."
+    },
+    {
+      "levelId": "intonation",
+      "step": 9,
+      "title": "Melody",
+      "status": "locked",
+      "testOut": false,
+      "focus": false,
+      "reason": "Check-up score 65: a priority for you."
+    },
+    {
+      "levelId": "reductions",
+      "step": 10,
+      "title": "Rhythm & Reductions",
+      "status": "locked",
+      "testOut": false,
+      "focus": false,
+      "reason": "Not measured in your check-up, so it stays in its usual place."
+    },
+    {
+      "levelId": "linking",
+      "step": 11,
+      "title": "Linking & Flow",
+      "status": "locked",
+      "testOut": false,
+      "focus": false,
+      "reason": "Puts everything together, so it stays near the end."
+    },
+    {
+      "levelId": "conversation",
+      "step": 12,
+      "title": "Real Conversations",
+      "status": "locked",
+      "testOut": false,
+      "focus": false,
+      "reason": "Puts everything together, so it stays near the end."
+    }
+  ],
+  "events": [
+    {
+      "id": "06a04234-0742-4434-830a-6884ac817e86",
+      "at": "2026-09-06T10:00:00.000Z",
+      "target": "word-stress",
+      "kind": "maintenance",
+      "reason": "Word stress is at 81 now. It leaves your focus list and moves to regular review."
+    },
+    {
+      "id": "6b3d5579-d101-49c1-b4ba-53530a86428c",
+      "at": "2026-09-06T10:00:00.000Z",
+      "target": "word-stress",
+      "kind": "review",
+      "reason": "Word stress is stable now, so it moves to spaced review: a quick check in 3 days, then 7, 14 and 30."
+    },
+    {
+      "id": "11095a91-6ece-487b-ac8a-9f294c60c00d",
+      "at": "2026-09-06T10:00:00.000Z",
+      "target": "word-stress",
+      "kind": "stage",
+      "reason": "Word stress moved up: Learning → Stable."
+    },
+    {
+      "id": "c87e5c85-97f5-4f4d-9068-069f4c8b1850",
+      "at": "2026-09-06T10:00:00.000Z",
+      "target": "th-sounds",
+      "kind": "stage",
+      "reason": "TH sounds moved up: Learning → Improving."
+    },
+    {
+      "id": "01c708e2-3edb-4e0f-87e6-bf88ddfeb3cd",
+      "at": "2026-09-04T10:00:00.000Z",
+      "target": "tense-lax",
+      "kind": "stage",
+      "reason": "Long vs. short vowels moved up: Learning → Improving."
+    }
+  ],
+  "checks": [
+    {
+      "id": "c1",
+      "at": "2026-09-01T10:00:00.000Z",
+      "kind": "quick",
+      "overall": 70,
+      "targets": {
+        "tense-lax": {
+          "score": 48,
+          "n": 1
+        },
+        "open-vowels": {
+          "score": 82,
+          "n": 1
+        },
+        "american-r": {
+          "score": 82,
+          "n": 1
+        },
+        "th-sounds": {
+          "score": 48,
+          "n": 1
+        },
+        "endings": {
+          "score": 82,
+          "n": 1
+        },
+        "v-w-b": {
+          "score": 82,
+          "n": 1
+        },
+        "word-stress": {
+          "score": 71,
+          "n": 3
+        },
+        "intonation": {
+          "score": 65,
+          "n": 2
+        }
+      },
+      "sounds": [],
+      "speech": null,
+      "imitation": null,
+      "dropped": 0
+    }
+  ]
+}

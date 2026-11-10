@@ -1,0 +1,171 @@
+{
+  "mode": "practice",
+  "title": "Point First",
+  "level": {
+    "id": "cc-point",
+    "track": "confident",
+    "step": 1,
+    "phaseId": "cc-clarity",
+    "title": "Point First",
+    "subtitle": "Bottom line up front",
+    "skill": "Leading with the answer",
+    "intro": "Busy people decide in the first ten seconds whether to keep listening. Say your answer, decision or ask first — then the reasons. “We should launch in March, for two reasons…” beats a long build-up.",
+    "tips": [
+      "Start with the answer: “Yes.” “No.” “We should…” “The short answer is…”",
+      "Then give one to three reasons — not the whole story.",
+      "If they want more detail, they'll ask.",
+      "End by repeating the point in a few words."
+    ],
+    "passScore": 72
+  },
+  "record": {
+    "mode": "practice",
+    "levelId": "cc-point"
+  },
+  "adaptive": false,
+  "retryPenalty": 10,
+  "minutes": null,
+  "items": [
+    {
+      "key": "cc-point-7-0",
+      "ex": {
+        "kind": "choice",
+        "question": "Which opening is strongest for a status update?",
+        "options": [
+          "So, a few things happened this week…",
+          "Quick headline: we're on track for the March launch.",
+          "I wanted to give you some background first…"
+        ],
+        "answer": 1,
+        "explain": "Start with the headline. Background comes after, if at all.",
+        "id": "cc-point-7"
+      },
+      "speech": null,
+      "attempts": {
+        "max": 1,
+        "showModel": true,
+        "autoPlay": null
+      },
+      "label": null
+    },
+    {
+      "key": "cc-point-6-1",
+      "ex": {
+        "kind": "choice",
+        "question": "Your manager asks, “Are we ready to launch?” Which answer leads with the point?",
+        "options": [
+          "Well, we've been testing a lot, and there were some issues last week, but mostly it's going okay…",
+          "Not yet. We need one more week to fix two bugs, and then we're ready."
+        ],
+        "answer": 1,
+        "explain": "The second answer gives the bottom line in the first two words, then the reason.",
+        "id": "cc-point-6"
+      },
+      "speech": null,
+      "attempts": {
+        "max": 1,
+        "showModel": true,
+        "autoPlay": null
+      },
+      "label": null
+    },
+    {
+      "key": "cc-fillers-2-2",
+      "ex": {
+        "kind": "answer",
+        "prompt": "What's a decision you made recently, and why?",
+        "seconds": 30,
+        "aim": "Pause instead of “um”",
+        "id": "cc-fillers-2"
+      },
+      "role": "focus",
+      "area": "cc-fillers",
+      "speech": {
+        "kind": "speaking",
+        "exercise": "answer",
+        "focus": "cc-fillers",
+        "prompt": "What's a decision you made recently, and why?",
+        "limit": 30
+      },
+      "attempts": {
+        "max": 3,
+        "showModel": true,
+        "autoPlay": null
+      },
+      "label": {
+        "kind": "focus",
+        "text": "Your focus: Filler words"
+      }
+    },
+    {
+      "key": "cc-point-9-3",
+      "ex": {
+        "kind": "reframe",
+        "weak": "There's a lot of background here, but I guess the main thing is we might need more budget.",
+        "model": "We need more budget. Here's why.",
+        "id": "cc-point-9"
+      },
+      "speech": {
+        "kind": "speaking",
+        "exercise": "reframe",
+        "focus": "cc-point",
+        "weak": "There's a lot of background here, but I guess the main thing is we might need more budget.",
+        "model": "We need more budget. Here's why."
+      },
+      "attempts": {
+        "max": 3,
+        "showModel": true,
+        "autoPlay": null
+      },
+      "label": null
+    },
+    {
+      "key": "cc-point-1-4",
+      "ex": {
+        "kind": "answer",
+        "prompt": "Should we hire one more person this quarter? Give your recommendation.",
+        "seconds": 30,
+        "aim": "Recommendation first",
+        "model": "Yes, we should hire one engineer now. We're turning away work, and the hire pays for itself in three months.",
+        "id": "cc-point-1"
+      },
+      "speech": {
+        "kind": "speaking",
+        "exercise": "answer",
+        "focus": "cc-point",
+        "prompt": "Should we hire one more person this quarter? Give your recommendation.",
+        "limit": 30
+      },
+      "attempts": {
+        "max": 3,
+        "showModel": true,
+        "autoPlay": null
+      },
+      "label": null
+    },
+    {
+      "key": "cc-point-0-5",
+      "ex": {
+        "kind": "answer",
+        "prompt": "What does your team or company do?",
+        "seconds": 30,
+        "aim": "Bottom line first",
+        "model": "We help small clinics fill empty appointments. Clinics that use us see twenty percent more patients every week.",
+        "id": "cc-point-0"
+      },
+      "speech": {
+        "kind": "speaking",
+        "exercise": "answer",
+        "focus": "cc-point",
+        "prompt": "What does your team or company do?",
+        "limit": 30
+      },
+      "attempts": {
+        "max": 3,
+        "showModel": true,
+        "autoPlay": null
+      },
+      "label": null
+    }
+  ]
+}

@@ -1,5 +1,5 @@
 import { eq } from "drizzle-orm";
-import { Hono } from "hono";
+import { Hono, type Context } from "hono";
 import { cors } from "hono/cors";
 import {
   API_VERSION,
@@ -10,9 +10,16 @@ import {
   ProfilePatchSchema,
   RECORD_SESSION_MAX_BYTES,
   RecordSessionSchema,
+  LessonAdaptSchema,
+  LessonRequestSchema,
   RoleplayRequestSchema,
   SPEECH_STREAM_PATH,
 } from "@accent-quest/core/contract";
+import { allClips, SLOW_RATE } from "@accent-quest/core/audio";
+import { adaptLesson, buildLesson } from "@accent-quest/core/lessons";
+import { buildWeeklyReport } from "@accent-quest/core/report";
+import type { AppState } from "@accent-quest/core/types";
+import { homeView, levelView, options, planView, progressView, roleplayList } from "@accent-quest/core/views";
 import { upgradeWebSocket } from "@hono/node-server";
 import type { AuthInfo, Authenticate } from "./auth";
 import { clerk } from "./auth";
@@ -27,6 +34,7 @@ import {
   completeOnboarding,
   ensureUser,
   loadState,
+  localDay,
   recordSession,
   resetProgress,
   saveCoachNotes,
@@ -56,11 +64,13 @@ export interface AppOptions {
   origins: string[];
   /** Replace parts of live speech scoring (tests). */
   speech?: Partial<SpeechDeps>;
+  /** Where the pre-generated voice clips are served (default: the first web origin). */
+  audioBase?: string;
 }
 
 const noStore = { "Cache-Control": "no-store" } as const;
 
-export function createApp({ authenticate, origins, speech }: AppOptions) {
+export function createApp({ authenticate, origins, speech, audioBase }: AppOptions) {
   const app = new Hono<Env>();
 
   app.use(
@@ -82,6 +92,13 @@ export function createApp({ authenticate, origins, speech }: AppOptions) {
 
   app.get(`/${API_VERSION}/health`, (c) => c.json({ ok: true, version: API_VERSION, database: hasDatabase() }));
   app.get(`/${API_VERSION}/openapi.json`, (c) => c.json(openapiDocument()));
+
+  /** Onboarding and settings choices (static, so they can be shown before sign-in). */
+  app.get(`/${API_VERSION}/options`, (c) => c.json(options(), 200, { "Cache-Control": "public, max-age=3600" }));
+
+  /** The pre-generated model voice: text → clip on the website (anything else: /v1/tts). */
+  const clips = { base: (audioBase ?? origins[0] ?? "").replace(/\/+$/, ""), slowRate: SLOW_RATE, clips: allClips() };
+  app.get(`/${API_VERSION}/audio`, (c) => c.json(clips, 200, { "Cache-Control": "public, max-age=3600" }));
 
   /**
    * Live speech scoring: one WebSocket per recorded attempt (protocol in
@@ -216,6 +233,69 @@ export function createApp({ authenticate, origins, speech }: AppOptions) {
       return c.json({ state, outcome }, 200, noStore);
     } catch (err) {
       return errorResponse(err, "sessions");
+    }
+  });
+
+  /* ---------- lessons and screens, built on the server (the iPhone app shows them as they are) ---------- */
+
+  type At = { today: string; now: Date };
+  /** Load the learner, work out their local day, and build one screen. */
+  const screen =
+    (build: (state: AppState, at: At, c: Context<Env>) => unknown) =>
+    async (c: Context<Env>) => {
+      if (!hasDatabase()) return noDatabase();
+      try {
+        const loaded = await loadState(c.get("auth").userId);
+        if (!loaded?.state.profile) return c.json({ error: "Finish setting up your profile first." }, 409);
+        const now = new Date();
+        const today = localDay(requestTimezone(c.req.raw) ?? loaded.user.timezone, now);
+        const body = build(loaded.state, { today, now }, c);
+        return body === null ? c.json({ error: "Not found." }, 404) : c.json(body as object, 200, noStore);
+      } catch (err) {
+        return errorResponse(err, "screen");
+      }
+    };
+
+  v1.get("/home", screen((state, at) => homeView(state, at)));
+  v1.get("/levels/:id", screen((state, _at, c) => levelView(state, c.req.param("id") ?? "")));
+  v1.get("/progress", screen((state, at) => progressView(state, at.today)));
+  v1.get("/plan", screen((state, at) => planView(state, at.now)));
+  v1.get("/report/weekly", screen((state, at) => buildWeeklyReport(state, at.now)));
+  v1.get("/roleplays", screen((state) => roleplayList(state)));
+
+  /**
+   * Build a lesson (practice, exam, review, booster, story, role-play or check-up). 409 with
+   * the reason when it can't start (locked level, exam not unlocked yet…).
+   */
+  v1.post("/lessons", async (c) => {
+    if (!hasDatabase()) return noDatabase();
+    const { userId } = c.get("auth");
+    if (!allow(`lessons:${userId}`, 60)) return tooMany();
+    const body = await readBody(c.req.raw, LessonRequestSchema, 2_000);
+    if (!body.ok) return body.response;
+    try {
+      const loaded = await loadState(userId);
+      if (!loaded?.state.profile) return c.json({ error: "Finish setting up your profile first." }, 409);
+      const out = buildLesson(loaded.state, body.data, { canScore: features().scoring });
+      return "blocked" in out ? c.json(out.blocked, 409) : c.json(out.lesson, 200, noStore);
+    } catch (err) {
+      return errorResponse(err, "lessons");
+    }
+  });
+
+  /** Check-ups: the next items, chosen from the answers so far. */
+  v1.post("/lessons/adapt", async (c) => {
+    if (!hasDatabase()) return noDatabase();
+    const { userId } = c.get("auth");
+    if (!allow(`lessons:${userId}`, 60)) return tooMany();
+    const body = await readBody(c.req.raw, LessonAdaptSchema, RECORD_SESSION_MAX_BYTES);
+    if (!body.ok) return body.response;
+    try {
+      const loaded = await loadState(userId);
+      if (!loaded?.state.profile) return c.json({ error: "Finish setting up your profile first." }, 409);
+      return c.json({ items: adaptLesson(loaded.state, body.data.results) }, 200, noStore);
+    } catch (err) {
+      return errorResponse(err, "adapt");
     }
   });
 

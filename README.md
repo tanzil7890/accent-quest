@@ -6,7 +6,7 @@ confidently** (the Clear & Confident course). Learners speak out loud, get score
 
 ## Architecture
 
-One repository (npm workspaces), three parts:
+One repository (npm workspaces), three parts plus the iPhone app's API package:
 
 ```
                  ┌───────────────────────────────┐
@@ -17,8 +17,10 @@ One repository (npm workspaces), three parts:
                  ┌───────────────┴───────────────┐
       ┌──────────▼───────────┐       ┌───────────▼──────────┐
       │ apps/web (Next.js)   │       │ iPhone app (Swift)   │
-      │ http://localhost:3457│       │ planned              │
-      └──────────────────────┘       └──────────────────────┘
+      │ http://localhost:3457│       │ planned; its API     │
+      └──────────────────────┘       │ client is ready:     │
+                                     │ apps/ios/AccentQuestAPI
+                                     └──────────────────────┘
       packages/core — shared TypeScript: curriculum, scoring formulas, progress rules,
       types and the API contract (used by the backend and the website)
 ```
@@ -30,12 +32,23 @@ One repository (npm workspaces), three parts:
   WebSocket) while the learner speaks; the backend scores it with Azure as the audio arrives,
   measures pitch, adds the transcript (and Claude's labels for Clear & Confident) and sends back
   the finished result. Clients only capture audio. Protocol: [`docs/SPEECH_STREAM.md`](docs/SPEECH_STREAM.md).
+- **Lessons and screens are built on the backend.** `POST /v1/lessons` builds any lesson
+  (practice, exam, review, booster, story, role-play, check-up) with everything a client needs per
+  item: what to send for speech scoring, how many tries, whether to offer the model voice, the
+  label. `GET /v1/home`, `/levels/{id}`, `/progress`, `/plan`, `/report/weekly` and `/roleplays`
+  return finished screens. The website computes the same things with the same functions
+  (`packages/core/src/lessons.ts`, `views.ts`), so web and iPhone always agree.
 - **apps/web** — the Next.js website. It has no API routes of its own: everything goes through
   `src/lib/api.ts` to the backend, with the signed-in learner's token.
+- **apps/ios/AccentQuestAPI** — a Swift package with the typed API client for the iPhone app,
+  generated from the OpenAPI description (Apple's swift-openapi-generator). Its tests decode real
+  responses with the generated models. See its README.
 - **packages/core** — plain TypeScript with no browser or server dependencies. Request shapes
   live in `contract.ts`; the backend validates with them and generates the OpenAPI description from them.
-- **OpenAPI** — `GET /v1/openapi.json` describes every route, for generating the Swift client
-  (Apple's swift-openapi-generator). Request bodies are complete; full response schemas come with the iPhone app work.
+- **OpenAPI** — `GET /v1/openapi.json` describes every route and every request and response in
+  full: responses are generated from the TypeScript types (`packages/core/src/api-types.ts`),
+  requests from the zod schemas the server validates with (`npm run schemas`). `npm test` fails if
+  it's stale; `npm run smoke` checks real responses against it, strictly.
 
 ## Run it
 
@@ -46,8 +59,11 @@ cp apps/web/.env.example apps/web/.env.local   # website: Clerk keys + NEXT_PUBL
 npm run db:migrate           # once: create the database tables
 npm run audio:generate       # once, after adding OPENAI_API_KEY
 npm run dev                  # backend on :4000 and website on :3457 together
-npm test                     # 334 logic checks (scoring, rules, lessons, graduation, speech stream …)
+npm test                     # 352 logic checks (scoring, rules, lessons, screens, API description …)
 npm run smoke                # every API route + the speech stream end to end, temporary learner (a few cents)
+npm run schemas              # after changing a request or response type: regenerate the API schemas
+npm run swift:export         # copy the API description + sample responses into the Swift package
+(cd apps/ios/AccentQuestAPI && swift test)   # the Swift client builds and decodes real responses
 npm run typecheck            # all three packages
 npm run build                # backend bundle (apps/api/dist) + website
 ```
@@ -225,6 +241,10 @@ packages/core/src/              shared logic (website + backend)
   curriculum.ts, confident.ts     the two courses: levels, phases, exercises (edit content here)
   contract.ts                     API request schemas and response types (the API contract)
   speech-task.ts                  one recorded attempt → its score (run by the backend for every client)
+  lessons.ts                      a lesson ready to play: items + scoring task, tries, label; why it's blocked
+  views.ts                        ready-made screens: home, level, progress, plan, role-plays, options
+  api-types.ts                    every response type (the OpenAPI schemas are generated from these)
+  audio.ts, audio-manifest.json   the pre-generated model voice clips (text → file)
   progress.ts                     XP, streak and graduation rules (enforced by the backend)
   mastery.ts                      graduation rules, unlocking, test-out
   targets.ts, rules.ts            areas, estimates, stages, the weekly rules, teaching methods
@@ -240,13 +260,15 @@ apps/api/                       the backend (Node + Hono)
   src/app.ts                      every /v1 route
   src/auth.ts                     Clerk session-token check (Bearer)
   src/openapi.ts                  GET /v1/openapi.json
+  src/generated/api-schemas.json  every request and response schema (npm run schemas)
   src/speech/                     live speech scoring: the stream session, Azure, WAV for Whisper
   src/server/db/                  Drizzle schema and Neon connection
   src/server/progress-repo.ts     reads and atomic writes of learner progress
   src/server/*.ts                 Claude (coach, interviewer, role-play, content), OpenAI voice and
                                   transcription, rate limiting, company dashboard
   drizzle/                        SQL migrations
-  scripts/                        logic-check (npm test), api-smoke, generate-audio, word bank, pools, db-migrate
+  scripts/                        logic-check (npm test), api-smoke, build-schemas, export-swift,
+                                  generate-audio, word bank, pools, db-migrate
 
 apps/web/                       the website (Next.js)
   src/app/                        pages (no API routes)
@@ -258,6 +280,8 @@ apps/web/                       the website (Next.js)
   src/components/                 lesson player, exercise cards, check-ups, plan, report, team
   src/proxy.ts                    Clerk on every page; signed-out visitors go to sign-in
   public/audio/                   pre-generated model voice clips
+
+apps/ios/AccentQuestAPI/        Swift package: the iPhone app's typed API client (generated)
 ```
 
 ## Notes and limits

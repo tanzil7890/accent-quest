@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "profile": {
+    "name": "Sam",
+    "language": "en",
+    "accent": "en-US",
+    "dailyGoal": 50,
+    "createdAt": "2026-09-01T09:00:00.000Z",
+    "nativeLanguage": "hi",
+    "englishGoal": "work",
+    "field": "tech",
+    "orgSharing": null,
+    "tracks": [
+      "accent",
+      "confident"
+    ],
+    "mainTrack": "accent",
+    "role": "founder"
+  },
+  "xp": 0,
+  "streak": {
+    "current": 0,
+    "best": 0,
+    "lastDay": null
+  },
+  "days": {},
+  "levels": {},
+  "skills": {},
+  "reviews": [],
+  "sounds": {},
+  "speech": null,
+  "seen": {},
+  "checks": [],
+  "focus": {},
+  "events": [],
+  "content": [],
+  "trouble": [],
+  "boosters": []
+}

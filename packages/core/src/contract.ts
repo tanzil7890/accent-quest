@@ -2,6 +2,9 @@ import { z } from "zod";
 import { ENGLISH_GOALS, FIELDS, NATIVE_LANGUAGES } from "./bank";
 import { CONFIDENT_AREA_IDS, ROLES } from "./confident";
 import { ROLEPLAY_TURNS } from "./roleplay";
+import type { SpeechScore } from "./scoring";
+import type { Judge, SpeakingResult } from "./speaking";
+import type { SpeechMetrics } from "./types";
 
 /*
  * The API contract: every request body the backend accepts, and the shapes it returns.
@@ -146,6 +149,29 @@ export const ProfilePatchSchema = z
   })
   .refine(mainInTracks);
 
+/* ---------------- lessons (built on the server) ---------------- */
+
+const id = z.string().min(1).max(60);
+
+/** Which lesson to build (POST /v1/lessons). */
+export const LessonRequestSchema = z.discriminatedUnion("mode", [
+  z.object({ mode: z.literal("practice"), levelId: id }),
+  z.object({ mode: z.literal("exam"), levelId: id }),
+  /** Daily review across graduated levels. */
+  z.object({ mode: z.literal("review") }),
+  /** A 3-minute booster for one focus area. */
+  z.object({ mode: z.literal("booster"), target: id }),
+  /** Today's story chapter. */
+  z.object({ mode: z.literal("story") }),
+  z.object({ mode: z.literal("roleplay"), scenario: id }),
+  /** "auto": the full check-up if the learner has a plan, else the quick one. */
+  z.object({ mode: z.literal("checkup"), kind: z.enum(["auto", "quick", "full", "weekly", "speaking"]) }),
+]);
+export type LessonRequest = z.infer<typeof LessonRequestSchema>;
+
+/** A check-up's answers so far (POST /v1/lessons/adapt): the next items are chosen from them. */
+export const LessonAdaptSchema = z.object({ results: z.array(ItemResultSchema).min(1).max(40) });
+
 /* ---------------- AI conversation ---------------- */
 
 /** The check-up's AI interviewer: the conversation so far (text only), for one follow-up question. */
@@ -222,7 +248,27 @@ export const SpeechTaskSchema = z.discriminatedUnion("kind", [
     model: said(400).optional(),
   }),
 ]);
-export type SpeechTask = z.infer<typeof SpeechTaskSchema>;
+// Written out rather than z.infer so the API description can be generated from it; the
+// check below keeps it identical to the schema.
+/** What one recording is: a word, a sentence, a melody item, free talk, or a Clear & Confident item. */
+export type SpeechTask =
+  | { kind: "word"; text: string; contrast?: string }
+  | { kind: "phrase"; text: string }
+  | { kind: "intonation"; text: string; pattern: "rise" | "fall" }
+  | { kind: "talk" }
+  | {
+      kind: "speaking";
+      exercise: "answer" | "deliver" | "reframe";
+      focus: string | null;
+      prompt?: string;
+      limit?: number;
+      script?: string;
+      weak?: string;
+      model?: string;
+    };
+type Same<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
+const speechTaskMatches: Same<SpeechTask, z.infer<typeof SpeechTaskSchema>> = true;
+void speechTaskMatches;
 export type SpeechTaskKind = SpeechTask["kind"];
 
 export const SpeechStartSchema = z.object({
@@ -245,20 +291,20 @@ export type SpeechErrorCode =
 
 /** Clear & Confident: everything the result screen shows for one attempt. */
 export interface SpokenAnswer {
-  result: import("./speaking").SpeakingResult;
+  result: SpeakingResult;
   /** Word for word when `verbatim` (fillers kept), otherwise the scorer's own transcript. */
   transcript: string;
   verbatim: boolean;
   /** Claude's structure labels (answers only; null if unavailable). */
-  judge: import("./speaking").Judge | null;
-  speech: import("./types").SpeechMetrics | null;
+  judge: Judge | null;
+  speech: SpeechMetrics | null;
 }
 
 export type SpeechServerMessage =
   | { type: "ready" }
   | { type: "interim"; text: string }
   | { type: "processing" }
-  | { type: "result"; kind: "word" | "phrase" | "intonation" | "talk"; score: import("./scoring").SpeechScore; transcript: string }
+  | { type: "result"; kind: "word" | "phrase" | "intonation" | "talk"; score: SpeechScore; transcript: string }
   | { type: "result"; kind: "speaking"; answer: SpokenAnswer }
   | { type: "error"; error: SpeechErrorCode; message: string };
 

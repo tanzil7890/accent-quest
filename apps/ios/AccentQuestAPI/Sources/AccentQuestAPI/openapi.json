@@ -1,0 +1,7115 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Accent Quest API",
+    "version": "v1",
+    "description": "One backend for the website and the iPhone app. Send the learner's Clerk session token as `Authorization: Bearer <token>`. Optional header `x-timezone` (IANA name) makes streaks and \"today\" follow the learner's midnight. Lessons and screens are built on the server, so a client only displays them. Recordings and transcripts are never stored."
+  },
+  "servers": [
+    {
+      "url": "/v1"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "clerkSession": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "Clerk session JWT"
+      }
+    },
+    "schemas": {
+      "Action": {
+        "description": "Where a button or suggestion leads, for clients that don't use the website's routes.",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/ActionLesson"
+          },
+          {
+            "$ref": "#/components/schemas/ActionReview"
+          },
+          {
+            "$ref": "#/components/schemas/ActionBooster"
+          },
+          {
+            "$ref": "#/components/schemas/ActionStory"
+          },
+          {
+            "$ref": "#/components/schemas/ActionRoleplay"
+          },
+          {
+            "$ref": "#/components/schemas/ActionCheckup"
+          },
+          {
+            "$ref": "#/components/schemas/ActionLevel"
+          },
+          {
+            "$ref": "#/components/schemas/ActionScreen"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "lesson": "#/components/schemas/ActionLesson",
+            "review": "#/components/schemas/ActionReview",
+            "booster": "#/components/schemas/ActionBooster",
+            "story": "#/components/schemas/ActionStory",
+            "roleplay": "#/components/schemas/ActionRoleplay",
+            "checkup": "#/components/schemas/ActionCheckup",
+            "level": "#/components/schemas/ActionLevel",
+            "screen": "#/components/schemas/ActionScreen"
+          }
+        }
+      },
+      "ActionBooster": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "booster"
+          },
+          "target": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "target"
+        ]
+      },
+      "ActionCheckup": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "checkup"
+          },
+          "kind": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/CheckupKind"
+              },
+              {
+                "type": "string",
+                "const": "auto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "kind"
+        ]
+      },
+      "ActionLesson": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "lesson"
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "practice",
+              "exam"
+            ]
+          },
+          "levelId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "mode",
+          "levelId"
+        ]
+      },
+      "ActionLevel": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "level"
+          },
+          "levelId": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "levelId"
+        ]
+      },
+      "ActionReview": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "review"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "ActionRoleplay": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "roleplay"
+          },
+          "scenario": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "type",
+          "scenario"
+        ]
+      },
+      "ActionScreen": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "screen"
+          },
+          "screen": {
+            "type": "string",
+            "enum": [
+              "learn",
+              "plan",
+              "progress",
+              "report",
+              "roleplays",
+              "settings"
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "screen"
+        ]
+      },
+      "ActionStory": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "story"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "AdaptedItems": {
+        "type": "object",
+        "properties": {
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LessonItem"
+            }
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "description": "POST /v1/lessons/adapt."
+      },
+      "AnswerExercise": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "tip": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "const": "answer"
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "seconds": {
+            "type": "number",
+            "description": "Time limit in seconds (the countdown the learner sees)."
+          },
+          "model": {
+            "type": "string",
+            "description": "A strong example answer, shown (and playable) after they've answered."
+          },
+          "aim": {
+            "type": "string",
+            "description": "What this question is practising, in a few words (\"Bottom line first\")."
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "prompt",
+          "seconds"
+        ],
+        "description": "Answer a question out loud, inside a time limit."
+      },
+      "ApiError": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "error"
+        ],
+        "description": "Errors always look like this, with a matching HTTP status."
+      },
+      "AppState": {
+        "type": "object",
+        "properties": {
+          "version": {
+            "type": "number",
+            "const": 1
+          },
+          "profile": {
+            "$ref": "#/components/schemas/Profile",
+            "description": "May be null."
+          },
+          "xp": {
+            "type": "number"
+          },
+          "streak": {
+            "type": "object",
+            "properties": {
+              "current": {
+                "type": "number"
+              },
+              "best": {
+                "type": "number"
+              },
+              "lastDay": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "current",
+              "best",
+              "lastDay"
+            ]
+          },
+          "days": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "xp": {
+                  "type": "number"
+                },
+                "sessions": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "xp",
+                "sessions"
+              ]
+            }
+          },
+          "levels": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/LevelProgress"
+            }
+          },
+          "skills": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              }
+            },
+            "description": "Recent item scores per level skill (most recent last, capped)."
+          },
+          "reviews": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SessionRecord"
+            }
+          },
+          "sounds": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/SoundMastery"
+            },
+            "description": "Per sound area (target id)."
+          },
+          "speech": {
+            "description": "Latest quick or full check-up and the plan built from it; null until the first check-up.",
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "profile": {
+                "$ref": "#/components/schemas/SpeechProfile"
+              },
+              "plan": {
+                "$ref": "#/components/schemas/LearningPlan"
+              }
+            },
+            "required": [
+              "profile",
+              "plan"
+            ]
+          },
+          "seen": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "When each exercise was last practised (ISO), so lessons can prefer fresh material."
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SpeechProfile"
+            },
+            "description": "Every check-up's results (quick, full and weekly), oldest first: what trends are built on."
+          },
+          "focus": {
+            "type": "object",
+            "additionalProperties": {
+              "$ref": "#/components/schemas/FocusState"
+            },
+            "description": "Teaching state per focus area."
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlanEvent"
+            },
+            "description": "Recent plan changes, newest first."
+          },
+          "content": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/GeneratedItem"
+            },
+            "description": "Practice sentences generated for this learner's field."
+          },
+          "trouble": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "word": {
+                  "type": "string"
+                },
+                "target": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "at": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "word",
+                "target",
+                "at"
+              ]
+            },
+            "description": "Words the learner recently got wrong, newest first, so they come back in new sentences."
+          },
+          "boosters": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SessionRecord"
+            },
+            "description": "Booster sessions."
+          }
+        },
+        "required": [
+          "version",
+          "xp",
+          "streak",
+          "days",
+          "levels",
+          "skills",
+          "reviews",
+          "sounds",
+          "speech",
+          "seen",
+          "checks",
+          "focus",
+          "events",
+          "content",
+          "trouble",
+          "boosters"
+        ]
+      },
+      "AreaRow": {
+        "type": "object",
+        "properties": {
+          "target": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "now": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Latest check-up score (or current estimate if no check-up measured it)."
+          },
+          "before": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "The check-up before that."
+          },
+          "delta": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "trend": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "stage": {
+            "$ref": "#/components/schemas/Stage",
+            "description": "May be null."
+          },
+          "inFocus": {
+            "type": "boolean"
+          },
+          "method": {
+            "$ref": "#/components/schemas/TeachingMethod",
+            "description": "May be null."
+          },
+          "flagged": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "target",
+          "name",
+          "now",
+          "before",
+          "delta",
+          "trend",
+          "inFocus",
+          "flagged"
+        ]
+      },
+      "AttemptRules": {
+        "type": "object",
+        "properties": {
+          "max": {
+            "type": "number",
+            "description": "How many tries the learner gets (each retry costs RETRY_PENALTY points)."
+          },
+          "showModel": {
+            "type": "boolean",
+            "description": "Offer the model voice. Check-ups measure the learner's own speech, so they hide it."
+          },
+          "autoPlay": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "normal",
+              "slow",
+              null
+            ],
+            "description": "Play the model first (\"copy it straight away\" items): at normal or slow speed."
+          }
+        },
+        "required": [
+          "max",
+          "showModel",
+          "autoPlay"
+        ]
+      },
+      "AudioClips": {
+        "type": "object",
+        "properties": {
+          "base": {
+            "type": "string",
+            "description": "Where the clips are served (the website). Clip URL = base + path."
+          },
+          "slowRate": {
+            "type": "number",
+            "description": "Playback rate for \"slow\" (pitch preserved)."
+          },
+          "clips": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Text → path (\"/audio/….mp3\"). Texts not listed are read by GET /v1/tts."
+          }
+        },
+        "required": [
+          "base",
+          "slowRate",
+          "clips"
+        ],
+        "description": "GET /v1/audio: pre-generated model voice clips."
+      },
+      "Badge": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "desc": {
+            "type": "string"
+          },
+          "got": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "desc",
+          "got"
+        ]
+      },
+      "CheckupDue": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "full",
+              "weekly"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "reason"
+        ]
+      },
+      "CheckupKind": {
+        "type": "string",
+        "enum": [
+          "quick",
+          "full",
+          "weekly",
+          "speaking"
+        ],
+        "description": "\"speaking\" is the Clear & Confident track's speaking check."
+      },
+      "ChoiceExercise": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "tip": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "const": "choice"
+          },
+          "question": {
+            "type": "string"
+          },
+          "options": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "answer": {
+            "type": "number"
+          },
+          "explain": {
+            "type": "string"
+          },
+          "audioText": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer",
+          "explain",
+          "id",
+          "kind",
+          "options",
+          "question"
+        ],
+        "description": "Multiple-choice knowledge check."
+      },
+      "CoachNotes": {
+        "type": "object",
+        "properties": {
+          "summary": {
+            "type": "string"
+          },
+          "focus": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "sound": {
+                  "type": "string"
+                },
+                "problem": {
+                  "type": "string"
+                },
+                "fix": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "sound",
+                "problem",
+                "fix"
+              ]
+            }
+          },
+          "drills": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "summary",
+          "focus",
+          "drills"
+        ],
+        "description": "The coach's notes on one session: a summary, one or two sounds to fix, and practice sentences."
+      },
+      "CoachRequest": {
+        "type": "object",
+        "properties": {
+          "level": {
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "title": {
+                "type": "string",
+                "maxLength": 80
+              },
+              "skill": {
+                "type": "string",
+                "maxLength": 80
+              }
+            },
+            "required": [
+              "title",
+              "skill"
+            ]
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "practice",
+              "exam",
+              "review"
+            ]
+          },
+          "score": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 100
+          },
+          "items": {
+            "maxItems": 14,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "text": {
+                  "type": "string",
+                  "maxLength": 200
+                },
+                "score": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "issues": {
+                  "maxItems": 6,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 160
+                  }
+                }
+              },
+              "required": [
+                "text",
+                "score",
+                "issues"
+              ]
+            }
+          },
+          "weakSkills": {
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "maxLength": 80
+            }
+          },
+          "sessionId": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          }
+        },
+        "required": [
+          "level",
+          "mode",
+          "score",
+          "items",
+          "weakSkills"
+        ]
+      },
+      "ConciseLabel": {
+        "type": "string",
+        "enum": [
+          "tight",
+          "mostly-tight",
+          "some-padding",
+          "rambling",
+          "off-topic"
+        ]
+      },
+      "CourseView": {
+        "type": "object",
+        "properties": {
+          "track": {
+            "$ref": "#/components/schemas/Track"
+          },
+          "name": {
+            "type": "string"
+          },
+          "emoji": {
+            "type": "string"
+          },
+          "graduated": {
+            "type": "number"
+          },
+          "total": {
+            "type": "number"
+          },
+          "current": {
+            "$ref": "#/components/schemas/LevelSummary",
+            "description": "May be null."
+          },
+          "daily": {
+            "$ref": "#/components/schemas/DailyPlan"
+          },
+          "steps": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Step"
+            },
+            "description": "Suggestions, most important first (boosters, check-ups, reports, stories…)."
+          },
+          "path": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PathPhase"
+            }
+          },
+          "personalOrder": {
+            "type": "boolean",
+            "description": "Accent: the order comes from the learner's check-up."
+          }
+        },
+        "required": [
+          "track",
+          "name",
+          "emoji",
+          "graduated",
+          "total",
+          "daily",
+          "steps",
+          "path",
+          "personalOrder"
+        ]
+      },
+      "DailyPlan": {
+        "type": "object",
+        "properties": {
+          "quests": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Quest"
+            }
+          },
+          "cta": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "style": {
+                "type": "string",
+                "enum": [
+                  "primary",
+                  "gold",
+                  "good"
+                ]
+              },
+              "href": {
+                "type": "string"
+              },
+              "action": {
+                "$ref": "#/components/schemas/Action"
+              }
+            },
+            "required": [
+              "label",
+              "style",
+              "href",
+              "action"
+            ],
+            "description": "The one button: what to do now."
+          }
+        },
+        "required": [
+          "quests",
+          "cta"
+        ]
+      },
+      "DeliverExercise": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "tip": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "const": "deliver"
+          },
+          "text": {
+            "type": "string"
+          },
+          "aim": {
+            "type": "string",
+            "description": "Delivery note shown before they start (\"Pause after each number.\")."
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "text"
+        ],
+        "description": "Read a short script out loud with authority. \" / \" in the text marks a silent pause (pause drills): we check the learner really paused there."
+      },
+      "Exercise": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/AnswerExercise"
+          },
+          {
+            "$ref": "#/components/schemas/DeliverExercise"
+          },
+          {
+            "$ref": "#/components/schemas/ReframeExercise"
+          },
+          {
+            "$ref": "#/components/schemas/OddExercise"
+          },
+          {
+            "$ref": "#/components/schemas/ListenExercise"
+          },
+          {
+            "$ref": "#/components/schemas/WordExercise"
+          },
+          {
+            "$ref": "#/components/schemas/PhraseExercise"
+          },
+          {
+            "$ref": "#/components/schemas/StressExercise"
+          },
+          {
+            "$ref": "#/components/schemas/IntonationExercise"
+          },
+          {
+            "$ref": "#/components/schemas/ChoiceExercise"
+          },
+          {
+            "$ref": "#/components/schemas/TalkExercise"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "kind",
+          "mapping": {
+            "answer": "#/components/schemas/AnswerExercise",
+            "deliver": "#/components/schemas/DeliverExercise",
+            "reframe": "#/components/schemas/ReframeExercise",
+            "odd": "#/components/schemas/OddExercise",
+            "listen": "#/components/schemas/ListenExercise",
+            "word": "#/components/schemas/WordExercise",
+            "phrase": "#/components/schemas/PhraseExercise",
+            "stress": "#/components/schemas/StressExercise",
+            "intonation": "#/components/schemas/IntonationExercise",
+            "choice": "#/components/schemas/ChoiceExercise",
+            "talk": "#/components/schemas/TalkExercise"
+          }
+        }
+      },
+      "Features": {
+        "type": "object",
+        "properties": {
+          "voice": {
+            "type": "boolean",
+            "description": "Natural OpenAI voice for model audio. Falls back to the device's voice."
+          },
+          "scoring": {
+            "type": "boolean",
+            "description": "Speech scoring on the server (/v1/speech/stream). Without it the website falls back to the browser's speech recognition."
+          },
+          "coach": {
+            "type": "boolean",
+            "description": "Claude: coach notes, interviewer, role-play partner, structure labels."
+          }
+        },
+        "required": [
+          "voice",
+          "scoring",
+          "coach"
+        ],
+        "description": "Which AI features the server has keys for (never the keys themselves)."
+      },
+      "FocusState": {
+        "type": "object",
+        "properties": {
+          "method": {
+            "$ref": "#/components/schemas/TeachingMethod"
+          },
+          "methodSince": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "methodChanges": {
+            "type": "number"
+          },
+          "dose": {
+            "type": "number",
+            "description": "Focus items per lesson (2 after a regression)."
+          },
+          "boosterDue": {
+            "type": "boolean",
+            "description": "A short extra session is waiting before the next lesson."
+          },
+          "flagged": {
+            "type": "boolean",
+            "description": "Stuck for weeks despite method changes: shown in the report."
+          },
+          "tip": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "A fresh explanation when the usual tip hasn't worked."
+          },
+          "checkedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The newest check-up the rules have already acted on."
+          }
+        },
+        "required": [
+          "method",
+          "methodSince",
+          "methodChanges",
+          "dose",
+          "boosterDue",
+          "flagged",
+          "tip",
+          "checkedAt"
+        ],
+        "description": "Per focus area: the current method, how much practice it gets, and flags for the learner."
+      },
+      "GeneratedItem": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "field": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "phrase",
+              "intonation",
+              "story"
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "pattern": {
+            "type": "string",
+            "enum": [
+              "rise",
+              "fall"
+            ]
+          },
+          "story": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              },
+              "chapter": {
+                "type": "number"
+              },
+              "line": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "id",
+              "title",
+              "chapter",
+              "line"
+            ],
+            "description": "Stories: a 5-chapter story read one chapter a day."
+          }
+        },
+        "required": [
+          "id",
+          "field",
+          "target",
+          "kind",
+          "text"
+        ],
+        "description": "Practice sentences written for a learner's field and checked against a pronunciation dictionary."
+      },
+      "Health": {
+        "type": "object",
+        "properties": {
+          "ok": {
+            "type": "boolean"
+          },
+          "version": {
+            "type": "string"
+          },
+          "database": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "ok",
+          "version",
+          "database"
+        ],
+        "description": "Health check (GET /v1/health)."
+      },
+      "Heatmap": {
+        "type": "object",
+        "properties": {
+          "goal": {
+            "type": "number"
+          },
+          "activeDays": {
+            "type": "number"
+          },
+          "days": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "day": {
+                  "type": "string"
+                },
+                "xp": {
+                  "type": "number"
+                },
+                "level": {
+                  "type": "number",
+                  "enum": [
+                    0,
+                    1,
+                    2,
+                    3
+                  ]
+                },
+                "future": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "day",
+                "xp",
+                "level",
+                "future"
+              ]
+            },
+            "description": "Whole weeks ending this week, oldest first; `level` 0 (none) to 3 (goal reached)."
+          }
+        },
+        "required": [
+          "goal",
+          "activeDays",
+          "days"
+        ]
+      },
+      "HomeView": {
+        "type": "object",
+        "properties": {
+          "today": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "xp": {
+            "type": "number"
+          },
+          "goal": {
+            "type": "object",
+            "properties": {
+              "target": {
+                "type": "number"
+              },
+              "today": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "target",
+              "today"
+            ]
+          },
+          "streak": {
+            "$ref": "#/components/schemas/StreakView"
+          },
+          "mainTrack": {
+            "$ref": "#/components/schemas/Track"
+          },
+          "courses": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CourseView"
+            }
+          },
+          "suggestCheckup": {
+            "type": "boolean",
+            "description": "Accent learners who haven't taken the first check-up yet."
+          },
+          "speakingMeasured": {
+            "type": "boolean",
+            "description": "Clear & Confident: a speaking check has been taken."
+          }
+        },
+        "required": [
+          "today",
+          "name",
+          "xp",
+          "goal",
+          "streak",
+          "mainTrack",
+          "courses",
+          "suggestCheckup",
+          "speakingMeasured"
+        ]
+      },
+      "InterviewRequest": {
+        "type": "object",
+        "properties": {
+          "turns": {
+            "minItems": 1,
+            "maxItems": 3,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "question": {
+                  "type": "string",
+                  "maxLength": 300
+                },
+                "answer": {
+                  "type": "string",
+                  "maxLength": 1200
+                }
+              },
+              "required": [
+                "question",
+                "answer"
+              ]
+            }
+          }
+        },
+        "required": [
+          "turns"
+        ]
+      },
+      "IntonationExercise": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "tip": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "const": "intonation"
+          },
+          "text": {
+            "type": "string"
+          },
+          "pattern": {
+            "type": "string",
+            "enum": [
+              "rise",
+              "fall"
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "pattern",
+          "text"
+        ],
+        "description": "Say a sentence with a rising or falling melody — scored with pitch tracking."
+      },
+      "IssueDetail": {
+        "type": "object",
+        "properties": {
+          "word": {
+            "type": "string"
+          },
+          "what": {
+            "type": "string",
+            "description": "Plain-language description, e.g. \"In “seat”, your long EE sounded like the short I in “sit”.\""
+          },
+          "fix": {
+            "type": "string",
+            "description": "One concrete mouth instruction."
+          },
+          "ipa": {
+            "type": "string",
+            "description": "IPA for advanced learners, e.g. \"/i/ → /ɪ/\"."
+          }
+        },
+        "required": [
+          "word",
+          "what"
+        ]
+      },
+      "ItemLabel": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "section",
+              "focus",
+              "check",
+              "review",
+              "returning"
+            ]
+          },
+          "text": {
+            "type": "string"
+          },
+          "tip": {
+            "type": "string",
+            "description": "A fresh explanation for a focus area."
+          },
+          "note": {
+            "type": "string",
+            "description": "Why this sound is hard coming from the learner's first language."
+          }
+        },
+        "required": [
+          "kind",
+          "text"
+        ],
+        "description": "Why an item is in this lesson, shown above it."
+      },
+      "Judge": {
+        "type": "object",
+        "properties": {
+          "point": {
+            "$ref": "#/components/schemas/PointLabel"
+          },
+          "concise": {
+            "$ref": "#/components/schemas/ConciseLabel"
+          },
+          "tighter": {
+            "type": "string",
+            "description": "The learner's own answer, said in about half the words."
+          },
+          "tip": {
+            "type": "string",
+            "description": "One concrete thing to do next time."
+          }
+        },
+        "required": [
+          "point",
+          "concise",
+          "tighter",
+          "tip"
+        ],
+        "description": "What Claude says about an answer's structure."
+      },
+      "LearningPlan": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string"
+          },
+          "order": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Every level id, in this learner's order."
+          },
+          "testOut": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Levels they can skip by passing the exam (they don't block the next level)."
+          },
+          "focus": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Target ids that were the priorities at check-up time."
+          },
+          "reasons": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "One plain sentence per level: why it's where it is."
+          }
+        },
+        "required": [
+          "id",
+          "at",
+          "order",
+          "testOut",
+          "focus",
+          "reasons"
+        ],
+        "description": "The learner's personal course, built from their check-up."
+      },
+      "Lesson": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "$ref": "#/components/schemas/SessionMode"
+          },
+          "title": {
+            "type": "string"
+          },
+          "level": {
+            "$ref": "#/components/schemas/LevelSummary",
+            "description": "May be null."
+          },
+          "record": {
+            "type": "object",
+            "properties": {
+              "mode": {
+                "$ref": "#/components/schemas/SessionMode"
+              },
+              "levelId": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "target": {
+                "type": "string"
+              },
+              "kind": {
+                "$ref": "#/components/schemas/CheckupKind"
+              }
+            },
+            "required": [
+              "mode",
+              "levelId"
+            ],
+            "description": "Send these, with one result per item, to POST /v1/sessions when the lesson is done."
+          },
+          "adaptive": {
+            "type": "boolean",
+            "description": "Check-ups: after an item with `adaptAfter`, POST /v1/lessons/adapt for the next items."
+          },
+          "retryPenalty": {
+            "type": "number"
+          },
+          "minutes": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Check-ups: how long it takes."
+          },
+          "items": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/LessonItem"
+            }
+          }
+        },
+        "required": [
+          "mode",
+          "title",
+          "record",
+          "adaptive",
+          "retryPenalty",
+          "minutes",
+          "items"
+        ]
+      },
+      "LessonAdapt": {
+        "type": "object",
+        "properties": {
+          "results": {
+            "minItems": 1,
+            "maxItems": 40,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "exerciseId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "score": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "notes": {
+                  "maxItems": 8,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "tries": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10
+                },
+                "engine": {
+                  "type": "string",
+                  "enum": [
+                    "azure",
+                    "browser",
+                    "none"
+                  ]
+                },
+                "subscores": {
+                  "type": "object",
+                  "properties": {
+                    "accuracy": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "fluency": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "completeness": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "prosody": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [
+                    "accuracy",
+                    "fluency",
+                    "completeness",
+                    "prosody"
+                  ]
+                },
+                "issues": {
+                  "maxItems": 12,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "word": {
+                        "type": "string",
+                        "maxLength": 80
+                      },
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "sound",
+                          "skipped",
+                          "unclear"
+                        ]
+                      },
+                      "expected": {
+                        "type": "string",
+                        "maxLength": 8
+                      },
+                      "heard": {
+                        "type": "string",
+                        "maxLength": 8
+                      }
+                    },
+                    "required": [
+                      "word",
+                      "kind"
+                    ]
+                  }
+                },
+                "phonemes": {
+                  "maxItems": 80,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "p": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 6
+                      },
+                      "pos": {
+                        "type": "string",
+                        "enum": [
+                          "start",
+                          "mid",
+                          "end"
+                        ]
+                      },
+                      "s": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "n": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100
+                      }
+                    },
+                    "required": [
+                      "p",
+                      "pos",
+                      "s",
+                      "n"
+                    ]
+                  }
+                },
+                "rhythm": {
+                  "type": "object",
+                  "properties": {
+                    "score": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "npvi": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 300
+                    },
+                    "vowels": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2000
+                    }
+                  },
+                  "required": [
+                    "score",
+                    "npvi",
+                    "vowels"
+                  ]
+                },
+                "speech": {
+                  "type": "object",
+                  "properties": {
+                    "wpm": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 600
+                    },
+                    "pausesPerMin": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 200
+                    },
+                    "clarity": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "fluency": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "prosody": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "rhythm": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "pitchRange": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 60
+                    },
+                    "seconds": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 600
+                    }
+                  },
+                  "required": [
+                    "wpm",
+                    "pausesPerMin",
+                    "clarity",
+                    "fluency",
+                    "prosody",
+                    "rhythm",
+                    "pitchRange",
+                    "seconds"
+                  ]
+                },
+                "quality": {
+                  "type": "string",
+                  "const": "low"
+                },
+                "check": {
+                  "type": "boolean"
+                },
+                "areas": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  }
+                }
+              },
+              "required": [
+                "exerciseId",
+                "score"
+              ]
+            }
+          }
+        },
+        "required": [
+          "results"
+        ]
+      },
+      "LessonBlocked": {
+        "type": "object",
+        "properties": {
+          "error": {
+            "type": "string",
+            "description": "Same as `message`, so it reads like any other API error."
+          },
+          "reason": {
+            "$ref": "#/components/schemas/LessonBlockReason"
+          },
+          "title": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "mastery": {
+            "$ref": "#/components/schemas/MasteryReport"
+          }
+        },
+        "required": [
+          "error",
+          "reason",
+          "title",
+          "message"
+        ],
+        "description": "The lesson can't start; say why (and, for a locked exam, what's still missing)."
+      },
+      "LessonBlockReason": {
+        "type": "string",
+        "enum": [
+          "not-found",
+          "locked",
+          "exam-locked",
+          "graduated",
+          "no-review",
+          "no-story",
+          "story-tomorrow",
+          "needs-scoring"
+        ]
+      },
+      "LessonItem": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string"
+          },
+          "ex": {
+            "$ref": "#/components/schemas/Exercise"
+          },
+          "target": {
+            "type": "number",
+            "enum": [
+              0,
+              1
+            ],
+            "description": "For listening drills: which word of the pair we play."
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "focus",
+              "check",
+              "review"
+            ],
+            "description": "Why the item is here. \"focus\": practice for one of the learner's weak areas, carried into this lesson. \"check\": a quick check of a weak area on new material."
+          },
+          "area": {
+            "type": "string",
+            "description": "The sound area a focus or check item is for."
+          },
+          "section": {
+            "type": "string",
+            "description": "Check-up section label (\"Read aloud\", \"Say the word\", …)."
+          },
+          "adaptAfter": {
+            "type": "boolean",
+            "description": "Check-up only: after this item, the remaining items are chosen from the answers so far."
+          },
+          "shadow": {
+            "type": "boolean",
+            "description": "Copy straight after the model: the model plays first (slow-motion copying, repeat-after-me)."
+          },
+          "interview": {
+            "type": "boolean",
+            "description": "Talk items: the AI interviewer may ask a follow-up instead of the written prompt."
+          },
+          "returning": {
+            "type": "string",
+            "description": "A word you missed recently, back in a new sentence."
+          },
+          "tip": {
+            "type": "string",
+            "description": "A fresh explanation for this focus area (shown with the item)."
+          },
+          "prompt": {
+            "type": "string",
+            "description": "Overrides the talk prompt (role-play lines)."
+          },
+          "roleplay": {
+            "type": "string",
+            "description": "Role-play: the scenario id (the AI character writes the next line)."
+          },
+          "packNote": {
+            "type": "string",
+            "description": "\"For Hindi & Urdu speakers: …\" — why this area is hard coming from their language."
+          },
+          "frame": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Clear & Confident: an answer template shown on screen (\"Answer → Reason → Example\")."
+          },
+          "limit": {
+            "type": "number",
+            "description": "Clear & Confident: a tighter time limit than the question's own (seconds)."
+          },
+          "method": {
+            "$ref": "#/components/schemas/TeachingMethod",
+            "description": "The teaching method this item was chosen for (shown with focus items)."
+          },
+          "speech": {
+            "description": "What to send on the speech stream (/v1/speech/stream); null when the item isn't spoken. May be null.",
+            "$ref": "#/components/schemas/SpeechTask"
+          },
+          "attempts": {
+            "$ref": "#/components/schemas/AttemptRules"
+          },
+          "label": {
+            "$ref": "#/components/schemas/ItemLabel",
+            "description": "May be null."
+          }
+        },
+        "required": [
+          "attempts",
+          "ex",
+          "key"
+        ]
+      },
+      "LessonRequest": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/LessonRequestPractice"
+          },
+          {
+            "$ref": "#/components/schemas/LessonRequestExam"
+          },
+          {
+            "$ref": "#/components/schemas/LessonRequestReview"
+          },
+          {
+            "$ref": "#/components/schemas/LessonRequestBooster"
+          },
+          {
+            "$ref": "#/components/schemas/LessonRequestStory"
+          },
+          {
+            "$ref": "#/components/schemas/LessonRequestRoleplay"
+          },
+          {
+            "$ref": "#/components/schemas/LessonRequestCheckup"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "mode",
+          "mapping": {
+            "practice": "#/components/schemas/LessonRequestPractice",
+            "exam": "#/components/schemas/LessonRequestExam",
+            "review": "#/components/schemas/LessonRequestReview",
+            "booster": "#/components/schemas/LessonRequestBooster",
+            "story": "#/components/schemas/LessonRequestStory",
+            "roleplay": "#/components/schemas/LessonRequestRoleplay",
+            "checkup": "#/components/schemas/LessonRequestCheckup"
+          }
+        }
+      },
+      "LessonRequestBooster": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "const": "booster"
+          },
+          "target": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          }
+        },
+        "required": [
+          "mode",
+          "target"
+        ]
+      },
+      "LessonRequestCheckup": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "const": "checkup"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "quick",
+              "full",
+              "weekly",
+              "speaking"
+            ]
+          }
+        },
+        "required": [
+          "mode",
+          "kind"
+        ]
+      },
+      "LessonRequestExam": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "const": "exam"
+          },
+          "levelId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          }
+        },
+        "required": [
+          "mode",
+          "levelId"
+        ]
+      },
+      "LessonRequestPractice": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "const": "practice"
+          },
+          "levelId": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          }
+        },
+        "required": [
+          "mode",
+          "levelId"
+        ]
+      },
+      "LessonRequestReview": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "const": "review"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      },
+      "LessonRequestRoleplay": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "const": "roleplay"
+          },
+          "scenario": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 60
+          }
+        },
+        "required": [
+          "mode",
+          "scenario"
+        ]
+      },
+      "LessonRequestStory": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "const": "story"
+          }
+        },
+        "required": [
+          "mode"
+        ]
+      },
+      "LevelProgress": {
+        "type": "object",
+        "properties": {
+          "sessions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SessionRecord"
+            }
+          },
+          "graduatedAt": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "sessions",
+          "graduatedAt"
+        ]
+      },
+      "LevelStatus": {
+        "type": "string",
+        "enum": [
+          "locked",
+          "active",
+          "graduated"
+        ]
+      },
+      "LevelSummary": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "track": {
+            "$ref": "#/components/schemas/Track"
+          },
+          "step": {
+            "type": "number",
+            "description": "Position in this learner's own order (1-based)."
+          },
+          "phaseId": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "subtitle": {
+            "type": "string"
+          },
+          "skill": {
+            "type": "string"
+          },
+          "intro": {
+            "type": "string"
+          },
+          "tips": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "passScore": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "id",
+          "track",
+          "step",
+          "phaseId",
+          "title",
+          "subtitle",
+          "skill",
+          "intro",
+          "tips",
+          "passScore"
+        ]
+      },
+      "LevelView": {
+        "type": "object",
+        "properties": {
+          "level": {
+            "$ref": "#/components/schemas/LevelSummary"
+          },
+          "phase": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "number": {
+                "type": "number"
+              },
+              "title": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "number",
+              "title"
+            ]
+          },
+          "mastery": {
+            "$ref": "#/components/schemas/MasteryReport"
+          },
+          "blockedBy": {
+            "description": "The level to graduate first, when this one is locked.",
+            "type": [
+              "object",
+              "null"
+            ],
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "title": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "title"
+            ]
+          },
+          "sessions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SessionRecord"
+            },
+            "description": "Practice and exam sessions, oldest first."
+          },
+          "focus": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "level",
+          "phase",
+          "mastery",
+          "blockedBy",
+          "sessions",
+          "focus"
+        ]
+      },
+      "ListenExercise": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "tip": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "const": "listen"
+          },
+          "pair": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          },
+          "ipa": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "minItems": 2,
+            "maxItems": 2
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "pair"
+        ],
+        "description": "Ear training: we play one word of a minimal pair, learner picks which one."
+      },
+      "MasteryCheck": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "sessions",
+              "days",
+              "accuracy",
+              "improvement"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "detail": {
+            "type": "string"
+          },
+          "met": {
+            "type": "boolean"
+          },
+          "progress": {
+            "type": "number",
+            "description": "0..1 progress toward this check, for progress rings."
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "detail",
+          "met",
+          "progress"
+        ]
+      },
+      "MasteryReport": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "$ref": "#/components/schemas/LevelStatus"
+          },
+          "practiceCount": {
+            "type": "number"
+          },
+          "daysPracticed": {
+            "type": "number"
+          },
+          "baseline": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "recentAvg": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "improvement": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MasteryCheck"
+            }
+          },
+          "checksMet": {
+            "type": "number"
+          },
+          "examUnlocked": {
+            "type": "boolean"
+          },
+          "needsPracticeBeforeRetake": {
+            "type": "boolean",
+            "description": "Set when the last attempt was a failed exam and a practice session is required first."
+          },
+          "examPassScore": {
+            "type": "number"
+          },
+          "lastExam": {
+            "$ref": "#/components/schemas/SessionRecord",
+            "description": "May be null."
+          },
+          "testOut": {
+            "type": "boolean",
+            "description": "The check-up says they already do this well: the exam is open without the practice checks."
+          }
+        },
+        "required": [
+          "status",
+          "practiceCount",
+          "daysPracticed",
+          "baseline",
+          "recentAvg",
+          "improvement",
+          "checks",
+          "checksMet",
+          "examUnlocked",
+          "needsPracticeBeforeRetake",
+          "examPassScore",
+          "testOut"
+        ]
+      },
+      "MemberSummary": {
+        "type": "object",
+        "properties": {
+          "userId": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "role": {
+            "type": "string"
+          },
+          "shared": {
+            "type": "boolean"
+          },
+          "lastActive": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "sessionsThisWeek": {
+            "type": "number"
+          },
+          "streak": {
+            "type": "number"
+          },
+          "levelsGraduated": {
+            "type": "number"
+          },
+          "latestCheck": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "improvement": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Latest check-up minus the first one."
+          },
+          "focus": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "userId",
+          "name",
+          "role",
+          "shared",
+          "lastActive",
+          "sessionsThisWeek",
+          "streak",
+          "levelsGraduated",
+          "latestCheck",
+          "improvement",
+          "focus"
+        ]
+      },
+      "NextLine": {
+        "type": "object",
+        "properties": {
+          "question": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "question"
+        ],
+        "description": "Interviewer and role-play answers: the next thing the AI says."
+      },
+      "OddExercise": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "tip": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "const": "odd"
+          },
+          "words": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "answer": {
+            "type": "number",
+            "description": "Index of the odd one out."
+          },
+          "explain": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "answer",
+          "explain",
+          "id",
+          "kind",
+          "words"
+        ],
+        "description": "Ear training: hear three words, find the one with a different sound."
+      },
+      "OnboardingRequest": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "dailyGoal": {
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 1000
+          },
+          "nativeLanguage": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "englishGoal": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "field": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "role": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tracks": {
+            "minItems": 1,
+            "maxItems": 2,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "accent",
+                "confident"
+              ]
+            }
+          },
+          "mainTrack": {
+            "type": "string",
+            "enum": [
+              "accent",
+              "confident"
+            ]
+          }
+        },
+        "required": [
+          "name",
+          "dailyGoal"
+        ]
+      },
+      "Option": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "label"
+        ]
+      },
+      "Options": {
+        "type": "object",
+        "properties": {
+          "languages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "native": {
+                  "type": "string"
+                },
+                "code": {
+                  "type": "string"
+                },
+                "available": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "native",
+                "code",
+                "available"
+              ]
+            }
+          },
+          "accents": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "region": {
+                  "type": "string"
+                },
+                "flag": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                },
+                "available": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "region",
+                "flag",
+                "description",
+                "available"
+              ]
+            }
+          },
+          "dailyGoals": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "xp": {
+                  "type": "number"
+                },
+                "label": {
+                  "type": "string"
+                },
+                "detail": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "xp",
+                "label",
+                "detail"
+              ]
+            }
+          },
+          "nativeLanguages": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name"
+              ]
+            }
+          },
+          "englishGoals": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Option"
+            }
+          },
+          "fields": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Option"
+            }
+          },
+          "roles": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Option"
+            }
+          },
+          "tracks": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "$ref": "#/components/schemas/Track"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "tagline": {
+                  "type": "string"
+                },
+                "emoji": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "name",
+                "tagline",
+                "emoji"
+              ]
+            }
+          },
+          "micCheckPhrase": {
+            "type": "string",
+            "description": "What the learner says in the onboarding mic check, and the voice preview in settings."
+          },
+          "voicePreviewPhrase": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "languages",
+          "accents",
+          "dailyGoals",
+          "nativeLanguages",
+          "englishGoals",
+          "fields",
+          "roles",
+          "tracks",
+          "micCheckPhrase",
+          "voicePreviewPhrase"
+        ],
+        "description": "Everything onboarding and settings offer (also fine to show before sign-in)."
+      },
+      "PathLevel": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "step": {
+            "type": "number"
+          },
+          "title": {
+            "type": "string"
+          },
+          "skill": {
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/LevelStatus"
+          },
+          "examUnlocked": {
+            "type": "boolean"
+          },
+          "testOut": {
+            "type": "boolean"
+          },
+          "practiceCount": {
+            "type": "number"
+          },
+          "focus": {
+            "type": "boolean",
+            "description": "One of the learner's focus areas right now."
+          },
+          "badge": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "Test out?",
+              "Exam ready!",
+              "Continue",
+              "Start",
+              null
+            ],
+            "description": "The bubble over the active level."
+          }
+        },
+        "required": [
+          "id",
+          "step",
+          "title",
+          "skill",
+          "status",
+          "examUnlocked",
+          "testOut",
+          "practiceCount",
+          "focus",
+          "badge"
+        ]
+      },
+      "PathPhase": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "number": {
+            "type": "number"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "color": {
+            "type": "string"
+          },
+          "graduated": {
+            "type": "number"
+          },
+          "total": {
+            "type": "number"
+          },
+          "stillWorking": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "A finished phase whose sounds still slip in real speech."
+          },
+          "levels": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PathLevel"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "number",
+          "title",
+          "description",
+          "color",
+          "graduated",
+          "total",
+          "stillWorking",
+          "levels"
+        ]
+      },
+      "PhonemeStat": {
+        "type": "object",
+        "properties": {
+          "p": {
+            "type": "string"
+          },
+          "pos": {
+            "type": "string",
+            "enum": [
+              "start",
+              "mid",
+              "end"
+            ]
+          },
+          "s": {
+            "type": "number",
+            "description": "Average score, 0-100."
+          },
+          "n": {
+            "type": "number",
+            "description": "How many times it occurred."
+          }
+        },
+        "required": [
+          "p",
+          "pos",
+          "s",
+          "n"
+        ],
+        "description": "One sound's average score within an attempt. `pos` is where it sat in its word; \"end\" is only used for words of three or more sounds, so it means \"the ending of a word\"."
+      },
+      "PhraseExercise": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "tip": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "const": "phrase"
+          },
+          "text": {
+            "type": "string"
+          },
+          "hint": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "text"
+        ],
+        "description": "Repeat a phrase or sentence after the model."
+      },
+      "PlanEvent": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string"
+          },
+          "target": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "method",
+              "dose",
+              "booster",
+              "maintenance",
+              "flag",
+              "checkup",
+              "stage",
+              "review",
+              "reorder"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "at",
+          "target",
+          "kind",
+          "reason"
+        ],
+        "description": "A change to the learner's plan, with the reason we show them."
+      },
+      "PlanView": {
+        "type": "object",
+        "properties": {
+          "hasPlan": {
+            "type": "boolean"
+          },
+          "checkup": {
+            "$ref": "#/components/schemas/SpeechProfile",
+            "description": "May be null."
+          },
+          "plan": {
+            "$ref": "#/components/schemas/LearningPlan",
+            "description": "May be null."
+          },
+          "focus": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SoundAreaRow"
+            },
+            "description": "Up to 3 sounds to work on now, most important first."
+          },
+          "areas": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SoundAreaRow"
+            },
+            "description": "Every sound area."
+          },
+          "reviewing": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SoundAreaRow"
+            },
+            "description": "Fixed sounds checked again on a schedule (REVIEW_DAYS apart), soonest first."
+          },
+          "reviewDays": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            }
+          },
+          "order": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "levelId": {
+                  "type": "string"
+                },
+                "step": {
+                  "type": "number"
+                },
+                "title": {
+                  "type": "string"
+                },
+                "status": {
+                  "$ref": "#/components/schemas/LevelStatus"
+                },
+                "testOut": {
+                  "type": "boolean"
+                },
+                "focus": {
+                  "type": "boolean"
+                },
+                "reason": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "levelId",
+                "step",
+                "title",
+                "status",
+                "testOut",
+                "focus",
+                "reason"
+              ]
+            },
+            "description": "The course in the learner's order, with why each level is where it is."
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlanEvent"
+            }
+          },
+          "checks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SpeechProfile"
+            },
+            "description": "Accent check-ups, oldest first."
+          }
+        },
+        "required": [
+          "hasPlan",
+          "focus",
+          "areas",
+          "reviewing",
+          "reviewDays",
+          "order",
+          "events",
+          "checks"
+        ]
+      },
+      "PointLabel": {
+        "type": "string",
+        "enum": [
+          "yes",
+          "partly",
+          "no"
+        ]
+      },
+      "Profile": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "language": {
+            "type": "string",
+            "const": "en"
+          },
+          "accent": {
+            "type": "string",
+            "const": "en-US"
+          },
+          "dailyGoal": {
+            "type": "number"
+          },
+          "createdAt": {
+            "type": "string"
+          },
+          "nativeLanguage": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Native language id (see NATIVE_LANGUAGES): a starting guess for which sounds to check."
+          },
+          "englishGoal": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "What they need English for most (see ENGLISH_GOALS)."
+          },
+          "field": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Their field of work or study, for themed practice."
+          },
+          "orgSharing": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "shared",
+              "private",
+              null
+            ],
+            "description": "Company accounts: whether their organization's admins may see a progress summary (null = not asked)."
+          },
+          "tracks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Track"
+            },
+            "description": "Courses they're taking (at least one), and the one the home screen opens on."
+          },
+          "mainTrack": {
+            "$ref": "#/components/schemas/Track"
+          },
+          "role": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Their role at work (see ROLES): decides which speaking situations come first."
+          }
+        },
+        "required": [
+          "name",
+          "language",
+          "accent",
+          "dailyGoal",
+          "createdAt",
+          "nativeLanguage",
+          "englishGoal",
+          "field",
+          "orgSharing",
+          "tracks",
+          "mainTrack",
+          "role"
+        ]
+      },
+      "ProfilePatch": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "dailyGoal": {
+            "type": "integer",
+            "minimum": 10,
+            "maximum": 1000
+          },
+          "nativeLanguage": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "englishGoal": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "field": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "role": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "tracks": {
+            "minItems": 1,
+            "maxItems": 2,
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "accent",
+                "confident"
+              ]
+            }
+          },
+          "mainTrack": {
+            "type": "string",
+            "enum": [
+              "accent",
+              "confident"
+            ]
+          },
+          "orgSharing": {
+            "type": "string",
+            "enum": [
+              "shared",
+              "private"
+            ]
+          }
+        }
+      },
+      "ProgressView": {
+        "type": "object",
+        "properties": {
+          "streak": {
+            "type": "number"
+          },
+          "xp": {
+            "type": "number"
+          },
+          "graduated": {
+            "type": "number"
+          },
+          "totalLevels": {
+            "type": "number"
+          },
+          "sessions": {
+            "type": "number"
+          },
+          "courses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "track": {
+                  "$ref": "#/components/schemas/Track"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "graduated": {
+                  "type": "number"
+                },
+                "total": {
+                  "type": "number"
+                },
+                "next": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "title": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "title"
+                  ]
+                },
+                "improvement": {
+                  "type": [
+                    "object",
+                    "null"
+                  ],
+                  "properties": {
+                    "first": {
+                      "type": "number"
+                    },
+                    "last": {
+                      "type": "number"
+                    },
+                    "change": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "first",
+                    "last",
+                    "change"
+                  ]
+                },
+                "skills": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "levelId": {
+                        "type": "string"
+                      },
+                      "skill": {
+                        "type": "string"
+                      },
+                      "avg": {
+                        "type": "number"
+                      },
+                      "trend": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "samples": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "levelId",
+                      "skill",
+                      "avg",
+                      "trend",
+                      "samples"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "track",
+                "name",
+                "graduated",
+                "total",
+                "next",
+                "improvement",
+                "skills"
+              ]
+            }
+          },
+          "scores": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SessionRecord"
+            },
+            "description": "The last 30 practice and review sessions, oldest first (exams left out)."
+          },
+          "heatmap": {
+            "$ref": "#/components/schemas/Heatmap"
+          },
+          "badges": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Badge"
+            }
+          }
+        },
+        "required": [
+          "streak",
+          "xp",
+          "graduated",
+          "totalLevels",
+          "sessions",
+          "courses",
+          "scores",
+          "heatmap",
+          "badges"
+        ]
+      },
+      "Quest": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "enum": [
+              "practice",
+              "xp",
+              "review"
+            ]
+          },
+          "label": {
+            "type": "string"
+          },
+          "done": {
+            "type": "boolean"
+          },
+          "progress": {
+            "type": "number",
+            "description": "0–1."
+          },
+          "meta": {
+            "type": "string",
+            "description": "\"30/50\" for the XP quest."
+          }
+        },
+        "required": [
+          "id",
+          "label",
+          "done",
+          "progress"
+        ]
+      },
+      "RecordSession": {
+        "type": "object",
+        "properties": {
+          "mode": {
+            "type": "string",
+            "enum": [
+              "practice",
+              "exam",
+              "review",
+              "checkup",
+              "booster",
+              "story",
+              "roleplay"
+            ]
+          },
+          "levelId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "maxLength": 40
+          },
+          "results": {
+            "minItems": 1,
+            "maxItems": 40,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "exerciseId": {
+                  "type": "string",
+                  "minLength": 1,
+                  "maxLength": 80
+                },
+                "score": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 100
+                },
+                "notes": {
+                  "maxItems": 8,
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "maxLength": 200
+                  }
+                },
+                "tries": {
+                  "type": "integer",
+                  "minimum": 0,
+                  "maximum": 10
+                },
+                "engine": {
+                  "type": "string",
+                  "enum": [
+                    "azure",
+                    "browser",
+                    "none"
+                  ]
+                },
+                "subscores": {
+                  "type": "object",
+                  "properties": {
+                    "accuracy": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "fluency": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "completeness": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "prosody": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [
+                    "accuracy",
+                    "fluency",
+                    "completeness",
+                    "prosody"
+                  ]
+                },
+                "issues": {
+                  "maxItems": 12,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "word": {
+                        "type": "string",
+                        "maxLength": 80
+                      },
+                      "kind": {
+                        "type": "string",
+                        "enum": [
+                          "sound",
+                          "skipped",
+                          "unclear"
+                        ]
+                      },
+                      "expected": {
+                        "type": "string",
+                        "maxLength": 8
+                      },
+                      "heard": {
+                        "type": "string",
+                        "maxLength": 8
+                      }
+                    },
+                    "required": [
+                      "word",
+                      "kind"
+                    ]
+                  }
+                },
+                "phonemes": {
+                  "maxItems": 80,
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "p": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 6
+                      },
+                      "pos": {
+                        "type": "string",
+                        "enum": [
+                          "start",
+                          "mid",
+                          "end"
+                        ]
+                      },
+                      "s": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 100
+                      },
+                      "n": {
+                        "type": "integer",
+                        "minimum": 1,
+                        "maximum": 100
+                      }
+                    },
+                    "required": [
+                      "p",
+                      "pos",
+                      "s",
+                      "n"
+                    ]
+                  }
+                },
+                "rhythm": {
+                  "type": "object",
+                  "properties": {
+                    "score": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "npvi": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 300
+                    },
+                    "vowels": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2000
+                    }
+                  },
+                  "required": [
+                    "score",
+                    "npvi",
+                    "vowels"
+                  ]
+                },
+                "speech": {
+                  "type": "object",
+                  "properties": {
+                    "wpm": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 600
+                    },
+                    "pausesPerMin": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 200
+                    },
+                    "clarity": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "fluency": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "prosody": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "rhythm": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "pitchRange": {
+                      "type": [
+                        "number",
+                        "null"
+                      ],
+                      "minimum": 0,
+                      "maximum": 60
+                    },
+                    "seconds": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 600
+                    }
+                  },
+                  "required": [
+                    "wpm",
+                    "pausesPerMin",
+                    "clarity",
+                    "fluency",
+                    "prosody",
+                    "rhythm",
+                    "pitchRange",
+                    "seconds"
+                  ]
+                },
+                "quality": {
+                  "type": "string",
+                  "const": "low"
+                },
+                "check": {
+                  "type": "boolean"
+                },
+                "areas": {
+                  "type": "object",
+                  "propertyNames": {
+                    "type": "string"
+                  },
+                  "additionalProperties": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 100
+                  }
+                }
+              },
+              "required": [
+                "exerciseId",
+                "score"
+              ]
+            }
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "quick",
+              "full",
+              "weekly",
+              "speaking"
+            ]
+          },
+          "target": {
+            "type": "string",
+            "maxLength": 60
+          }
+        },
+        "required": [
+          "mode",
+          "levelId",
+          "results"
+        ]
+      },
+      "ReframeExercise": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "tip": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "const": "reframe"
+          },
+          "weak": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string",
+            "description": "One strong version, shown afterwards."
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "model",
+          "weak"
+        ],
+        "description": "Say a weak, hedging sentence the strong way."
+      },
+      "RoleplayList": {
+        "type": "object",
+        "properties": {
+          "turns": {
+            "type": "number",
+            "description": "Turns in one conversation."
+          },
+          "courses": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "track": {
+                  "$ref": "#/components/schemas/Track"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "scenarios": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "title": {
+                        "type": "string"
+                      },
+                      "opener": {
+                        "type": "string"
+                      },
+                      "fits": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "title",
+                      "opener",
+                      "fits"
+                    ]
+                  }
+                }
+              },
+              "required": [
+                "track",
+                "name",
+                "scenarios"
+              ]
+            },
+            "description": "`fits`: matches the learner's English goal (accent) or role (Clear & Confident)."
+          }
+        },
+        "required": [
+          "turns",
+          "courses"
+        ]
+      },
+      "RoleplayRequest": {
+        "type": "object",
+        "properties": {
+          "scenario": {
+            "type": "string",
+            "maxLength": 40
+          },
+          "turns": {
+            "minItems": 1,
+            "maxItems": 5,
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "ai": {
+                  "type": "string",
+                  "maxLength": 400
+                },
+                "learner": {
+                  "type": "string",
+                  "maxLength": 1200
+                }
+              },
+              "required": [
+                "ai",
+                "learner"
+              ]
+            }
+          }
+        },
+        "required": [
+          "scenario",
+          "turns"
+        ]
+      },
+      "SessionMode": {
+        "type": "string",
+        "enum": [
+          "practice",
+          "exam",
+          "review",
+          "checkup",
+          "booster",
+          "story",
+          "roleplay"
+        ],
+        "description": "\"checkup\" measures progress (quick, full or weekly); \"booster\" is a short extra session for one focus area that has stopped improving."
+      },
+      "SessionOutcome": {
+        "type": "object",
+        "properties": {
+          "record": {
+            "$ref": "#/components/schemas/SessionRecord"
+          },
+          "xpGained": {
+            "type": "number"
+          },
+          "streakBefore": {
+            "type": "number"
+          },
+          "streakAfter": {
+            "type": "number"
+          },
+          "goalJustReached": {
+            "type": "boolean"
+          },
+          "graduated": {
+            "type": "boolean"
+          },
+          "events": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlanEvent"
+            },
+            "description": "Plan changes this session caused (method switches, boosters, stage moves)."
+          }
+        },
+        "required": [
+          "record",
+          "xpGained",
+          "streakBefore",
+          "streakAfter",
+          "goalJustReached",
+          "graduated",
+          "events"
+        ]
+      },
+      "SessionRecord": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string"
+          },
+          "day": {
+            "type": "string"
+          },
+          "mode": {
+            "$ref": "#/components/schemas/SessionMode"
+          },
+          "levelId": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "score": {
+            "type": "number"
+          },
+          "xp": {
+            "type": "number"
+          },
+          "items": {
+            "type": "number"
+          },
+          "passed": {
+            "type": "boolean"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/CheckupKind",
+            "description": "Check-ups only."
+          },
+          "target": {
+            "type": "string",
+            "description": "Boosters: the focus area. Stories: the story id. Role-plays: the scenario."
+          }
+        },
+        "required": [
+          "id",
+          "at",
+          "day",
+          "mode",
+          "levelId",
+          "score",
+          "xp",
+          "items"
+        ]
+      },
+      "SessionSaved": {
+        "type": "object",
+        "properties": {
+          "state": {
+            "$ref": "#/components/schemas/AppState"
+          },
+          "outcome": {
+            "$ref": "#/components/schemas/SessionOutcome"
+          }
+        },
+        "required": [
+          "state",
+          "outcome"
+        ],
+        "description": "POST /v1/sessions."
+      },
+      "SoundAreaRow": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "example": {
+            "type": "string"
+          },
+          "tip": {
+            "type": "string"
+          },
+          "measured": {
+            "type": "boolean"
+          },
+          "now": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Now, and at the check-up (0–100)."
+          },
+          "start": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "status": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "tone": {
+                "$ref": "#/components/schemas/StageTone"
+              }
+            },
+            "required": [
+              "label",
+              "tone"
+            ]
+          },
+          "stage": {
+            "$ref": "#/components/schemas/Stage",
+            "description": "May be null."
+          },
+          "stageLabel": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "trend": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Points per week across check-ups."
+          },
+          "method": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Focus areas: how it's being taught now, and a fresh explanation if the method changed."
+          },
+          "focusTip": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reviewDue": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Spaced review: when it's next checked."
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "example",
+          "tip",
+          "measured",
+          "now",
+          "start",
+          "status",
+          "stageLabel",
+          "trend",
+          "method",
+          "focusTip",
+          "reviewDue"
+        ]
+      },
+      "SoundIssue": {
+        "type": "object",
+        "properties": {
+          "word": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "sound",
+              "skipped",
+              "unclear"
+            ]
+          },
+          "expected": {
+            "type": "string",
+            "description": "IPA of the target sound."
+          },
+          "heard": {
+            "type": "string",
+            "description": "IPA of what was heard instead."
+          }
+        },
+        "required": [
+          "word",
+          "kind"
+        ],
+        "description": "A sound-level problem found by Azure scoring."
+      },
+      "SoundMastery": {
+        "type": "object",
+        "properties": {
+          "estimate": {
+            "type": "number",
+            "description": "Current estimate, 0-100."
+          },
+          "baseline": {
+            "type": "number",
+            "description": "The estimate after the first session that measured it: the \"before\" for progress."
+          },
+          "observations": {
+            "type": "number",
+            "description": "Attempts that measured this area."
+          },
+          "checks": {
+            "type": "number",
+            "description": "Of those, check-up items (new material)."
+          },
+          "lastSeen": {
+            "type": "string"
+          },
+          "stage": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Learning stage (see rules.ts) and when it first reached Stable."
+          },
+          "stableSince": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "reviewBox": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Spaced review once stable: Leitner box 0-4 and when the next check is due."
+          },
+          "reviewDue": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "contexts": {
+            "type": "object",
+            "properties": {
+              "word": {
+                "type": "object",
+                "properties": {
+                  "estimate": {
+                    "type": "number"
+                  },
+                  "observations": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "estimate",
+                  "observations"
+                ]
+              },
+              "sentence": {
+                "type": "object",
+                "properties": {
+                  "estimate": {
+                    "type": "number"
+                  },
+                  "observations": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "estimate",
+                  "observations"
+                ]
+              },
+              "free": {
+                "type": "object",
+                "properties": {
+                  "estimate": {
+                    "type": "number"
+                  },
+                  "observations": {
+                    "type": "number"
+                  }
+                },
+                "required": [
+                  "estimate",
+                  "observations"
+                ]
+              }
+            },
+            "description": "The same estimate split by where the sound was said: single words, sentences, free speech."
+          }
+        },
+        "required": [
+          "estimate",
+          "baseline",
+          "observations",
+          "checks",
+          "lastSeen"
+        ],
+        "description": "How well a learner currently makes one sound area (a target, see targets.ts), as a moving average over every scored attempt. Check-up items count more than practice."
+      },
+      "SpeakingResult": {
+        "type": "object",
+        "properties": {
+          "score": {
+            "type": "number"
+          },
+          "areas": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "number"
+            },
+            "description": "Score per measured area."
+          },
+          "fillers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "hedges": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "message": {
+            "type": "string"
+          },
+          "quality": {
+            "type": "string",
+            "const": "low",
+            "description": "\"low\": too short or unclear to count toward progress."
+          }
+        },
+        "required": [
+          "score",
+          "areas",
+          "fillers",
+          "hedges",
+          "message"
+        ]
+      },
+      "SpeechClientMessage": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/SpeechClientMessageStart"
+          },
+          {
+            "$ref": "#/components/schemas/SpeechClientMessageStop"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "type",
+          "mapping": {
+            "start": "#/components/schemas/SpeechClientMessageStart",
+            "stop": "#/components/schemas/SpeechClientMessageStop"
+          }
+        }
+      },
+      "SpeechClientMessageStart": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "start"
+          },
+          "token": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8000
+          },
+          "task": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "word"
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 60
+                  },
+                  "contrast": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 60
+                  }
+                },
+                "required": [
+                  "kind",
+                  "text"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "phrase"
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400
+                  }
+                },
+                "required": [
+                  "kind",
+                  "text"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "intonation"
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400
+                  },
+                  "pattern": {
+                    "type": "string",
+                    "enum": [
+                      "rise",
+                      "fall"
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "text",
+                  "pattern"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "talk"
+                  }
+                },
+                "required": [
+                  "kind"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "speaking"
+                  },
+                  "exercise": {
+                    "type": "string",
+                    "enum": [
+                      "answer",
+                      "deliver",
+                      "reframe"
+                    ]
+                  },
+                  "focus": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "prompt": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400
+                  },
+                  "limit": {
+                    "type": "integer",
+                    "minimum": 5,
+                    "maximum": 120
+                  },
+                  "script": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1000
+                  },
+                  "weak": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400
+                  },
+                  "model": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400
+                  }
+                },
+                "required": [
+                  "kind",
+                  "exercise",
+                  "focus"
+                ]
+              }
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "token",
+          "task"
+        ]
+      },
+      "SpeechClientMessageStop": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "stop"
+          }
+        },
+        "required": [
+          "type"
+        ]
+      },
+      "SpeechErrorCode": {
+        "type": "string",
+        "enum": [
+          "bad-request",
+          "unauthorized",
+          "too-many",
+          "not-configured",
+          "no-speech",
+          "timeout",
+          "unavailable"
+        ]
+      },
+      "SpeechMetrics": {
+        "type": "object",
+        "properties": {
+          "wpm": {
+            "type": "number",
+            "description": "Words per minute."
+          },
+          "pausesPerMin": {
+            "type": "number",
+            "description": "Pauses longer than 0.4 s, per minute."
+          },
+          "clarity": {
+            "type": "number",
+            "description": "Share of words said clearly (Azure accuracy 60+), 0-100."
+          },
+          "fluency": {
+            "type": "number"
+          },
+          "prosody": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "rhythm": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Rhythm score from vowel-length contrast (nPVI), 0-100; null if too little speech."
+          },
+          "pitchRange": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Pitch range in semitones (10th-90th percentile); null without pitch data."
+          },
+          "seconds": {
+            "type": "number",
+            "description": "Seconds of speech measured."
+          }
+        },
+        "required": [
+          "wpm",
+          "pausesPerMin",
+          "clarity",
+          "fluency",
+          "prosody",
+          "rhythm",
+          "pitchRange",
+          "seconds"
+        ],
+        "description": "Free-speech measurements from the check-up's talk answers."
+      },
+      "SpeechProfile": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "at": {
+            "type": "string"
+          },
+          "kind": {
+            "$ref": "#/components/schemas/CheckupKind"
+          },
+          "overall": {
+            "type": "number",
+            "description": "Average of all check-up items."
+          },
+          "targets": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "type": "number"
+                },
+                "n": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "score",
+                "n"
+              ]
+            },
+            "description": "Check-up score per target, with how much evidence it rests on."
+          },
+          "sounds": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "phoneme": {
+                  "type": "string"
+                },
+                "score": {
+                  "type": "number"
+                },
+                "n": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "phoneme",
+                "score",
+                "n"
+              ]
+            },
+            "description": "Individual sounds that scored lowest, worst first (IPA)."
+          },
+          "hearing": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "score": {
+                  "type": "number"
+                },
+                "n": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "score",
+                "n"
+              ]
+            },
+            "description": "Full check-up: can they hear each contrast? (listening score per area)."
+          },
+          "speech": {
+            "description": "Full and weekly check-ups: how they speak freely. May be null.",
+            "$ref": "#/components/schemas/SpeechMetrics"
+          },
+          "imitation": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Full check-up: how much better they do when copying a model (shadow minus reading)."
+          },
+          "dropped": {
+            "type": "number",
+            "description": "Items left out because the recording was too noisy or unclear."
+          },
+          "summary": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Full check-up: plain-language summary of what we heard (written after saving)."
+          }
+        },
+        "required": [
+          "id",
+          "at",
+          "kind",
+          "overall",
+          "targets",
+          "sounds"
+        ],
+        "description": "What the check-up measured: the learner's starting point."
+      },
+      "SpeechScore": {
+        "type": "object",
+        "properties": {
+          "score": {
+            "type": "number"
+          },
+          "heard": {
+            "type": "string"
+          },
+          "words": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WordMark"
+            }
+          },
+          "message": {
+            "type": "string",
+            "description": "Short, specific feedback line shown under the score."
+          },
+          "intonation": {
+            "type": "object",
+            "properties": {
+              "expected": {
+                "type": "string",
+                "enum": [
+                  "rise",
+                  "fall"
+                ]
+              },
+              "pattern": {
+                "type": "string",
+                "enum": [
+                  "rise",
+                  "fall",
+                  "flat",
+                  "unknown"
+                ]
+              },
+              "delta": {
+                "type": "number",
+                "description": "End-of-utterance pitch change in semitones (positive = rising)."
+              },
+              "contour": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "t": {
+                      "type": "number"
+                    },
+                    "st": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "t",
+                    "st"
+                  ]
+                },
+                "description": "Smoothed contour in semitones relative to the speaker's median, for drawing."
+              }
+            },
+            "required": [
+              "contour",
+              "delta",
+              "expected",
+              "pattern"
+            ]
+          },
+          "engine": {
+            "type": "string",
+            "enum": [
+              "azure",
+              "browser"
+            ],
+            "description": "Which engine produced the score."
+          },
+          "subscores": {
+            "type": "object",
+            "properties": {
+              "accuracy": {
+                "type": "number"
+              },
+              "fluency": {
+                "type": "number"
+              },
+              "completeness": {
+                "type": "number"
+              },
+              "prosody": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "accuracy",
+              "fluency",
+              "completeness",
+              "prosody"
+            ],
+            "description": "Azure's breakdown (0-100). Prosody is rhythm/stress/intonation; null when unavailable."
+          },
+          "issues": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Sound-level problems as short text, worst first (sent to the AI coach)."
+          },
+          "details": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/IssueDetail"
+            },
+            "description": "The same problems explained for the learner: what happened and how to fix it."
+          },
+          "found": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/SoundIssue"
+            },
+            "description": "The same problems as structured data, for progress tracking."
+          },
+          "phonemes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PhonemeStat"
+            },
+            "description": "Score of every sound Azure measured, grouped by sound and place in the word."
+          },
+          "rhythm": {
+            "type": "object",
+            "properties": {
+              "score": {
+                "type": "number"
+              },
+              "npvi": {
+                "type": "number"
+              },
+              "vowels": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "score",
+              "npvi",
+              "vowels"
+            ],
+            "description": "Rhythm from vowel lengths (sentences and free speech with 10+ vowels)."
+          },
+          "speech": {
+            "$ref": "#/components/schemas/SpeechMetrics",
+            "description": "Free speech only: pace, pauses, clarity, melody range."
+          },
+          "quality": {
+            "type": "string",
+            "const": "low",
+            "description": "\"low\": too noisy or unclear to use for planning (still shown to the learner)."
+          }
+        },
+        "required": [
+          "score",
+          "heard",
+          "message"
+        ]
+      },
+      "SpeechServerMessage": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "ready"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "interim"
+              },
+              "text": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "text"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "processing"
+              }
+            },
+            "required": [
+              "type"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "result"
+              },
+              "kind": {
+                "type": "string",
+                "enum": [
+                  "word",
+                  "phrase",
+                  "intonation",
+                  "talk"
+                ]
+              },
+              "score": {
+                "$ref": "#/components/schemas/SpeechScore"
+              },
+              "transcript": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "kind",
+              "score",
+              "transcript"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "result"
+              },
+              "kind": {
+                "type": "string",
+                "const": "speaking"
+              },
+              "answer": {
+                "$ref": "#/components/schemas/SpokenAnswer"
+              }
+            },
+            "required": [
+              "type",
+              "kind",
+              "answer"
+            ]
+          },
+          {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "const": "error"
+              },
+              "error": {
+                "$ref": "#/components/schemas/SpeechErrorCode"
+              },
+              "message": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "type",
+              "error",
+              "message"
+            ]
+          }
+        ]
+      },
+      "SpeechStart": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "const": "start"
+          },
+          "token": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 8000
+          },
+          "task": {
+            "oneOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "word"
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 60
+                  },
+                  "contrast": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 60
+                  }
+                },
+                "required": [
+                  "kind",
+                  "text"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "phrase"
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400
+                  }
+                },
+                "required": [
+                  "kind",
+                  "text"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "intonation"
+                  },
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400
+                  },
+                  "pattern": {
+                    "type": "string",
+                    "enum": [
+                      "rise",
+                      "fall"
+                    ]
+                  }
+                },
+                "required": [
+                  "kind",
+                  "text",
+                  "pattern"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "talk"
+                  }
+                },
+                "required": [
+                  "kind"
+                ]
+              },
+              {
+                "type": "object",
+                "properties": {
+                  "kind": {
+                    "type": "string",
+                    "const": "speaking"
+                  },
+                  "exercise": {
+                    "type": "string",
+                    "enum": [
+                      "answer",
+                      "deliver",
+                      "reframe"
+                    ]
+                  },
+                  "focus": {
+                    "type": [
+                      "string",
+                      "null"
+                    ]
+                  },
+                  "prompt": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400
+                  },
+                  "limit": {
+                    "type": "integer",
+                    "minimum": 5,
+                    "maximum": 120
+                  },
+                  "script": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 1000
+                  },
+                  "weak": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400
+                  },
+                  "model": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 400
+                  }
+                },
+                "required": [
+                  "kind",
+                  "exercise",
+                  "focus"
+                ]
+              }
+            ]
+          }
+        },
+        "required": [
+          "type",
+          "token",
+          "task"
+        ]
+      },
+      "SpeechTask": {
+        "description": "What one recording is: a word, a sentence, a melody item, free talk, or a Clear & Confident item.",
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/SpeechTaskWord"
+          },
+          {
+            "$ref": "#/components/schemas/SpeechTaskPhrase"
+          },
+          {
+            "$ref": "#/components/schemas/SpeechTaskIntonation"
+          },
+          {
+            "$ref": "#/components/schemas/SpeechTaskTalk"
+          },
+          {
+            "$ref": "#/components/schemas/SpeechTaskSpeaking"
+          }
+        ],
+        "discriminator": {
+          "propertyName": "kind",
+          "mapping": {
+            "word": "#/components/schemas/SpeechTaskWord",
+            "phrase": "#/components/schemas/SpeechTaskPhrase",
+            "intonation": "#/components/schemas/SpeechTaskIntonation",
+            "talk": "#/components/schemas/SpeechTaskTalk",
+            "speaking": "#/components/schemas/SpeechTaskSpeaking"
+          }
+        }
+      },
+      "SpeechTaskIntonation": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "intonation"
+          },
+          "text": {
+            "type": "string"
+          },
+          "pattern": {
+            "type": "string",
+            "enum": [
+              "rise",
+              "fall"
+            ]
+          }
+        },
+        "required": [
+          "kind",
+          "text",
+          "pattern"
+        ]
+      },
+      "SpeechTaskPhrase": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "phrase"
+          },
+          "text": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "text"
+        ]
+      },
+      "SpeechTaskSpeaking": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "speaking"
+          },
+          "exercise": {
+            "type": "string",
+            "enum": [
+              "answer",
+              "deliver",
+              "reframe"
+            ]
+          },
+          "focus": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "prompt": {
+            "type": "string"
+          },
+          "limit": {
+            "type": "number"
+          },
+          "script": {
+            "type": "string"
+          },
+          "weak": {
+            "type": "string"
+          },
+          "model": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "exercise",
+          "focus"
+        ]
+      },
+      "SpeechTaskTalk": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "talk"
+          }
+        },
+        "required": [
+          "kind"
+        ]
+      },
+      "SpeechTaskWord": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "const": "word"
+          },
+          "text": {
+            "type": "string"
+          },
+          "contrast": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "kind",
+          "text"
+        ]
+      },
+      "SpokenAnswer": {
+        "type": "object",
+        "properties": {
+          "result": {
+            "$ref": "#/components/schemas/SpeakingResult"
+          },
+          "transcript": {
+            "type": "string",
+            "description": "Word for word when `verbatim` (fillers kept), otherwise the scorer's own transcript."
+          },
+          "verbatim": {
+            "type": "boolean"
+          },
+          "judge": {
+            "description": "Claude's structure labels (answers only; null if unavailable). May be null.",
+            "$ref": "#/components/schemas/Judge"
+          },
+          "speech": {
+            "$ref": "#/components/schemas/SpeechMetrics",
+            "description": "May be null."
+          }
+        },
+        "required": [
+          "result",
+          "transcript",
+          "verbatim"
+        ],
+        "description": "Clear & Confident: everything the result screen shows for one attempt."
+      },
+      "Stage": {
+        "type": "string",
+        "enum": [
+          "new",
+          "learning",
+          "improving",
+          "stable",
+          "transferred",
+          "mastered"
+        ]
+      },
+      "StageTone": {
+        "type": "string",
+        "enum": [
+          "bad",
+          "ok",
+          "good",
+          "none"
+        ]
+      },
+      "Step": {
+        "type": "object",
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "body": {
+            "type": "string"
+          },
+          "tone": {
+            "type": "string",
+            "enum": [
+              "flame",
+              "violet",
+              "brand"
+            ]
+          },
+          "href": {
+            "type": "string"
+          },
+          "action": {
+            "$ref": "#/components/schemas/Action"
+          }
+        },
+        "required": [
+          "title",
+          "body",
+          "tone",
+          "href",
+          "action"
+        ]
+      },
+      "StreakView": {
+        "type": "object",
+        "properties": {
+          "days": {
+            "type": "number"
+          },
+          "best": {
+            "type": "number"
+          },
+          "practicedToday": {
+            "type": "boolean"
+          },
+          "message": {
+            "type": "string"
+          },
+          "week": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "day": {
+                  "type": "string"
+                },
+                "weekday": {
+                  "type": "string"
+                },
+                "active": {
+                  "type": "boolean"
+                },
+                "today": {
+                  "type": "boolean"
+                }
+              },
+              "required": [
+                "day",
+                "weekday",
+                "active",
+                "today"
+              ]
+            },
+            "description": "The last 7 days, oldest first."
+          }
+        },
+        "required": [
+          "days",
+          "best",
+          "practicedToday",
+          "message",
+          "week"
+        ]
+      },
+      "StressExercise": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "tip": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "const": "stress"
+          },
+          "word": {
+            "type": "string"
+          },
+          "label": {
+            "type": "string"
+          },
+          "syllables": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "stressed": {
+            "type": "number"
+          },
+          "audioText": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "stressed",
+          "syllables",
+          "word"
+        ],
+        "description": "Listen and tap the stressed syllable."
+      },
+      "TalkExercise": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "tip": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "const": "talk"
+          },
+          "prompt": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "prompt"
+        ],
+        "description": "Free speech: answer a question in your own words (20-60 seconds). Scored by Azure without a script: sounds, fluency, rhythm, melody and pace in real speech. The question shown can come from the AI interviewer; `prompt` is the fallback."
+      },
+      "TeachingMethod": {
+        "type": "string",
+        "enum": [
+          "standard",
+          "ear",
+          "shadow",
+          "step-down",
+          "new-angle",
+          "template",
+          "short-form",
+          "pause-drill",
+          "slow-down",
+          "copy-model",
+          "reframe-drill"
+        ],
+        "description": "How we're teaching a focus area right now (changes when it stops improving). Accent: standard, ear, shadow, step-down, new-angle. Clear & Confident: standard, template, short-form, pause-drill, slow-down, copy-model, reframe-drill, new-angle."
+      },
+      "TeamSummary": {
+        "type": "object",
+        "properties": {
+          "members": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/MemberSummary"
+            }
+          },
+          "sharing": {
+            "type": "number"
+          },
+          "activeThisWeek": {
+            "type": "number"
+          },
+          "avgImprovement": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "areas": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "target": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "average": {
+                  "type": "number"
+                },
+                "learners": {
+                  "type": "number"
+                },
+                "needWork": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "target",
+                "name",
+                "average",
+                "learners",
+                "needWork"
+              ]
+            },
+            "description": "Across sharing members: average estimate per sound area, weakest first."
+          }
+        },
+        "required": [
+          "members",
+          "sharing",
+          "activeThisWeek",
+          "avgImprovement",
+          "areas"
+        ]
+      },
+      "Track": {
+        "type": "string",
+        "enum": [
+          "accent",
+          "confident"
+        ],
+        "description": "The two courses: accent training, and speaking clearly with authority."
+      },
+      "WeeklyReport": {
+        "type": "object",
+        "properties": {
+          "from": {
+            "type": "string"
+          },
+          "to": {
+            "type": "string"
+          },
+          "practice": {
+            "type": "object",
+            "properties": {
+              "days": {
+                "type": "number"
+              },
+              "sessions": {
+                "type": "number"
+              },
+              "xp": {
+                "type": "number"
+              },
+              "boosters": {
+                "type": "number"
+              },
+              "graduated": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            },
+            "required": [
+              "days",
+              "sessions",
+              "xp",
+              "boosters",
+              "graduated"
+            ]
+          },
+          "latest": {
+            "$ref": "#/components/schemas/SpeechProfile",
+            "description": "May be null."
+          },
+          "previous": {
+            "$ref": "#/components/schemas/SpeechProfile",
+            "description": "May be null."
+          },
+          "areas": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AreaRow"
+            }
+          },
+          "confident": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AreaRow"
+            },
+            "description": "Clear & Confident areas (empty if that course hasn't been measured)."
+          },
+          "wins": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PlanEvent"
+            }
+          },
+          "next": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "due": {
+            "$ref": "#/components/schemas/CheckupDue",
+            "description": "May be null."
+          }
+        },
+        "required": [
+          "from",
+          "to",
+          "practice",
+          "areas",
+          "confident",
+          "wins",
+          "changes",
+          "next"
+        ]
+      },
+      "WordExercise": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "tip": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "const": "word"
+          },
+          "word": {
+            "type": "string"
+          },
+          "contrast": {
+            "type": "string"
+          },
+          "ipa": {
+            "type": "string"
+          },
+          "hint": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "kind",
+          "word"
+        ],
+        "description": "Say a single word. If `contrast` is set and we hear it instead, that's a miss."
+      },
+      "WordMark": {
+        "type": "object",
+        "properties": {
+          "word": {
+            "type": "string"
+          },
+          "status": {
+            "$ref": "#/components/schemas/WordStatus"
+          },
+          "heard": {
+            "type": "string"
+          },
+          "note": {
+            "type": "string",
+            "description": "Sound-level detail, e.g. \"/θ/ sounded like /s/\" (Azure scoring only)."
+          }
+        },
+        "required": [
+          "word",
+          "status"
+        ]
+      },
+      "WordStatus": {
+        "type": "string",
+        "enum": [
+          "ok",
+          "missed",
+          "wrong"
+        ]
+      }
+    }
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "operationId": "health",
+        "summary": "Health check (no sign-in)",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Health"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/options": {
+      "get": {
+        "operationId": "getOptions",
+        "summary": "Onboarding and settings choices (no sign-in)",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Options"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/audio": {
+      "get": {
+        "operationId": "getAudioClips",
+        "summary": "Pre-generated model voice clips: text → clip URL (no sign-in). Other text: GET /tts.",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AudioClips"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/features": {
+      "get": {
+        "operationId": "getFeatures",
+        "summary": "Which AI features are switched on",
+        "security": [
+          {
+            "clerkSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Features"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Feature or database not configured",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/me": {
+      "get": {
+        "operationId": "getMe",
+        "summary": "The learner's full state (created on first visit)",
+        "security": [
+          {
+            "clerkSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppState"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Feature or database not configured",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      },
+      "patch": {
+        "operationId": "updateMe",
+        "summary": "Update profile and settings",
+        "security": [
+          {
+            "clerkSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ProfilePatch"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppState"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Feature or database not configured",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/me/onboarding": {
+      "post": {
+        "operationId": "completeOnboarding",
+        "summary": "Finish onboarding",
+        "security": [
+          {
+            "clerkSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OnboardingRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppState"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Feature or database not configured",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/me/progress": {
+      "delete": {
+        "operationId": "resetProgress",
+        "summary": "Erase all progress (keeps the profile)",
+        "security": [
+          {
+            "clerkSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AppState"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Feature or database not configured",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/home": {
+      "get": {
+        "operationId": "getHome",
+        "summary": "Home screen: courses, level path, daily quests, streak, suggestions",
+        "security": [
+          {
+            "clerkSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HomeView"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Onboarding isn't finished",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Feature or database not configured",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/levels/{id}": {
+      "get": {
+        "operationId": "getLevel",
+        "summary": "One level: what it teaches, mastery checklist, sessions",
+        "security": [
+          {
+            "clerkSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LevelView"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "No such level",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Onboarding isn't finished",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Feature or database not configured",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/progress": {
+      "get": {
+        "operationId": "getProgress",
+        "summary": "Progress screen: stats, courses, skills, scores, activity, badges",
+        "security": [
+          {
+            "clerkSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProgressView"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Onboarding isn't finished",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Feature or database not configured",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/plan": {
+      "get": {
+        "operationId": "getPlan",
+        "summary": "Accent plan: focus sounds, every sound area, course order, plan changes",
+        "security": [
+          {
+            "clerkSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/PlanView"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Onboarding isn't finished",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Feature or database not configured",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/report/weekly": {
+      "get": {
+        "operationId": "getWeeklyReport",
+        "summary": "The weekly report",
+        "security": [
+          {
+            "clerkSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WeeklyReport"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Onboarding isn't finished",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Feature or database not configured",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/roleplays": {
+      "get": {
+        "operationId": "getRoleplays",
+        "summary": "Role-plays for each course, best fit first",
+        "security": [
+          {
+            "clerkSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RoleplayList"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Onboarding isn't finished",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Feature or database not configured",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lessons": {
+      "post": {
+        "operationId": "buildLesson",
+        "summary": "Build a lesson. Play its items, score spoken ones on /speech/stream, then POST /sessions with `record` and the results.",
+        "security": [
+          {
+            "clerkSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LessonRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Lesson"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "The lesson can't start (locked level, exam not unlocked yet…) or onboarding isn't finished",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/LessonBlocked"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Feature or database not configured",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/lessons/adapt": {
+      "post": {
+        "operationId": "adaptLesson",
+        "summary": "Check-ups: the next items, chosen from the answers so far",
+        "security": [
+          {
+            "clerkSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/LessonAdapt"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AdaptedItems"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "409": {
+            "description": "Onboarding isn't finished",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Feature or database not configured",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/sessions": {
+      "post": {
+        "operationId": "saveSession",
+        "summary": "Save a finished lesson; the server computes score, XP, streak, graduation and plan changes",
+        "security": [
+          {
+            "clerkSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RecordSession"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SessionSaved"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Feature or database not configured",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/coach": {
+      "post": {
+        "operationId": "getCoachNotes",
+        "summary": "AI coach notes for a finished accent session",
+        "security": [
+          {
+            "clerkSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CoachRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CoachNotes"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Coach unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Feature or database not configured",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/interview": {
+      "post": {
+        "operationId": "nextInterviewQuestion",
+        "summary": "Check-up interviewer: the next question",
+        "security": [
+          {
+            "clerkSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InterviewRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NextLine"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Feature or database not configured",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/roleplay": {
+      "post": {
+        "operationId": "nextRoleplayLine",
+        "summary": "Role-play: the character's next line",
+        "security": [
+          {
+            "clerkSession": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RoleplayRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/NextLine"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Feature or database not configured",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/speech/stream": {
+      "get": {
+        "operationId": "openSpeechStream",
+        "summary": "Live speech scoring (WebSocket)",
+        "description": "Open as a WebSocket, one per recorded attempt. Send `SpeechStart` (JSON, with the session token), then the microphone audio as binary messages (16 kHz, 16-bit signed little-endian, mono PCM), then `{\"type\":\"stop\"}`. The server sends `SpeechServerMessage`s: `ready`, `interim`, `processing`, then one `result` or `error`, and closes. It listens at most 15 s for a word or sentence and 90 s for free speech. Full protocol: docs/SPEECH_STREAM.md.",
+        "responses": {
+          "101": {
+            "description": "Switching to the WebSocket protocol"
+          },
+          "403": {
+            "description": "A web page from another site",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "426": {
+            "description": "Not a WebSocket request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/tts": {
+      "get": {
+        "operationId": "speak",
+        "summary": "Natural-voice audio for a short text (lesson texts have pre-made clips: GET /audio)",
+        "security": [
+          {
+            "clerkSession": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "text",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "maxLength": 300
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "MP3 audio",
+            "content": {
+              "audio/mpeg": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Feature or database not configured",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/team": {
+      "get": {
+        "operationId": "getTeam",
+        "summary": "Company dashboard (workspace admins only)",
+        "security": [
+          {
+            "clerkSession": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TeamSummary"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Not signed in",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Not a workspace admin",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Feature or database not configured",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ApiError"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

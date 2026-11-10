@@ -1,0 +1,50 @@
+{
+  "error": "We only graduate you when we see real improvement. Complete these first:",
+  "reason": "exam-locked",
+  "title": "Exam not unlocked yet",
+  "message": "We only graduate you when we see real improvement. Complete these first:",
+  "mastery": {
+    "status": "active",
+    "practiceCount": 0,
+    "daysPracticed": 0,
+    "baseline": null,
+    "recentAvg": null,
+    "improvement": null,
+    "checks": [
+      {
+        "id": "sessions",
+        "label": "Complete 3 practice sessions",
+        "detail": "0/3 done",
+        "met": false,
+        "progress": 0
+      },
+      {
+        "id": "days",
+        "label": "Practice on 2 different days",
+        "detail": "0/2 days",
+        "met": false,
+        "progress": 0
+      },
+      {
+        "id": "accuracy",
+        "label": "Recent average of 70% or more",
+        "detail": "No data yet",
+        "met": false,
+        "progress": 0
+      },
+      {
+        "id": "improvement",
+        "label": "Beat your first-session score",
+        "detail": "Your first session sets your baseline",
+        "met": false,
+        "progress": 0
+      }
+    ],
+    "checksMet": 0,
+    "examUnlocked": false,
+    "needsPracticeBeforeRetake": false,
+    "examPassScore": 75,
+    "lastExam": null,
+    "testOut": false
+  }
+}

@@ -1,0 +1,113 @@
+{
+  "turns": 5,
+  "courses": [
+    {
+      "track": "accent",
+      "name": "Accent",
+      "scenarios": [
+        {
+          "id": "client-call",
+          "title": "Client call",
+          "opener": "Hi! Thanks for joining. Can you give me a quick update on where the project stands?",
+          "fits": true
+        },
+        {
+          "id": "team-meeting",
+          "title": "Team meeting",
+          "opener": "Morning, everyone. Let's start with you — what did you work on this week?",
+          "fits": true
+        },
+        {
+          "id": "job-interview",
+          "title": "Job interview",
+          "opener": "Thanks for coming in today. To start, could you tell me a little about yourself?",
+          "fits": true
+        },
+        {
+          "id": "presentation-qa",
+          "title": "Questions after a talk",
+          "opener": "Great talk, thank you. What's the biggest challenge you see with your idea?",
+          "fits": true
+        },
+        {
+          "id": "office-hours",
+          "title": "Professor's office hours",
+          "opener": "Come on in! What would you like to talk about today?",
+          "fits": false
+        },
+        {
+          "id": "coffee-chat",
+          "title": "Coffee with a neighbor",
+          "opener": "Hey, I don't think we've met — are you new around here?",
+          "fits": false
+        },
+        {
+          "id": "hotel-checkin",
+          "title": "Hotel check-in",
+          "opener": "Good evening, welcome! Do you have a reservation with us?",
+          "fits": false
+        },
+        {
+          "id": "doctor-visit",
+          "title": "Doctor's visit",
+          "opener": "Hi there, what brings you in today?",
+          "fits": false
+        }
+      ]
+    },
+    {
+      "track": "confident",
+      "name": "Clear & Confident",
+      "scenarios": [
+        {
+          "id": "investor-pitch",
+          "title": "Investor pitch",
+          "opener": "Thanks for coming in. So — what are you building, and why now?",
+          "fits": true
+        },
+        {
+          "id": "investor-tough",
+          "title": "The investor's tough question",
+          "opener": "I'll be honest: I've seen ten companies like yours this month. Why are you different?",
+          "fits": true
+        },
+        {
+          "id": "board-update",
+          "title": "Board update",
+          "opener": "Let's start with the headline. How was the quarter?",
+          "fits": true
+        },
+        {
+          "id": "say-no-client",
+          "title": "Saying no to a client",
+          "opener": "We really need this extra report by next Friday, and we'd expect it at no extra cost. Can you make that happen?",
+          "fits": true
+        },
+        {
+          "id": "bad-news-team",
+          "title": "Bad news to your team",
+          "opener": "Wait — so the launch is delayed? What happened, and what does this mean for us?",
+          "fits": true
+        },
+        {
+          "id": "price-negotiation",
+          "title": "Defending your price",
+          "opener": "Your proposal looks good, but your price is thirty percent higher than the other offer. Why should we pay more?",
+          "fits": true
+        },
+        {
+          "id": "all-hands",
+          "title": "Company all-hands",
+          "opener": "Thanks for the update. A lot of us are wondering — where do you see the company a year from now?",
+          "fits": true
+        },
+        {
+          "id": "ask-for-raise",
+          "title": "Asking for a raise",
+          "opener": "You asked for this meeting — what did you want to talk about?",
+          "fits": false
+        }
+      ]
+    }
+  ]
+}

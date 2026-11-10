@@ -1,0 +1,533 @@
+{
+  "today": "2026-09-09",
+  "name": "Sam",
+  "xp": 0,
+  "goal": {
+    "target": 50,
+    "today": 0
+  },
+  "streak": {
+    "days": 0,
+    "best": 0,
+    "practicedToday": false,
+    "message": "Complete a lesson to start a streak.",
+    "week": [
+      {
+        "day": "2026-09-03",
+        "weekday": "T",
+        "active": false,
+        "today": false
+      },
+      {
+        "day": "2026-09-04",
+        "weekday": "F",
+        "active": false,
+        "today": false
+      },
+      {
+        "day": "2026-09-05",
+        "weekday": "S",
+        "active": false,
+        "today": false
+      },
+      {
+        "day": "2026-09-06",
+        "weekday": "S",
+        "active": false,
+        "today": false
+      },
+      {
+        "day": "2026-09-07",
+        "weekday": "M",
+        "active": false,
+        "today": false
+      },
+      {
+        "day": "2026-09-08",
+        "weekday": "T",
+        "active": false,
+        "today": false
+      },
+      {
+        "day": "2026-09-09",
+        "weekday": "W",
+        "active": false,
+        "today": true
+      }
+    ]
+  },
+  "mainTrack": "accent",
+  "courses": [
+    {
+      "track": "accent",
+      "name": "Accent",
+      "emoji": "🇺🇸",
+      "graduated": 0,
+      "total": 12,
+      "current": {
+        "id": "tense-lax",
+        "track": "accent",
+        "step": 1,
+        "phaseId": "sounds",
+        "title": "Ship or Sheep?",
+        "subtitle": "Long vs. short vowels",
+        "skill": "Tense & lax vowels",
+        "intro": "American English contrasts tense vowels (sheep /i/, pool /u/) with short, relaxed ones (ship /ɪ/, pull /ʊ/). Mixing them up changes the word — it's the #1 thing that makes speech hard to understand.",
+        "tips": [
+          "/i/ as in sheep: smile slightly, keep your tongue high and tight, and hold it a little longer.",
+          "/ɪ/ as in ship: relax your face, let your jaw drop a tiny bit, keep it short.",
+          "/u/ as in pool: round your lips tightly, like blowing out a candle.",
+          "/ʊ/ as in pull: lips only slightly rounded — relaxed and short."
+        ],
+        "passScore": 70
+      },
+      "daily": {
+        "quests": [
+          {
+            "id": "practice",
+            "label": "Practice “Ship or Sheep?”",
+            "done": false,
+            "progress": 0
+          },
+          {
+            "id": "xp",
+            "label": "Earn 50 XP",
+            "done": false,
+            "progress": 0,
+            "meta": "0/50"
+          }
+        ],
+        "cta": {
+          "label": "Start today's lesson",
+          "style": "primary",
+          "href": "/level/tense-lax/practice",
+          "action": {
+            "type": "lesson",
+            "mode": "practice",
+            "levelId": "tense-lax"
+          }
+        }
+      },
+      "steps": [],
+      "path": [
+        {
+          "id": "sounds",
+          "number": 1,
+          "title": "Core Sounds",
+          "description": "Train your ear and mouth on the vowels and consonants that matter most.",
+          "color": "sky",
+          "graduated": 0,
+          "total": 4,
+          "stillWorking": [],
+          "levels": [
+            {
+              "id": "tense-lax",
+              "step": 1,
+              "title": "Ship or Sheep?",
+              "skill": "Tense & lax vowels",
+              "status": "active",
+              "examUnlocked": false,
+              "testOut": false,
+              "practiceCount": 0,
+              "focus": false,
+              "badge": "Start"
+            },
+            {
+              "id": "open-vowels",
+              "step": 2,
+              "title": "Cat, Cut, Cot",
+              "skill": "Open vowels /æ/ /ʌ/ /ɑ/",
+              "status": "locked",
+              "examUnlocked": false,
+              "testOut": false,
+              "practiceCount": 0,
+              "focus": false,
+              "badge": null
+            },
+            {
+              "id": "american-r",
+              "step": 3,
+              "title": "The American R",
+              "skill": "Rhotic R",
+              "status": "locked",
+              "examUnlocked": false,
+              "testOut": false,
+              "practiceCount": 0,
+              "focus": false,
+              "badge": null
+            },
+            {
+              "id": "th-sounds",
+              "step": 4,
+              "title": "TH Sounds",
+              "skill": "TH /θ/ & /ð/",
+              "status": "locked",
+              "examUnlocked": false,
+              "testOut": false,
+              "practiceCount": 0,
+              "focus": false,
+              "badge": null
+            }
+          ]
+        },
+        {
+          "id": "signature",
+          "number": 2,
+          "title": "American Signature",
+          "description": "The features that make you sound unmistakably American.",
+          "color": "violet",
+          "graduated": 0,
+          "total": 3,
+          "stillWorking": [],
+          "levels": [
+            {
+              "id": "flap-t",
+              "step": 5,
+              "title": "The Flap T",
+              "skill": "Flap T /ɾ/",
+              "status": "locked",
+              "examUnlocked": false,
+              "testOut": false,
+              "practiceCount": 0,
+              "focus": false,
+              "badge": null
+            },
+            {
+              "id": "endings",
+              "step": 6,
+              "title": "Endings Matter",
+              "skill": "-ED & -S endings",
+              "status": "locked",
+              "examUnlocked": false,
+              "testOut": false,
+              "practiceCount": 0,
+              "focus": false,
+              "badge": null
+            },
+            {
+              "id": "v-w-b",
+              "step": 7,
+              "title": "V, W & B",
+              "skill": "V / W / B",
+              "status": "locked",
+              "examUnlocked": false,
+              "testOut": false,
+              "practiceCount": 0,
+              "focus": false,
+              "badge": null
+            }
+          ]
+        },
+        {
+          "id": "rhythm",
+          "number": 3,
+          "title": "Rhythm & Melody",
+          "description": "Stress, beat and pitch — how Americans make sentences flow.",
+          "color": "amber",
+          "graduated": 0,
+          "total": 3,
+          "stillWorking": [],
+          "levels": [
+            {
+              "id": "word-stress",
+              "step": 8,
+              "title": "Word Stress",
+              "skill": "Word stress",
+              "status": "locked",
+              "examUnlocked": false,
+              "testOut": false,
+              "practiceCount": 0,
+              "focus": false,
+              "badge": null
+            },
+            {
+              "id": "reductions",
+              "step": 9,
+              "title": "Rhythm & Reductions",
+              "skill": "Rhythm & reductions",
+              "status": "locked",
+              "examUnlocked": false,
+              "testOut": false,
+              "practiceCount": 0,
+              "focus": false,
+              "badge": null
+            },
+            {
+              "id": "intonation",
+              "step": 10,
+              "title": "Melody",
+              "skill": "Intonation",
+              "status": "locked",
+              "examUnlocked": false,
+              "testOut": false,
+              "practiceCount": 0,
+              "focus": false,
+              "badge": null
+            }
+          ]
+        },
+        {
+          "id": "conversation",
+          "number": 4,
+          "title": "Real Conversation",
+          "description": "Put everything together in everyday American speech.",
+          "color": "emerald",
+          "graduated": 0,
+          "total": 2,
+          "stillWorking": [],
+          "levels": [
+            {
+              "id": "linking",
+              "step": 11,
+              "title": "Linking & Flow",
+              "skill": "Connected speech",
+              "status": "locked",
+              "examUnlocked": false,
+              "testOut": false,
+              "practiceCount": 0,
+              "focus": false,
+              "badge": null
+            },
+            {
+              "id": "conversation",
+              "step": 12,
+              "title": "Real Conversations",
+              "skill": "Everyday conversation",
+              "status": "locked",
+              "examUnlocked": false,
+              "testOut": false,
+              "practiceCount": 0,
+              "focus": false,
+              "badge": null
+            }
+          ]
+        }
+      ],
+      "personalOrder": false
+    },
+    {
+      "track": "confident",
+      "name": "Clear & Confident",
+      "emoji": "🎯",
+      "graduated": 0,
+      "total": 10,
+      "current": {
+        "id": "cc-point",
+        "track": "confident",
+        "step": 1,
+        "phaseId": "cc-clarity",
+        "title": "Point First",
+        "subtitle": "Bottom line up front",
+        "skill": "Leading with the answer",
+        "intro": "Busy people decide in the first ten seconds whether to keep listening. Say your answer, decision or ask first — then the reasons. “We should launch in March, for two reasons…” beats a long build-up.",
+        "tips": [
+          "Start with the answer: “Yes.” “No.” “We should…” “The short answer is…”",
+          "Then give one to three reasons — not the whole story.",
+          "If they want more detail, they'll ask.",
+          "End by repeating the point in a few words."
+        ],
+        "passScore": 72
+      },
+      "daily": {
+        "quests": [
+          {
+            "id": "practice",
+            "label": "Practice “Point First”",
+            "done": false,
+            "progress": 0
+          },
+          {
+            "id": "xp",
+            "label": "Earn 50 XP",
+            "done": false,
+            "progress": 0,
+            "meta": "0/50"
+          }
+        ],
+        "cta": {
+          "label": "Start today's lesson",
+          "style": "primary",
+          "href": "/level/cc-point/practice",
+          "action": {
+            "type": "lesson",
+            "mode": "practice",
+            "levelId": "cc-point"
+          }
+        }
+      },
+      "steps": [
+        {
+          "href": "/speaking-check",
+          "title": "Speaking check (4 min)",
+          "body": "Two questions, a short script and one reframe. We measure your starting point in all seven areas.",
+          "tone": "violet",
+          "action": {
+            "type": "checkup",
+            "kind": "speaking"
+          }
+        }
+      ],
+      "path": [
+        {
+          "id": "cc-clarity",
+          "number": 1,
+          "title": "Say it clearly",
+          "description": "Lead with the point, cut the clutter, drop the softeners and the ums.",
+          "color": "sky",
+          "graduated": 0,
+          "total": 4,
+          "stillWorking": [],
+          "levels": [
+            {
+              "id": "cc-point",
+              "step": 1,
+              "title": "Point First",
+              "skill": "Leading with the answer",
+              "status": "active",
+              "examUnlocked": false,
+              "testOut": false,
+              "practiceCount": 0,
+              "focus": false,
+              "badge": "Start"
+            },
+            {
+              "id": "cc-concise",
+              "step": 2,
+              "title": "Cut the Clutter",
+              "skill": "Being concise",
+              "status": "locked",
+              "examUnlocked": false,
+              "testOut": false,
+              "practiceCount": 0,
+              "focus": false,
+              "badge": null
+            },
+            {
+              "id": "cc-hedges",
+              "step": 3,
+              "title": "Confident Words",
+              "skill": "Confident wording",
+              "status": "locked",
+              "examUnlocked": false,
+              "testOut": false,
+              "practiceCount": 0,
+              "focus": false,
+              "badge": null
+            },
+            {
+              "id": "cc-fillers",
+              "step": 4,
+              "title": "Lose the Ums",
+              "skill": "Fewer filler words",
+              "status": "locked",
+              "examUnlocked": false,
+              "testOut": false,
+              "practiceCount": 0,
+              "focus": false,
+              "badge": null
+            }
+          ]
+        },
+        {
+          "id": "cc-voice",
+          "number": 2,
+          "title": "Sound like you mean it",
+          "description": "Steady pace, strong endings and a voice people want to follow.",
+          "color": "violet",
+          "graduated": 0,
+          "total": 3,
+          "stillWorking": [],
+          "levels": [
+            {
+              "id": "cc-pace",
+              "step": 5,
+              "title": "Pace & Pause",
+              "skill": "Pace and pauses",
+              "status": "locked",
+              "examUnlocked": false,
+              "testOut": false,
+              "practiceCount": 0,
+              "focus": false,
+              "badge": null
+            },
+            {
+              "id": "cc-endings",
+              "step": 6,
+              "title": "Strong Endings",
+              "skill": "Strong endings",
+              "status": "locked",
+              "examUnlocked": false,
+              "testOut": false,
+              "practiceCount": 0,
+              "focus": false,
+              "badge": null
+            },
+            {
+              "id": "cc-variety",
+              "step": 7,
+              "title": "Vocal Variety",
+              "skill": "Vocal variety",
+              "status": "locked",
+              "examUnlocked": false,
+              "testOut": false,
+              "practiceCount": 0,
+              "focus": false,
+              "badge": null
+            }
+          ]
+        },
+        {
+          "id": "cc-moments",
+          "number": 3,
+          "title": "Leadership moments",
+          "description": "Pitches, tough questions, updates and hard news.",
+          "color": "amber",
+          "graduated": 0,
+          "total": 3,
+          "stillWorking": [],
+          "levels": [
+            {
+              "id": "cc-pitch",
+              "step": 8,
+              "title": "Pitch It",
+              "skill": "Short pitches",
+              "status": "locked",
+              "examUnlocked": false,
+              "testOut": false,
+              "practiceCount": 0,
+              "focus": false,
+              "badge": null
+            },
+            {
+              "id": "cc-tough",
+              "step": 9,
+              "title": "Tough Questions",
+              "skill": "Hard questions",
+              "status": "locked",
+              "examUnlocked": false,
+              "testOut": false,
+              "practiceCount": 0,
+              "focus": false,
+              "badge": null
+            },
+            {
+              "id": "cc-lead",
+              "step": 10,
+              "title": "Lead the Room",
+              "skill": "Leading conversations",
+              "status": "locked",
+              "examUnlocked": false,
+              "testOut": false,
+              "practiceCount": 0,
+              "focus": false,
+              "badge": null
+            }
+          ]
+        }
+      ],
+      "personalOrder": false
+    }
+  ],
+  "suggestCheckup": true,
+  "speakingMeasured": false
+}

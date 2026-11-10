@@ -1,0 +1,121 @@
+{
+  "mode": "checkup",
+  "title": "Your speaking check",
+  "level": null,
+  "record": {
+    "mode": "checkup",
+    "levelId": null,
+    "kind": "speaking"
+  },
+  "adaptive": false,
+  "retryPenalty": 10,
+  "minutes": 4,
+  "items": [
+    {
+      "key": "dx-speaking-all-10-0",
+      "ex": {
+        "kind": "reframe",
+        "weak": "Sorry, I just wanted to quickly ask if the report might be ready soon?",
+        "model": "When will the report be ready?",
+        "id": "dx-speaking-all-10"
+      },
+      "section": "Say it with confidence",
+      "role": "check",
+      "speech": {
+        "kind": "speaking",
+        "exercise": "reframe",
+        "focus": null,
+        "weak": "Sorry, I just wanted to quickly ask if the report might be ready soon?",
+        "model": "When will the report be ready?"
+      },
+      "attempts": {
+        "max": 1,
+        "showModel": false,
+        "autoPlay": null
+      },
+      "label": {
+        "kind": "section",
+        "text": "Say it with confidence"
+      }
+    },
+    {
+      "key": "dx-speaking-all-8-1",
+      "ex": {
+        "kind": "deliver",
+        "text": "The problem is clear. Our customers wait too long. We're going to fix that this month.",
+        "id": "dx-speaking-all-8"
+      },
+      "section": "Read it with authority",
+      "role": "check",
+      "speech": {
+        "kind": "speaking",
+        "exercise": "deliver",
+        "focus": null,
+        "script": "The problem is clear. Our customers wait too long. We're going to fix that this month."
+      },
+      "attempts": {
+        "max": 1,
+        "showModel": false,
+        "autoPlay": null
+      },
+      "label": {
+        "kind": "section",
+        "text": "Read it with authority"
+      }
+    },
+    {
+      "key": "dx-speaking-all-3-2",
+      "ex": {
+        "kind": "answer",
+        "prompt": "What's one change your company should make, and why?",
+        "seconds": 40,
+        "id": "dx-speaking-all-3"
+      },
+      "section": "Answer the question",
+      "role": "check",
+      "speech": {
+        "kind": "speaking",
+        "exercise": "answer",
+        "focus": null,
+        "prompt": "What's one change your company should make, and why?",
+        "limit": 40
+      },
+      "attempts": {
+        "max": 1,
+        "showModel": false,
+        "autoPlay": null
+      },
+      "label": {
+        "kind": "section",
+        "text": "Answer the question"
+      }
+    },
+    {
+      "key": "dx-speaking-all-0-3",
+      "ex": {
+        "kind": "answer",
+        "prompt": "Tell me what you do and why it matters.",
+        "seconds": 40,
+        "id": "dx-speaking-all-0"
+      },
+      "section": "Answer the question",
+      "role": "check",
+      "speech": {
+        "kind": "speaking",
+        "exercise": "answer",
+        "focus": null,
+        "prompt": "Tell me what you do and why it matters.",
+        "limit": 40
+      },
+      "attempts": {
+        "max": 1,
+        "showModel": false,
+        "autoPlay": null
+      },
+      "label": {
+        "kind": "section",
+        "text": "Answer the question"
+      }
+    }
+  ]
+}

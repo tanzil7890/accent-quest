@@ -1,89 +1,112 @@
-import { z } from "zod";
-import {
-  API_VERSION,
-  CoachRequestSchema,
-  InterviewRequestSchema,
-  OnboardingSchema,
-  ProfilePatchSchema,
-  RecordSessionSchema,
-  RoleplayRequestSchema,
-  SPEECH_MAX_SECONDS,
-  SPEECH_SAMPLE_RATE,
-  SpeechClientMessageSchema,
-  SpeechStartSchema,
-  SpeechTaskSchema,
-} from "@accent-quest/core/contract";
+import { API_VERSION, MAX_TTS_CHARS, SPEECH_MAX_SECONDS, SPEECH_SAMPLE_RATE } from "@accent-quest/core/contract";
+import schemas from "./generated/api-schemas.json";
 
 /*
- * OpenAPI 3.1 description of the API, generated from the same schemas the server validates
- * with, so it can't drift. Served at GET /v1/openapi.json; Apple's swift-openapi-generator
- * turns it into a typed Swift client for the iPhone app.
+ * OpenAPI 3.1 description of the API (GET /v1/openapi.json), for generating the iPhone
+ * app's Swift client (Apple's swift-openapi-generator).
  *
- * Request bodies are complete. Large responses (the learner's full state, a score) are
- * described by their top-level fields for now; their full schemas come with the iPhone app
- * work, when the backend also starts returning ready-made lesson and progress views.
+ * Every schema comes from src/generated/api-schemas.json, built by `npm run schemas` from
+ * the same TypeScript types and zod schemas the server uses, so it can't drift (`npm test`
+ * fails if the file is stale; `npm run smoke` checks real responses against it).
  *
- * Live speech scoring is a WebSocket, which OpenAPI can't describe as a conversation: the
- * path documents the handshake, and the messages are under components.schemas (Speech*).
+ * Live speech scoring is a WebSocket, which OpenAPI can't describe as a conversation: its
+ * path documents the handshake, and its messages are SpeechClientMessage / SpeechServerMessage.
+ *
+ * Published for Swift: swift-openapi-generator skips `anyOf: [X, {type: "null"}]`, so
+ * nullable values are rewritten into forms it supports (see swiftNullables). The exact
+ * schemas stay in api-schemas.json, which the tests check real responses against.
  */
 
 type Json = Record<string, unknown>;
 
-const schemaOf = (s: z.ZodType): Json => z.toJSONSchema(s, { io: "input", unrepresentable: "any" }) as Json;
+const isNull = (m: unknown) => !!m && typeof m === "object" && (m as Json).type === "null" && Object.keys(m as Json).length === 1;
 
-const ERROR: Json = { type: "object", properties: { error: { type: "string" } }, required: ["error"] };
-const FREE_OBJECT = (description: string): Json => ({ type: "object", description, additionalProperties: true });
-const APP_STATE = FREE_OBJECT(
-  "The learner's full state (AppState in @accent-quest/core/types): profile, xp, streak, levels, sounds, checks, focus, events, content.",
-);
+/** Named schemas that are themselves `X | null` (CheckupDue): published as X, nullable where used. */
+const nullableNames = new Set<string>();
 
-/** What the server sends on the speech stream. Scores are outlined (see SpeechScore and SpokenAnswer in @accent-quest/core). */
-const SPEECH_SERVER_MESSAGE: Json = {
-  oneOf: [
-    { type: "object", properties: { type: { const: "ready" } }, required: ["type"] },
-    { type: "object", properties: { type: { const: "interim" }, text: { type: "string" } }, required: ["type", "text"] },
-    { type: "object", properties: { type: { const: "processing" } }, required: ["type"] },
-    {
-      type: "object",
-      description: "Accent items: the score, word marks and sound issues (SpeechScore).",
-      properties: {
-        type: { const: "result" },
-        kind: { enum: ["word", "phrase", "intonation", "talk"] },
-        score: FREE_OBJECT("SpeechScore"),
-        transcript: { type: "string" },
-      },
-      required: ["type", "kind", "score", "transcript"],
-    },
-    {
-      type: "object",
-      description: "Clear & Confident: area scores, transcript, structure labels and speaking measures (SpokenAnswer).",
-      properties: { type: { const: "result" }, kind: { const: "speaking" }, answer: FREE_OBJECT("SpokenAnswer") },
-      required: ["type", "kind", "answer"],
-    },
-    {
-      type: "object",
-      properties: {
-        type: { const: "error" },
-        error: { enum: ["bad-request", "unauthorized", "too-many", "not-configured", "no-speech", "timeout", "unavailable"] },
-        message: { type: "string" },
-      },
-      required: ["type", "error", "message"],
-    },
-  ],
-};
+/**
+ * `X | null` written as anyOf → a form Swift's generator understands:
+ *  - plain values: `type: [X, "null"]` (exact),
+ *  - references (objects, enums): the reference alone, and the property becomes optional
+ *    (Swift decodes JSON null as nil); the description says it may be null.
+ */
+function swiftNullables(node: unknown): unknown {
+  if (Array.isArray(node)) return node.map(swiftNullables);
+  if (!node || typeof node !== "object") return node;
+  const out: Json = {};
+  for (const [k, v] of Object.entries(node as Json)) out[k] = swiftNullables(v);
+  const props = out.properties as Record<string, Json> | undefined;
+  if (props) {
+    const nullable: string[] = [];
+    for (const [name, prop] of Object.entries(props)) {
+      const target = typeof prop.$ref === "string" ? prop.$ref.split("/").pop()! : null;
+      if (target && nullableNames.has(target)) {
+        props[name] = { ...prop, description: `${(prop.description as string | undefined) ?? ""}${prop.description ? " " : ""}May be null.` };
+        nullable.push(name);
+        continue;
+      }
+      const members = (prop.anyOf ?? prop.oneOf) as Json[] | undefined;
+      if (!members?.some(isNull)) continue;
+      const rest = members.filter((m) => !isNull(m));
+      const { anyOf: _a, oneOf: _o, ...meta } = prop;
+      void _a;
+      void _o;
+      if (rest.length === 1 && typeof rest[0].type === "string" && !rest[0].$ref) {
+        props[name] = { ...meta, ...rest[0], type: [rest[0].type, "null"] };
+      } else {
+        const note = `${(meta.description as string | undefined) ?? ""}${meta.description ? " " : ""}May be null.`;
+        props[name] = rest.length === 1 ? { ...meta, ...rest[0], description: note } : { ...meta, anyOf: rest, description: note };
+        nullable.push(name);
+      }
+    }
+    if (nullable.length && Array.isArray(out.required)) out.required = (out.required as string[]).filter((r) => !nullable.includes(r));
+  }
+  return out;
+}
 
+function publishSchemas(all: Record<string, Json>): Json {
+  const roots: Record<string, Json> = {};
+  for (const [name, schema] of Object.entries(all)) {
+    const members = (schema.anyOf ?? schema.oneOf) as Json[] | undefined;
+    const rest = members?.filter((m) => !isNull(m));
+    if (members && rest && rest.length === 1 && rest.length < members.length) {
+      const { anyOf: _a, oneOf: _o, ...meta } = schema;
+      void _a;
+      void _o;
+      roots[name] = { ...meta, ...rest[0] };
+      nullableNames.add(name);
+    } else roots[name] = schema;
+  }
+  return swiftNullables(roots) as Json;
+}
+
+const published = publishSchemas(schemas as Record<string, Json>);
+
+const ref = (name: keyof typeof schemas) => ({ $ref: `#/components/schemas/${name}` });
 const json = (schema: Json, description = "OK") => ({ description, content: { "application/json": { schema } } });
-const body = (schema: Json) => ({ required: true, content: { "application/json": { schema } } });
+const body = (name: keyof typeof schemas) => ({ required: true, content: { "application/json": { schema: ref(name) } } });
+
+const ERROR = ref("ApiError");
 const errors = {
   "400": json(ERROR, "Invalid request"),
   "401": json(ERROR, "Not signed in"),
   "429": json(ERROR, "Too many requests"),
   "503": json(ERROR, "Feature or database not configured"),
 };
+const needsProfile = { "409": json(ERROR, "Onboarding isn't finished") };
 
 export function openapiDocument(): Json {
   const signedIn = [{ clerkSession: [] }];
-  const op = (summary: string, extra: Json): Json => ({ summary, security: signedIn, responses: { ...errors }, ...extra });
+  // operationId: the method name in generated clients (Swift: `client.buildLesson(…)`).
+  const op = (operationId: string, summary: string, ok: Json, extra: Json = {}, more: Json = {}): Json => ({
+    operationId,
+    summary,
+    security: signedIn,
+    ...extra,
+    responses: { ...errors, ...more, "200": ok },
+  });
+  const pub = (operationId: string, summary: string, ok: Json): Json => ({ operationId, summary, responses: { "200": ok } });
+
   return {
     openapi: "3.1.0",
     info: {
@@ -91,73 +114,76 @@ export function openapiDocument(): Json {
       version: API_VERSION,
       description:
         "One backend for the website and the iPhone app. Send the learner's Clerk session token as `Authorization: Bearer <token>`. " +
-        "Optional header `x-timezone` (IANA name) makes streaks follow the learner's midnight. Recordings and transcripts are never stored.",
+        "Optional header `x-timezone` (IANA name) makes streaks and \"today\" follow the learner's midnight. " +
+        "Lessons and screens are built on the server, so a client only displays them. Recordings and transcripts are never stored.",
     },
     servers: [{ url: `/${API_VERSION}` }],
     components: {
       securitySchemes: { clerkSession: { type: "http", scheme: "bearer", bearerFormat: "Clerk session JWT" } },
-      schemas: {
-        SpeechTask: schemaOf(SpeechTaskSchema),
-        SpeechStart: schemaOf(SpeechStartSchema),
-        SpeechClientMessage: schemaOf(SpeechClientMessageSchema),
-        SpeechServerMessage: SPEECH_SERVER_MESSAGE,
-      },
+      schemas: published,
     },
     paths: {
-      "/health": { get: { summary: "Health check (no sign-in)", responses: { "200": json({ type: "object" }) } } },
-      "/features": {
-        get: op("Which AI features are switched on", {
-          responses: {
-            ...errors,
-            "200": json({
-              type: "object",
-              properties: { voice: { type: "boolean" }, scoring: { type: "boolean" }, coach: { type: "boolean" } },
-              required: ["voice", "scoring", "coach"],
-            }),
-          },
-        }),
+      "/health": { get: pub("health", "Health check (no sign-in)", json(ref("Health"))) },
+      "/options": { get: pub("getOptions", "Onboarding and settings choices (no sign-in)", json(ref("Options"))) },
+      "/audio": {
+        get: pub("getAudioClips", "Pre-generated model voice clips: text → clip URL (no sign-in). Other text: GET /tts.", json(ref("AudioClips"))),
       },
+      "/features": { get: op("getFeatures", "Which AI features are switched on", json(ref("Features"))) },
+
       "/me": {
-        get: op("The learner's full state (created on first visit)", { responses: { ...errors, "200": json(APP_STATE) } }),
-        patch: op("Update profile and settings", { requestBody: body(schemaOf(ProfilePatchSchema)), responses: { ...errors, "200": json(APP_STATE) } }),
+        get: op("getMe", "The learner's full state (created on first visit)", json(ref("AppState"))),
+        patch: op("updateMe", "Update profile and settings", json(ref("AppState")), { requestBody: body("ProfilePatch") }),
       },
-      "/me/onboarding": {
-        post: op("Finish onboarding", { requestBody: body(schemaOf(OnboardingSchema)), responses: { ...errors, "200": json(APP_STATE) } }),
+      "/me/onboarding": { post: op("completeOnboarding", "Finish onboarding", json(ref("AppState")), { requestBody: body("OnboardingRequest") }) },
+      "/me/progress": { delete: op("resetProgress", "Erase all progress (keeps the profile)", json(ref("AppState"))) },
+
+      "/home": { get: op("getHome", "Home screen: courses, level path, daily quests, streak, suggestions", json(ref("HomeView")), {}, needsProfile) },
+      "/levels/{id}": {
+        get: op(
+          "getLevel",
+          "One level: what it teaches, mastery checklist, sessions",
+          json(ref("LevelView")),
+          { parameters: [{ name: "id", in: "path", required: true, schema: { type: "string" } }] },
+          { ...needsProfile, "404": json(ERROR, "No such level") },
+        ),
       },
-      "/me/progress": { delete: op("Erase all progress (keeps the profile)", { responses: { ...errors, "200": json(APP_STATE) } }) },
+      "/progress": { get: op("getProgress", "Progress screen: stats, courses, skills, scores, activity, badges", json(ref("ProgressView")), {}, needsProfile) },
+      "/plan": { get: op("getPlan", "Accent plan: focus sounds, every sound area, course order, plan changes", json(ref("PlanView")), {}, needsProfile) },
+      "/report/weekly": { get: op("getWeeklyReport", "The weekly report", json(ref("WeeklyReport")), {}, needsProfile) },
+      "/roleplays": { get: op("getRoleplays", "Role-plays for each course, best fit first", json(ref("RoleplayList")), {}, needsProfile) },
+
+      "/lessons": {
+        post: op(
+          "buildLesson",
+          "Build a lesson. Play its items, score spoken ones on /speech/stream, then POST /sessions with `record` and the results.",
+          json(ref("Lesson")),
+          { requestBody: body("LessonRequest") },
+          { "409": json(ref("LessonBlocked"), "The lesson can't start (locked level, exam not unlocked yet…) or onboarding isn't finished") },
+        ),
+      },
+      "/lessons/adapt": {
+        post: op("adaptLesson", "Check-ups: the next items, chosen from the answers so far", json(ref("AdaptedItems")), { requestBody: body("LessonAdapt") }, needsProfile),
+      },
       "/sessions": {
-        post: op("Save a finished session; the server computes score, XP, streak, graduation and plan changes", {
-          requestBody: body(schemaOf(RecordSessionSchema)),
-          responses: {
-            ...errors,
-            "200": json({
-              type: "object",
-              properties: { state: APP_STATE, outcome: FREE_OBJECT("SessionOutcome: record, xpGained, streak, graduated, events") },
-              required: ["state", "outcome"],
-            }),
-          },
-        }),
+        post: op(
+          "saveSession",
+          "Save a finished lesson; the server computes score, XP, streak, graduation and plan changes",
+          json(ref("SessionSaved")),
+          { requestBody: body("RecordSession") },
+        ),
       },
+
       "/coach": {
-        post: op("AI coach notes for a finished accent session", {
-          requestBody: body(schemaOf(CoachRequestSchema)),
-          responses: { ...errors, "200": json(FREE_OBJECT("CoachNotes: summary, focus, drills")), "502": json(ERROR, "Coach unavailable") },
+        post: op("getCoachNotes", "AI coach notes for a finished accent session", json(ref("CoachNotes")), { requestBody: body("CoachRequest") }, {
+          "502": json(ERROR, "Coach unavailable"),
         }),
       },
-      "/interview": {
-        post: op("Check-up interviewer: the next question", {
-          requestBody: body(schemaOf(InterviewRequestSchema)),
-          responses: { ...errors, "200": json({ type: "object", properties: { question: { type: "string" } }, required: ["question"] }) },
-        }),
-      },
-      "/roleplay": {
-        post: op("Role-play: the character's next line", {
-          requestBody: body(schemaOf(RoleplayRequestSchema)),
-          responses: { ...errors, "200": json({ type: "object", properties: { question: { type: "string" } }, required: ["question"] }) },
-        }),
-      },
+      "/interview": { post: op("nextInterviewQuestion", "Check-up interviewer: the next question", json(ref("NextLine")), { requestBody: body("InterviewRequest") }) },
+      "/roleplay": { post: op("nextRoleplayLine", "Role-play: the character's next line", json(ref("NextLine")), { requestBody: body("RoleplayRequest") }) },
+
       "/speech/stream": {
         get: {
+          operationId: "openSpeechStream",
           summary: "Live speech scoring (WebSocket)",
           description:
             "Open as a WebSocket, one per recorded attempt. Send `SpeechStart` (JSON, with the session token), then the microphone audio as binary " +
@@ -173,15 +199,16 @@ export function openapiDocument(): Json {
         },
       },
       "/tts": {
-        get: op("Natural-voice audio for a short text", {
-          parameters: [{ name: "text", in: "query", required: true, schema: { type: "string", maxLength: 300 } }],
+        get: {
+          operationId: "speak",
+          summary: "Natural-voice audio for a short text (lesson texts have pre-made clips: GET /audio)",
+          security: signedIn,
+          parameters: [{ name: "text", in: "query", required: true, schema: { type: "string", maxLength: MAX_TTS_CHARS } }],
           responses: { ...errors, "200": { description: "MP3 audio", content: { "audio/mpeg": { schema: { type: "string", format: "binary" } } } } },
-        }),
+        },
       },
       "/team": {
-        get: op("Company dashboard (workspace admins only)", {
-          responses: { ...errors, "200": json(FREE_OBJECT("TeamSummary")), "403": json(ERROR, "Not a workspace admin") },
-        }),
+        get: op("getTeam", "Company dashboard (workspace admins only)", json(ref("TeamSummary")), {}, { "403": json(ERROR, "Not a workspace admin") }),
       },
     },
   };

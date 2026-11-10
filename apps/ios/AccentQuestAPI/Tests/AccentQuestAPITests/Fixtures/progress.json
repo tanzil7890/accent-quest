@@ -1,0 +1,812 @@
+{
+  "streak": 8,
+  "xp": 780,
+  "graduated": 0,
+  "totalLevels": 22,
+  "sessions": 7,
+  "courses": [
+    {
+      "track": "accent",
+      "name": "Accent",
+      "graduated": 0,
+      "total": 12,
+      "next": {
+        "id": "tense-lax",
+        "title": "Ship or Sheep?"
+      },
+      "improvement": {
+        "first": 85,
+        "last": 88,
+        "change": 3
+      },
+      "skills": [
+        {
+          "levelId": "tense-lax",
+          "skill": "Tense & lax vowels",
+          "avg": 92,
+          "trend": 8,
+          "samples": 30
+        },
+        {
+          "levelId": "open-vowels",
+          "skill": "Open vowels /æ/ /ʌ/ /ɑ/",
+          "avg": 82,
+          "trend": null,
+          "samples": 1
+        },
+        {
+          "levelId": "american-r",
+          "skill": "Rhotic R",
+          "avg": 82,
+          "trend": null,
+          "samples": 1
+        },
+        {
+          "levelId": "th-sounds",
+          "skill": "TH /θ/ & /ð/",
+          "avg": 79,
+          "trend": 17,
+          "samples": 9
+        },
+        {
+          "levelId": "endings",
+          "skill": "-ED & -S endings",
+          "avg": 82,
+          "trend": null,
+          "samples": 1
+        },
+        {
+          "levelId": "v-w-b",
+          "skill": "V / W / B",
+          "avg": 82,
+          "trend": null,
+          "samples": 1
+        },
+        {
+          "levelId": "word-stress",
+          "skill": "Word stress",
+          "avg": 82,
+          "trend": 14,
+          "samples": 10
+        },
+        {
+          "levelId": "intonation",
+          "skill": "Intonation",
+          "avg": 80,
+          "trend": 16,
+          "samples": 6
+        }
+      ]
+    },
+    {
+      "track": "confident",
+      "name": "Clear & Confident",
+      "graduated": 0,
+      "total": 10,
+      "next": {
+        "id": "cc-point",
+        "title": "Point First"
+      },
+      "improvement": null,
+      "skills": [
+        {
+          "levelId": "cc-point",
+          "skill": "Leading with the answer",
+          "avg": 78,
+          "trend": 0,
+          "samples": 6
+        }
+      ]
+    }
+  ],
+  "scores": [
+    {
+      "id": "p2",
+      "at": "2026-09-02T10:00:00.000Z",
+      "day": "2026-09-02",
+      "mode": "practice",
+      "levelId": "tense-lax",
+      "score": 79,
+      "xp": 82,
+      "items": 9
+    },
+    {
+      "id": "p3",
+      "at": "2026-09-03T10:00:00.000Z",
+      "day": "2026-09-03",
+      "mode": "practice",
+      "levelId": "tense-lax",
+      "score": 82,
+      "xp": 82,
+      "items": 9
+    },
+    {
+      "id": "p4",
+      "at": "2026-09-04T10:00:00.000Z",
+      "day": "2026-09-04",
+      "mode": "practice",
+      "levelId": "tense-lax",
+      "score": 85,
+      "xp": 86,
+      "items": 9
+    },
+    {
+      "id": "p5",
+      "at": "2026-09-05T10:00:00.000Z",
+      "day": "2026-09-05",
+      "mode": "practice",
+      "levelId": "tense-lax",
+      "score": 88,
+      "xp": 91,
+      "items": 9
+    },
+    {
+      "id": "p6",
+      "at": "2026-09-06T10:00:00.000Z",
+      "day": "2026-09-06",
+      "mode": "practice",
+      "levelId": "tense-lax",
+      "score": 91,
+      "xp": 91,
+      "items": 9
+    },
+    {
+      "id": "p7",
+      "at": "2026-09-07T10:00:00.000Z",
+      "day": "2026-09-07",
+      "mode": "practice",
+      "levelId": "tense-lax",
+      "score": 93,
+      "xp": 95,
+      "items": 9
+    },
+    {
+      "id": "cc1",
+      "at": "2026-09-07T10:00:00.000Z",
+      "day": "2026-09-07",
+      "mode": "practice",
+      "levelId": "cc-point",
+      "score": 78,
+      "xp": 58,
+      "items": 6
+    }
+  ],
+  "heatmap": {
+    "goal": 50,
+    "activeDays": 8,
+    "days": [
+      {
+        "day": "2026-06-14",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-06-15",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-06-16",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-06-17",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-06-18",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-06-19",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-06-20",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-06-21",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-06-22",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-06-23",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-06-24",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-06-25",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-06-26",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-06-27",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-06-28",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-06-29",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-06-30",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-07-01",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-07-02",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-07-03",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-07-04",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-07-05",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-07-06",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-07-07",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-07-08",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-07-09",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-07-10",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-07-11",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-07-12",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-07-13",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-07-14",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-07-15",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-07-16",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-07-17",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-07-18",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-07-19",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-07-20",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-07-21",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-07-22",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-07-23",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-07-24",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-07-25",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-07-26",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-07-27",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-07-28",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-07-29",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-07-30",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-07-31",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-08-01",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-08-02",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-08-03",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-08-04",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-08-05",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-08-06",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-08-07",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-08-08",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-08-09",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-08-10",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-08-11",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-08-12",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-08-13",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-08-14",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-08-15",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-08-16",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-08-17",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-08-18",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-08-19",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-08-20",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-08-21",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-08-22",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-08-23",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-08-24",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-08-25",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-08-26",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-08-27",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-08-28",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-08-29",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-08-30",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-08-31",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-09-01",
+        "xp": 107,
+        "level": 3,
+        "future": false
+      },
+      {
+        "day": "2026-09-02",
+        "xp": 82,
+        "level": 3,
+        "future": false
+      },
+      {
+        "day": "2026-09-03",
+        "xp": 82,
+        "level": 3,
+        "future": false
+      },
+      {
+        "day": "2026-09-04",
+        "xp": 86,
+        "level": 3,
+        "future": false
+      },
+      {
+        "day": "2026-09-05",
+        "xp": 91,
+        "level": 3,
+        "future": false
+      },
+      {
+        "day": "2026-09-06",
+        "xp": 91,
+        "level": 3,
+        "future": false
+      },
+      {
+        "day": "2026-09-07",
+        "xp": 153,
+        "level": 3,
+        "future": false
+      },
+      {
+        "day": "2026-09-08",
+        "xp": 88,
+        "level": 3,
+        "future": false
+      },
+      {
+        "day": "2026-09-09",
+        "xp": 0,
+        "level": 0,
+        "future": false
+      },
+      {
+        "day": "2026-09-10",
+        "xp": 0,
+        "level": 0,
+        "future": true
+      },
+      {
+        "day": "2026-09-11",
+        "xp": 0,
+        "level": 0,
+        "future": true
+      },
+      {
+        "day": "2026-09-12",
+        "xp": 0,
+        "level": 0,
+        "future": true
+      }
+    ]
+  },
+  "badges": [
+    {
+      "id": "first-words",
+      "name": "First words",
+      "desc": "Finish your first session",
+      "got": true
+    },
+    {
+      "id": "on-fire",
+      "name": "On fire",
+      "desc": "3-day streak",
+      "got": true
+    },
+    {
+      "id": "week-warrior",
+      "name": "Week warrior",
+      "desc": "7-day streak",
+      "got": true
+    },
+    {
+      "id": "unstoppable",
+      "name": "Unstoppable",
+      "desc": "30-day streak",
+      "got": false
+    },
+    {
+      "id": "sharpshooter",
+      "name": "Sharpshooter",
+      "desc": "Score 95%+ in a session",
+      "got": false
+    },
+    {
+      "id": "graduate",
+      "name": "Graduate",
+      "desc": "Graduate your first level",
+      "got": false
+    },
+    {
+      "id": "xp-1000",
+      "name": "XP 1,000",
+      "desc": "Earn 1,000 XP",
+      "got": false
+    },
+    {
+      "id": "phase-sounds",
+      "name": "Core Sounds",
+      "desc": "Accent: complete phase 1",
+      "got": false
+    },
+    {
+      "id": "phase-signature",
+      "name": "American Signature",
+      "desc": "Accent: complete phase 2",
+      "got": false
+    },
+    {
+      "id": "phase-rhythm",
+      "name": "Rhythm & Melody",
+      "desc": "Accent: complete phase 3",
+      "got": false
+    },
+    {
+      "id": "phase-conversation",
+      "name": "Real Conversation",
+      "desc": "Accent: complete phase 4",
+      "got": false
+    },
+    {
+      "id": "phase-cc-clarity",
+      "name": "Say it clearly",
+      "desc": "Clear & Confident: complete phase 1",
+      "got": false
+    },
+    {
+      "id": "phase-cc-voice",
+      "name": "Sound like you mean it",
+      "desc": "Clear & Confident: complete phase 2",
+      "got": false
+    },
+    {
+      "id": "phase-cc-moments",
+      "name": "Leadership moments",
+      "desc": "Clear & Confident: complete phase 3",
+      "got": false
+    }
+  ]
+}

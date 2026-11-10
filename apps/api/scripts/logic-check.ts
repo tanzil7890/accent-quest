@@ -53,6 +53,18 @@ import { speechTaskFor } from "@accent-quest/core/speech-task";
 import { SpeechSession, type SpeechDeps } from "../src/speech/session";
 import type { RecognitionOutcome, RecognizeOptions } from "../src/speech/azure";
 import { wavFile } from "../src/speech/wav";
+import { readFileSync } from "node:fs";
+import { adaptLesson, buildLesson, type Lesson } from "@accent-quest/core/lessons";
+import { actionFor, homeView, levelView, options, planView, progressView, roleplayList } from "@accent-quest/core/views";
+import { currentLevel as currentLevelOf } from "@accent-quest/core/mastery";
+import { CONFIDENT_LEVELS as CC_LEVELS } from "@accent-quest/core/confident";
+import { buildWeeklyReport as weeklyReportOf } from "@accent-quest/core/report";
+import { LessonRequestSchema, type LessonRequest } from "@accent-quest/core/contract";
+import { schemaErrors } from "./schema-check";
+import { buildSchemas, SCHEMAS_FILE } from "./build-schemas";
+import { at, day, lessonOf, resultsFor, sampleLearners } from "./sample-learner";
+import { SWIFT_OPENAPI, swiftOpenapiText } from "./export-swift";
+import { openapiDocument } from "../src/openapi";
 
 let fails = 0;
 const ok = (cond: boolean, msg: string, extra?: unknown) => {
@@ -651,7 +663,7 @@ function ruleState(opts: { scores: number[]; method?: "standard" | "shadow" | "e
   const sameDay = { ...base, trouble: [{ word: "think", target: "th-sounds", at: iso(now - 3600_000) }] };
   ok(!buildLevelSession(lvl, "practice", sameDay, now).some((i) => i.returning), "…but not the same day it was missed");
   const booster = buildBoosterSession(withMethod("ear"), "th-sounds");
-  ok(booster.length === 6 && booster.every((i) => { const r = resolveExercise(i.ex.id); return r?.target === "th-sounds" || r?.levelId === "th-sounds"; }) && booster.filter((i) => i.ex.kind === "listen").length >= 2, "booster: 6 items for the one area, built around the method", booster.map((i) => i.ex.kind));
+  ok(booster.length === 6 && booster.every((i) => { const r = resolveExercise(i.ex.id); return r?.target === "th-sounds" || r?.levelId === "th-sounds"; }) && booster.filter((i) => ["listen", "odd", "choice"].includes(i.ex.kind)).length >= 3, "booster: 6 items for the one area, built around the method (3 ear-training)", booster.map((i) => i.ex.kind));
 }
 
 // ---------- saving Phase 2 sessions ----------
@@ -1370,6 +1382,123 @@ await (async () => {
   ok(marksMissed.message.startsWith("You paused at 0 of 1") && !marksMissed.message.includes("slow"), "missed pause marks aren't reported as slow speech", marksMissed.message);
   const rushed = scoreSpeaking({ kind: "deliver", focus: AREA.pace, transcript: answerText, verbatim: true, metrics: { wpm: 200, pausesPerMin: 0, clarity: 95, fluency: 90, prosody: 80, rhythm: null, pitchRange: 6, seconds: 6 }, endings: { measured: 1, falls: 1, rises: 0 } });
   ok(rushed.message.startsWith("200 words a minute is rushed"), "real speed problems are still named", rushed.message);
+})();
+
+/* ---------------- lessons and screens built on the server (step 4) ---------------- */
+await (async () => {
+  // The API description is generated from the code: it must be up to date.
+  ok(JSON.stringify(buildSchemas()) === JSON.stringify(JSON.parse(readFileSync(SCHEMAS_FILE, "utf8"))), "api-schemas.json is up to date (else: npm run schemas)");
+  ok(readFileSync(SWIFT_OPENAPI, "utf8") === swiftOpenapiText(), "the iPhone app's copy of the API description is up to date (else: npm run swift:export)");
+  // Forms Apple's swift-openapi-generator can't read would silently drop fields in Swift.
+  const doc = openapiDocument() as { paths: Record<string, Record<string, { operationId?: string }>>; components: { schemas: Record<string, unknown> } };
+  const text = JSON.stringify(doc);
+  const ids = Object.values(doc.paths).flatMap((p) => Object.values(p).map((o) => o.operationId));
+  const unresolved = [...text.matchAll(/#\/components\/schemas\/(\w+)/g)].map((m) => m[1]).filter((n) => !(n in doc.components.schemas));
+  ok(
+    !text.includes('{"type":"null"}') && ids.every(Boolean) && new Set(ids).size === ids.length && unresolved.length === 0,
+    "the published API description is Swift-ready (no anyOf-null, named operations, every reference resolves)",
+    { unresolved: unresolved.slice(0, 3) },
+  );
+
+  // A learner the way the server builds them: a check-up, then a week of lessons (sample-learner.ts).
+  const { fresh, learner: st, checkup: check, roleplay: role } = sampleLearners();
+  ok(check.record.kind === "quick" && check.adaptive && check.minutes === 6 && check.items.every((i) => i.attempts.max === 1), "check-up: quick first, adaptive, one try each");
+  const adapted = adaptLesson(fresh, resultsFor(check.items.slice(0, 10), (i) => (i % 3 ? 85 : 45)));
+  ok(adapted.every((i) => i.attempts.max === 1 && (i.speech === null) === !isSpeaking(i.ex)), "check-up: adapted items come ready to play", adapted.length);
+  ok(!!st.speech && Object.keys(st.levels).length >= 2 && st.checks.length === 2, "server-built check-up, practice, Clear & Confident, speaking-check and role-play lessons all save", Object.keys(st.levels));
+
+  // Every lesson kind: spoken items carry a valid scoring task; tries follow the rules.
+  const lessons: [string, Lesson][] = [
+    ["practice", lessonOf(st, { mode: "practice", levelId: currentLevelOf(st, "accent")!.id })],
+    ["practice (C&C)", lessonOf(st, { mode: "practice", levelId: CC_LEVELS[0].id })],
+    ["check-up", lessonOf(st, { mode: "checkup", kind: "auto" })],
+    ["speaking check", lessonOf(st, { mode: "checkup", kind: "speaking" })],
+    ["role-play", role],
+    ["booster", lessonOf(st, { mode: "booster", target: "cc-fillers" })],
+  ];
+  let speechOk = true;
+  for (const [, lesson] of lessons)
+    for (const item of lesson.items) {
+      if ((item.speech === null) !== !isSpeaking(item.ex)) speechOk = false;
+      if (item.speech && !SpeechTaskSchema.safeParse(item.speech).success) speechOk = false;
+      if (item.attempts.max < 1 || (item.label && !item.label.text)) speechOk = false;
+    }
+  ok(speechOk, "every spoken lesson item has a valid speech task, tries and label", lessons.map(([n, l]) => `${n}:${l.items.length}`));
+  const practice = lessons[0][1];
+  ok(practice.record.mode === "practice" && practice.record.levelId === practice.level?.id && practice.level?.step === 1, "a practice lesson says what to send back to /sessions");
+  ok(lessons[3][1].items.every((i) => i.speech?.kind === "speaking" && i.attempts.max === 1 && !i.attempts.showModel), "speaking check: one try, no model");
+  ok(role.items.some((i) => i.speech?.kind === "speaking" && i.speech.exercise === "answer"), "role-play lines are scored as Clear & Confident answers");
+  const ccSpoken = lessons[1][1].items.filter((i) => i.speech?.kind === "speaking");
+  ok(
+    ccSpoken.length > 0 &&
+      ccSpoken.every((i) => i.speech?.kind === "speaking" && !!i.speech.focus && CONFIDENT_AREAS.some((a) => a.id === (i.speech as { focus: string }).focus)) &&
+      ccSpoken.filter((i) => i.ex.id.startsWith(`${CC_LEVELS[0].id}-`)).every((i) => i.speech?.kind === "speaking" && i.speech.focus === CC_LEVELS[0].id) &&
+      ccSpoken.every((i) => i.speech?.kind !== "speaking" || i.speech.exercise !== "answer" || typeof i.speech.limit === "number"),
+    "C&C items carry their area (and answers a time limit)",
+    ccSpoken.map((i) => i.ex.id),
+  );
+
+  // Gates, with the reason a client can show.
+  const reason = (state: AppState, req: LessonRequest, canScore = true) => {
+    const out = buildLesson(state, req, { canScore });
+    return "blocked" in out ? out.blocked.reason : "ok";
+  };
+  ok(
+    reason(fresh, { mode: "practice", levelId: LEVELS[6].id }) === "locked" &&
+      reason(fresh, { mode: "exam", levelId: LEVELS[0].id }) === "exam-locked" &&
+      reason(fresh, { mode: "practice", levelId: "nope" }) === "not-found" &&
+      reason(fresh, { mode: "review" }) === "no-review" &&
+      reason(fresh, { mode: "story" }) === "no-story" &&
+      reason(fresh, { mode: "booster", target: "nope" }) === "not-found" &&
+      reason(fresh, { mode: "roleplay", scenario: "client-call" }, false) === "needs-scoring" &&
+      reason(fresh, { mode: "checkup", kind: "speaking" }, false) === "needs-scoring" &&
+      reason(fresh, { mode: "checkup", kind: "quick" }, false) === "ok",
+    "lessons that can't start say why",
+  );
+  const locked = buildLesson(fresh, { mode: "exam", levelId: LEVELS[0].id }, { canScore: true });
+  ok("blocked" in locked && !!locked.blocked.mastery?.checks.length && locked.blocked.error === locked.blocked.message, "a locked exam comes with its checklist");
+  ok(
+    !LessonRequestSchema.safeParse({ mode: "practice" }).success &&
+      !LessonRequestSchema.safeParse({ mode: "checkup", kind: "monthly" }).success &&
+      LessonRequestSchema.safeParse({ mode: "review" }).success,
+    "lesson requests are validated",
+  );
+
+  // Links become actions a phone can follow.
+  const acts = ["/level/x/practice", "/level/x/exam", "/level/x", "/review/session", "/booster/th-sounds", "/story", "/roleplay/pitch", "/roleplay?track=confident", "/speaking-check", "/checkup", "/checkup/full", "/checkup/weekly", "/report", "/plan", "/learn?track=confident"].map(
+    (h) => actionFor(h).type + ("mode" in actionFor(h) ? `:${(actionFor(h) as { mode: string }).mode}` : "kind" in actionFor(h) ? `:${(actionFor(h) as { kind: string }).kind}` : ""),
+  );
+  ok(
+    acts.join() === "lesson:practice,lesson:exam,level,review,booster,story,roleplay,screen,checkup:speaking,checkup:auto,checkup:full,checkup:weekly,screen,screen,screen",
+    "website links map to actions",
+    acts,
+  );
+
+  // Every screen, for a real learner and a brand-new one, matches the API description exactly.
+  const shapes: [string, () => string[]][] = [];
+  for (const [who, state] of [["learner", st], ["new", fresh]] as const) {
+    const now = at(9);
+    shapes.push(
+      [`${who} AppState`, () => schemaErrors("AppState", state)],
+      [`${who} HomeView`, () => schemaErrors("HomeView", homeView(state, now))],
+      [`${who} ProgressView`, () => schemaErrors("ProgressView", progressView(state, now.today))],
+      [`${who} PlanView`, () => schemaErrors("PlanView", planView(state, now.now))],
+      [`${who} RoleplayList`, () => schemaErrors("RoleplayList", roleplayList(state))],
+      [`${who} WeeklyReport`, () => schemaErrors("WeeklyReport", weeklyReportOf(state, now.now))],
+      [`${who} LevelView ×${LEVELS.length + CC_LEVELS.length}`, () => [...LEVELS, ...CC_LEVELS].flatMap((l) => schemaErrors("LevelView", levelView(state, l.id)))],
+    );
+  }
+  shapes.push(["Options", () => schemaErrors("Options", options())]);
+  for (const [name, lesson] of lessons) shapes.push([`Lesson ${name}`, () => schemaErrors("Lesson", lesson)]);
+  shapes.push(["AdaptedItems", () => schemaErrors("AdaptedItems", { items: adapted })]);
+  shapes.push(["LessonBlocked", () => ("blocked" in locked ? schemaErrors("LessonBlocked", locked.blocked) : ["not blocked"])]);
+  const bad = shapes.map(([name, run]) => [name, run()] as const).filter(([, errs]) => errs.length);
+  ok(bad.length === 0, `${shapes.length} screens and lessons match the generated schemas (no missing or undocumented fields)`, bad.slice(0, 3));
+
+  const home = homeView(st, at(9));
+  ok(home.courses.length === 2 && home.courses[0].path.flatMap((p) => p.levels).length === LEVELS.length && home.courses[0].daily.cta.action.type !== "screen", "home: both courses, the whole path, a next step");
+  const prog = progressView(st, day(9));
+  ok(prog.sessions > 5 && prog.courses[0].skills.length > 0 && prog.badges.find((b) => b.id === "first-words")?.got === true && prog.heatmap.days.length === 91, "progress: sessions, skills, badges, activity");
 })();
 
 console.log(fails ? `\n${fails} FAILED` : "\nALL PASSED");

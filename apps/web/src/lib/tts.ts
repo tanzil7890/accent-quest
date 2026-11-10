@@ -1,6 +1,6 @@
 "use client";
 
-import manifest from "./audio-manifest.json";
+import { clipFor, SLOW_RATE } from "@accent-quest/core/audio";
 import { getFeatures } from "./features";
 import { apiFetch } from "./api";
 
@@ -86,7 +86,6 @@ function voicesReady(): Promise<void> {
 
 type SpeakOptions = { rate?: number; onEnd?: () => void; onError?: () => void };
 
-const clips = manifest as Record<string, string>;
 let player: HTMLAudioElement | null = null;
 /** Ends the clip currently playing (fires its onEnd) when something newer takes over. */
 let endCurrent: (() => void) | null = null;
@@ -112,18 +111,17 @@ async function serverClip(text: string): Promise<string | null> {
 
 /** True when this text has a pre-generated natural-voice clip. */
 export function hasClip(text: string): boolean {
-  return `normal:${text}` in clips;
+  return clipFor(text) !== null;
 }
 
 /** Slow mode plays the same natural clip at 70% speed with pitch preserved. */
-const SLOW_RATE = 0.7;
 
 export function speak(text: string, opts: SpeakOptions = {}) {
   const slow = (opts.rate ?? 0.95) < 0.8;
   const my = ++token;
   stopAudio();
 
-  const clip = clips[`normal:${text}`];
+  const clip = clipFor(text);
   if (clip) return playUrl(clip, my, text, opts, slow);
 
   void getFeatures().then((f) => {

@@ -32,4 +32,14 @@ export const CoachNotesSchema = z.object({
   ),
   drills: z.array(z.string()),
 });
-export type CoachNotes = z.infer<typeof CoachNotesSchema>;
+// Written out rather than z.infer so the API description can be generated from it; the
+// check below keeps it identical to the schema.
+/** The coach's notes on one session: a summary, one or two sounds to fix, and practice sentences. */
+export interface CoachNotes {
+  summary: string;
+  focus: { sound: string; problem: string; fix: string }[];
+  drills: string[];
+}
+type Same<A, B> = [A] extends [B] ? ([B] extends [A] ? true : false) : false;
+const coachNotesMatch: Same<CoachNotes, z.infer<typeof CoachNotesSchema>> = true;
+void coachNotesMatch;

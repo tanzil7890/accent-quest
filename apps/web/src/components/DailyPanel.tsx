@@ -1,48 +1,16 @@
 import { Check, Flame, GraduationCap, Mic, Repeat2, Zap } from "lucide-react";
 import type { AppState, Track } from "@accent-quest/core/types";
-import { currentLevel, evaluateLevel, reviewableLevels } from "@accent-quest/core/mastery";
-import { liveStreak, xpToday } from "@/lib/store";
+import { dailyPlan } from "@accent-quest/core/views";
+import { liveStreak } from "@/lib/store";
 import { dayKey, lastNDays, parseDay } from "@accent-quest/core/dates";
 import { ButtonLink, Card, cx, ProgressBar } from "./ui";
 
+const QUEST_ICONS = { practice: Mic, xp: Zap, review: Repeat2 } as const;
+
 /** Today's quests: the daily loop that keeps learners coming back. */
 export function DailyQuests({ state, track = "accent" }: { state: AppState; track?: Track }) {
-  const today = dayKey();
-  const level = currentLevel(state, track);
-  const report = level ? evaluateLevel(state, level) : null;
-  const goal = state.profile?.dailyGoal ?? 50;
-  const xp = xpToday(state, today);
-  const practicedLevelToday = level
-    ? (state.levels[level.id]?.sessions ?? []).some((s) => s.day === today && s.mode !== "review")
-    : false;
-  const hasReview = reviewableLevels(state).length > 0;
-  const reviewedToday = state.reviews.some((r) => r.day === today);
-
-  const quests = [
-    level && {
-      icon: Mic,
-      label: `Practice “${level.title}”`,
-      done: practicedLevelToday,
-      progress: practicedLevelToday ? 1 : 0,
-    },
-    { icon: Zap, label: `Earn ${goal} XP`, done: xp >= goal, progress: xp / goal, meta: `${Math.min(xp, goal)}/${goal}` },
-    hasReview && {
-      icon: Repeat2,
-      label: "Daily review of past levels",
-      done: reviewedToday,
-      progress: reviewedToday ? 1 : 0,
-    },
-  ].filter(Boolean) as { icon: typeof Mic; label: string; done: boolean; progress: number; meta?: string }[];
-
-  const cta = !level
-    ? { href: "/review/session", label: "Daily review", variant: "primary" as const }
-    : report?.examUnlocked
-      ? { href: `/level/${level.id}/exam`, label: "Take graduation exam", variant: "gold" as const }
-      : !practicedLevelToday
-        ? { href: `/level/${level.id}/practice`, label: "Start today's lesson", variant: "primary" as const }
-        : hasReview && !reviewedToday
-          ? { href: "/review/session", label: "Do daily review", variant: "primary" as const }
-          : { href: `/level/${level.id}/practice`, label: "Practice more", variant: "good" as const };
+  // Same quests and next step as the iPhone app gets from the API (core/views.ts).
+  const { quests, cta } = dailyPlan(state, track, dayKey());
 
   return (
     <Card className="p-5">
@@ -53,28 +21,31 @@ export function DailyQuests({ state, track = "accent" }: { state: AppState; trac
         </span>
       </div>
       <ul className="grid gap-4">
-        {quests.map((q) => (
-          <li key={q.label} className="flex items-center gap-3">
-            <span
-              className={cx(
-                "flex size-10 shrink-0 items-center justify-center rounded-xl",
-                q.done ? "bg-good text-white" : "bg-canvas text-ink-soft",
-              )}
-            >
-              {q.done ? <Check className="size-5" strokeWidth={3.5} /> : <q.icon className="size-5" strokeWidth={2.4} />}
-            </span>
-            <div className="min-w-0 flex-1">
-              <div className="mb-1 flex justify-between gap-2">
-                <p className={cx("truncate text-sm font-extrabold", q.done && "text-muted line-through")}>{q.label}</p>
-                {q.meta && <span className="shrink-0 text-xs font-black text-muted">{q.meta}</span>}
+        {quests.map((q) => {
+          const Icon = QUEST_ICONS[q.id];
+          return (
+            <li key={q.label} className="flex items-center gap-3">
+              <span
+                className={cx(
+                  "flex size-10 shrink-0 items-center justify-center rounded-xl",
+                  q.done ? "bg-good text-white" : "bg-canvas text-ink-soft",
+                )}
+              >
+                {q.done ? <Check className="size-5" strokeWidth={3.5} /> : <Icon className="size-5" strokeWidth={2.4} />}
+              </span>
+              <div className="min-w-0 flex-1">
+                <div className="mb-1 flex justify-between gap-2">
+                  <p className={cx("truncate text-sm font-extrabold", q.done && "text-muted line-through")}>{q.label}</p>
+                  {q.meta && <span className="shrink-0 text-xs font-black text-muted">{q.meta}</span>}
+                </div>
+                <ProgressBar value={q.progress} className="h-2.5" barClassName={q.done ? "bg-good" : "bg-gold"} />
               </div>
-              <ProgressBar value={q.progress} className="h-2.5" barClassName={q.done ? "bg-good" : "bg-gold"} />
-            </div>
-          </li>
-        ))}
+            </li>
+          );
+        })}
       </ul>
-      <ButtonLink href={cta.href} variant={cta.variant} size="lg" block className="mt-5">
-        {cta.variant === "gold" && <GraduationCap className="size-5" />}
+      <ButtonLink href={cta.href} variant={cta.style} size="lg" block className="mt-5">
+        {cta.style === "gold" && <GraduationCap className="size-5" />}
         {cta.label}
       </ButtonLink>
     </Card>

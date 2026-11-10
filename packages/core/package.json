@@ -4,6 +4,7 @@
   "private": true,
   "description": "Shared Accent Quest logic: curriculum, scoring formulas, progress rules, types and the API contract. Plain TypeScript with no browser or server dependencies.",
   "exports": {
+    "./audio-manifest.json": "./src/audio-manifest.json",
     "./*": "./src/*.ts"
   },
   "scripts": {

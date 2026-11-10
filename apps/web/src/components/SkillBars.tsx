@@ -1,29 +1,9 @@
 import { Minus, TrendingDown, TrendingUp } from "lucide-react";
-import type { AppState, Level } from "@accent-quest/core/types";
+import type { SkillStat } from "@accent-quest/core/views";
 import { cx } from "./ui";
 
-export interface SkillStat {
-  level: Level;
-  avg: number;
-  /** Change between the older and newer halves of recent history, or null with too little data. */
-  trend: number | null;
-  samples: number;
-}
-
-const mean = (xs: number[]) => Math.round(xs.reduce((a, b) => a + b, 0) / (xs.length || 1));
-
-export function skillStats(state: AppState, levels: Level[]): SkillStat[] {
-  return levels
-    .map((level) => {
-      const hist = state.skills[level.id] ?? [];
-      if (!hist.length) return null;
-      const recent = hist.slice(-10);
-      const half = Math.floor(hist.length / 2);
-      const trend = hist.length >= 6 ? mean(hist.slice(half)) - mean(hist.slice(0, half)) : null;
-      return { level, avg: mean(recent), trend, samples: hist.length };
-    })
-    .filter((s): s is SkillStat => s !== null);
-}
+// Computed in core so the iPhone app's progress screen (GET /v1/progress) shows the same numbers.
+export { skillStats, type SkillStat } from "@accent-quest/core/views";
 
 export function SkillBars({ stats }: { stats: SkillStat[] }) {
   if (!stats.length) {

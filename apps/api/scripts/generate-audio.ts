@@ -1,6 +1,7 @@
 /*
- * Pre-generates every lesson clip with the OpenAI voice into public/audio/ and writes
- * apps/web/src/lib/audio-manifest.json so the website plays them as static files.
+ * Pre-generates every lesson clip with the OpenAI voice into apps/web/public/audio/ and writes
+ * packages/core/src/audio-manifest.json (text → clip), so the website plays them as static
+ * files and the API can point the iPhone app at them (GET /v1/audio).
  *
  *   npm run audio:generate
  *
@@ -158,7 +159,7 @@ async function main() {
   }
 
   const sorted = <T>(o: Record<string, T>) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.localeCompare(b)));
-  writeFileSync(path.join(WEB, "src", "lib", "audio-manifest.json"), JSON.stringify(sorted(manifest), null, 2) + "\n");
+  writeFileSync(path.join(WEB, "..", "..", "packages", "core", "src", "audio-manifest.json"), JSON.stringify(sorted(manifest), null, 2) + "\n");
   writeFileSync(qaPath, JSON.stringify(sorted(qa), null, 2) + "\n");
 
   console.log(

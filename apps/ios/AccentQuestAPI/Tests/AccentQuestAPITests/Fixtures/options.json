@@ -1,0 +1,320 @@
+{
+  "languages": [
+    {
+      "id": "en",
+      "name": "English",
+      "native": "English",
+      "code": "EN",
+      "available": true
+    },
+    {
+      "id": "es",
+      "name": "Spanish",
+      "native": "Español",
+      "code": "ES",
+      "available": false
+    },
+    {
+      "id": "fr",
+      "name": "French",
+      "native": "Français",
+      "code": "FR",
+      "available": false
+    },
+    {
+      "id": "de",
+      "name": "German",
+      "native": "Deutsch",
+      "code": "DE",
+      "available": false
+    }
+  ],
+  "accents": [
+    {
+      "id": "en-US",
+      "name": "American",
+      "region": "General American",
+      "flag": "🇺🇸",
+      "description": "The neutral accent of US film, TV and business.",
+      "available": true
+    },
+    {
+      "id": "en-GB",
+      "name": "British",
+      "region": "Received Pronunciation",
+      "flag": "🇬🇧",
+      "description": "Classic Southern British English.",
+      "available": false
+    },
+    {
+      "id": "en-AU",
+      "name": "Australian",
+      "region": "General Australian",
+      "flag": "🇦🇺",
+      "description": "Everyday Australian English.",
+      "available": false
+    }
+  ],
+  "dailyGoals": [
+    {
+      "xp": 50,
+      "label": "Casual",
+      "detail": "1 lesson a day · ~5 min"
+    },
+    {
+      "xp": 100,
+      "label": "Regular",
+      "detail": "2 lessons a day · ~10 min"
+    },
+    {
+      "xp": 150,
+      "label": "Serious",
+      "detail": "3 lessons a day · ~15 min"
+    },
+    {
+      "xp": 250,
+      "label": "Intense",
+      "detail": "4+ lessons a day · ~20 min"
+    }
+  ],
+  "nativeLanguages": [
+    {
+      "id": "hi",
+      "name": "Hindi"
+    },
+    {
+      "id": "ur",
+      "name": "Urdu"
+    },
+    {
+      "id": "bn",
+      "name": "Bengali"
+    },
+    {
+      "id": "pa",
+      "name": "Punjabi"
+    },
+    {
+      "id": "mr",
+      "name": "Marathi"
+    },
+    {
+      "id": "gu",
+      "name": "Gujarati"
+    },
+    {
+      "id": "ta",
+      "name": "Tamil"
+    },
+    {
+      "id": "te",
+      "name": "Telugu"
+    },
+    {
+      "id": "kn",
+      "name": "Kannada"
+    },
+    {
+      "id": "ml",
+      "name": "Malayalam"
+    },
+    {
+      "id": "ne",
+      "name": "Nepali"
+    },
+    {
+      "id": "es",
+      "name": "Spanish"
+    },
+    {
+      "id": "pt",
+      "name": "Portuguese"
+    },
+    {
+      "id": "zh",
+      "name": "Mandarin Chinese"
+    },
+    {
+      "id": "yue",
+      "name": "Cantonese"
+    },
+    {
+      "id": "ja",
+      "name": "Japanese"
+    },
+    {
+      "id": "ko",
+      "name": "Korean"
+    },
+    {
+      "id": "vi",
+      "name": "Vietnamese"
+    },
+    {
+      "id": "th",
+      "name": "Thai"
+    },
+    {
+      "id": "id",
+      "name": "Indonesian / Malay"
+    },
+    {
+      "id": "tl",
+      "name": "Tagalog / Filipino"
+    },
+    {
+      "id": "ar",
+      "name": "Arabic"
+    },
+    {
+      "id": "fa",
+      "name": "Persian (Farsi)"
+    },
+    {
+      "id": "tr",
+      "name": "Turkish"
+    },
+    {
+      "id": "ru",
+      "name": "Russian"
+    },
+    {
+      "id": "uk",
+      "name": "Ukrainian"
+    },
+    {
+      "id": "pl",
+      "name": "Polish"
+    },
+    {
+      "id": "de",
+      "name": "German"
+    },
+    {
+      "id": "fr",
+      "name": "French"
+    },
+    {
+      "id": "it",
+      "name": "Italian"
+    },
+    {
+      "id": "sw",
+      "name": "Swahili"
+    },
+    {
+      "id": "other",
+      "name": "Another language"
+    }
+  ],
+  "englishGoals": [
+    {
+      "id": "work",
+      "label": "Meetings & calls at work"
+    },
+    {
+      "id": "interviews",
+      "label": "Job interviews"
+    },
+    {
+      "id": "presentations",
+      "label": "Presentations & public speaking"
+    },
+    {
+      "id": "study",
+      "label": "University & studies"
+    },
+    {
+      "id": "social",
+      "label": "Everyday life & making friends"
+    },
+    {
+      "id": "travel",
+      "label": "Travel"
+    }
+  ],
+  "fields": [
+    {
+      "id": "tech",
+      "label": "Software & tech"
+    },
+    {
+      "id": "health",
+      "label": "Healthcare"
+    },
+    {
+      "id": "business",
+      "label": "Business & finance"
+    },
+    {
+      "id": "sales",
+      "label": "Sales & customer service"
+    },
+    {
+      "id": "engineering",
+      "label": "Engineering & science"
+    },
+    {
+      "id": "education",
+      "label": "Teaching & education"
+    },
+    {
+      "id": "hospitality",
+      "label": "Hospitality & retail"
+    },
+    {
+      "id": "student",
+      "label": "Student"
+    },
+    {
+      "id": "other",
+      "label": "Something else"
+    }
+  ],
+  "roles": [
+    {
+      "id": "founder",
+      "label": "Founder or business owner"
+    },
+    {
+      "id": "manager",
+      "label": "Manager or team lead"
+    },
+    {
+      "id": "client",
+      "label": "Sales or client-facing"
+    },
+    {
+      "id": "professional",
+      "label": "Professional on a team"
+    },
+    {
+      "id": "jobseeker",
+      "label": "Looking for a job"
+    },
+    {
+      "id": "student",
+      "label": "Student"
+    },
+    {
+      "id": "other",
+      "label": "Something else"
+    }
+  ],
+  "tracks": [
+    {
+      "id": "accent",
+      "name": "Accent",
+      "tagline": "Sound natural in American English",
+      "emoji": "🇺🇸"
+    },
+    {
+      "id": "confident",
+      "name": "Clear & Confident",
+      "tagline": "Speak clearly, concisely and with authority",
+      "emoji": "🎯"
+    }
+  ],
+  "micCheckPhrase": "Hello, I'm ready to practice.",
+  "voicePreviewPhrase": "Hi! This is the voice you'll be practicing with."
+}

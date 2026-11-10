@@ -10,6 +10,7 @@ import { clerkAuthenticator } from "./auth";
  *   WEB_ORIGINS   comma-separated website origins allowed to call the API from a browser
  *                 (default http://localhost:3457)
  *   PORT          default 4000
+ *   AUDIO_BASE_URL  where the voice clips are served (default: the first web origin)
  */
 
 try {
@@ -24,7 +25,8 @@ const origins = (process.env.WEB_ORIGINS ?? "http://localhost:3457")
   .filter(Boolean);
 const port = Number(process.env.PORT ?? 4000);
 
-const app = createApp({ authenticate: clerkAuthenticator(origins), origins });
+// Voice clips are static files on the website; AUDIO_BASE_URL points elsewhere (e.g. a CDN).
+const app = createApp({ authenticate: clerkAuthenticator(origins), origins, audioBase: process.env.AUDIO_BASE_URL });
 
 // Live speech scoring (/v1/speech/stream) runs over WebSockets on the same port.
 // Audio arrives in small chunks; 256 KB per message is far more than any client sends.

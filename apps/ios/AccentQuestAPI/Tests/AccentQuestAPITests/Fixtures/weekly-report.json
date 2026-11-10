@@ -1,0 +1,195 @@
+{
+  "from": "2026-09-02T10:00:00.000Z",
+  "to": "2026-09-09T10:00:00.000Z",
+  "practice": {
+    "days": 6,
+    "sessions": 8,
+    "xp": 591,
+    "boosters": 0,
+    "graduated": []
+  },
+  "latest": {
+    "id": "c1",
+    "at": "2026-09-01T10:00:00.000Z",
+    "kind": "quick",
+    "overall": 70,
+    "targets": {
+      "tense-lax": {
+        "score": 48,
+        "n": 1
+      },
+      "open-vowels": {
+        "score": 82,
+        "n": 1
+      },
+      "american-r": {
+        "score": 82,
+        "n": 1
+      },
+      "th-sounds": {
+        "score": 48,
+        "n": 1
+      },
+      "endings": {
+        "score": 82,
+        "n": 1
+      },
+      "v-w-b": {
+        "score": 82,
+        "n": 1
+      },
+      "word-stress": {
+        "score": 71,
+        "n": 3
+      },
+      "intonation": {
+        "score": 65,
+        "n": 2
+      }
+    },
+    "sounds": [],
+    "speech": null,
+    "imitation": null,
+    "dropped": 0
+  },
+  "previous": null,
+  "areas": [
+    {
+      "target": "tense-lax",
+      "name": "Long vs. short vowels",
+      "now": 48,
+      "before": null,
+      "delta": null,
+      "trend": null,
+      "stage": "improving",
+      "inFocus": true,
+      "method": "standard",
+      "flagged": false
+    },
+    {
+      "target": "th-sounds",
+      "name": "TH sounds",
+      "now": 48,
+      "before": null,
+      "delta": null,
+      "trend": null,
+      "stage": "improving",
+      "inFocus": true,
+      "method": "standard",
+      "flagged": false
+    },
+    {
+      "target": "intonation",
+      "name": "Melody",
+      "now": 65,
+      "before": null,
+      "delta": null,
+      "trend": null,
+      "stage": "learning",
+      "inFocus": true,
+      "method": "standard",
+      "flagged": false
+    },
+    {
+      "target": "word-stress",
+      "name": "Word stress",
+      "now": 71,
+      "before": null,
+      "delta": null,
+      "trend": null,
+      "stage": "stable",
+      "inFocus": false,
+      "method": null,
+      "flagged": false
+    },
+    {
+      "target": "open-vowels",
+      "name": "Open vowels",
+      "now": 82,
+      "before": null,
+      "delta": null,
+      "trend": null,
+      "stage": "new",
+      "inFocus": false,
+      "method": null,
+      "flagged": false
+    },
+    {
+      "target": "american-r",
+      "name": "The American R",
+      "now": 82,
+      "before": null,
+      "delta": null,
+      "trend": null,
+      "stage": "new",
+      "inFocus": false,
+      "method": null,
+      "flagged": false
+    },
+    {
+      "target": "endings",
+      "name": "Word endings",
+      "now": 82,
+      "before": null,
+      "delta": null,
+      "trend": null,
+      "stage": "new",
+      "inFocus": false,
+      "method": null,
+      "flagged": false
+    },
+    {
+      "target": "v-w-b",
+      "name": "V, W and B",
+      "now": 82,
+      "before": null,
+      "delta": null,
+      "trend": null,
+      "stage": "new",
+      "inFocus": false,
+      "method": null,
+      "flagged": false
+    }
+  ],
+  "confident": [
+    {
+      "target": "cc-fillers",
+      "name": "Filler words",
+      "now": 60,
+      "before": null,
+      "delta": null,
+      "trend": null,
+      "stage": "new",
+      "inFocus": true,
+      "method": "standard",
+      "flagged": false
+    }
+  ],
+  "wins": [
+    "Word stress is at 81 now. It leaves your focus list and moves to regular review.",
+    "Word stress moved up: Learning → Stable.",
+    "TH sounds moved up: Learning → Improving.",
+    "Long vs. short vowels moved up: Learning → Improving.",
+    "You practised on 6 days this week."
+  ],
+  "changes": [
+    {
+      "id": "6b3d5579-d101-49c1-b4ba-53530a86428c",
+      "at": "2026-09-06T10:00:00.000Z",
+      "target": "word-stress",
+      "kind": "review",
+      "reason": "Word stress is stable now, so it moves to spaced review: a quick check in 3 days, then 7, 14 and 30."
+    }
+  ],
+  "next": [
+    "TH sounds: regular practice — Focus items in every lesson.",
+    "Long vs. short vowels: regular practice — Focus items in every lesson.",
+    "Melody: regular practice — Focus items in every lesson.",
+    "Filler words: When an “um” is coming, close your mouth and pause. Silence sounds thoughtful.",
+    "Take your full check-up."
+  ],
+  "due": {
+    "kind": "full",
+    "reason": "Your full check-up adds a short conversation and a hearing test, so the plan fits you better."
+  }
+}

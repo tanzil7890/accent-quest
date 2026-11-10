@@ -1,0 +1,242 @@
+{
+  "mode": "practice",
+  "title": "Ship or Sheep?",
+  "level": {
+    "id": "tense-lax",
+    "track": "accent",
+    "step": 1,
+    "phaseId": "sounds",
+    "title": "Ship or Sheep?",
+    "subtitle": "Long vs. short vowels",
+    "skill": "Tense & lax vowels",
+    "intro": "American English contrasts tense vowels (sheep /i/, pool /u/) with short, relaxed ones (ship /ɪ/, pull /ʊ/). Mixing them up changes the word — it's the #1 thing that makes speech hard to understand.",
+    "tips": [
+      "/i/ as in sheep: smile slightly, keep your tongue high and tight, and hold it a little longer.",
+      "/ɪ/ as in ship: relax your face, let your jaw drop a tiny bit, keep it short.",
+      "/u/ as in pool: round your lips tightly, like blowing out a candle.",
+      "/ʊ/ as in pull: lips only slightly rounded — relaxed and short."
+    ],
+    "passScore": 70
+  },
+  "record": {
+    "mode": "practice",
+    "levelId": "tense-lax"
+  },
+  "adaptive": false,
+  "retryPenalty": 10,
+  "minutes": null,
+  "items": [
+    {
+      "key": "tense-lax-3-0",
+      "ex": {
+        "kind": "listen",
+        "pair": [
+          "fill",
+          "feel"
+        ],
+        "ipa": [
+          "/fɪl/",
+          "/fil/"
+        ],
+        "id": "tense-lax-3"
+      },
+      "target": 0,
+      "speech": null,
+      "attempts": {
+        "max": 1,
+        "showModel": true,
+        "autoPlay": null
+      },
+      "label": null
+    },
+    {
+      "key": "tense-lax-2-1",
+      "ex": {
+        "kind": "listen",
+        "pair": [
+          "sit",
+          "seat"
+        ],
+        "ipa": [
+          "/sɪt/",
+          "/sit/"
+        ],
+        "id": "tense-lax-2"
+      },
+      "target": 1,
+      "speech": null,
+      "attempts": {
+        "max": 1,
+        "showModel": true,
+        "autoPlay": null
+      },
+      "label": null
+    },
+    {
+      "key": "wb-th-sounds-chain-thigh-2",
+      "ex": {
+        "id": "wb-th-sounds-chain-thigh",
+        "kind": "phrase",
+        "text": "thigh, sigh, thigh, sigh.",
+        "hint": "Back and forth — make each one clearly different"
+      },
+      "role": "focus",
+      "area": "th-sounds",
+      "packNote": "For Hindi & Urdu speakers: Hindi T and D (त, द) are already made with the tongue on the teeth — you're close! For English TH, push the tongue tip a little further out, between the teeth, and let the air flow instead of tapping.",
+      "speech": {
+        "kind": "phrase",
+        "text": "thigh, sigh, thigh, sigh."
+      },
+      "attempts": {
+        "max": 3,
+        "showModel": true,
+        "autoPlay": null
+      },
+      "label": {
+        "kind": "focus",
+        "text": "Your focus: TH sounds",
+        "note": "For Hindi & Urdu speakers: Hindi T and D (त, द) are already made with the tongue on the teeth — you're close! For English TH, push the tongue tip a little further out, between the teeth, and let the air flow instead of tapping."
+      }
+    },
+    {
+      "key": "tense-lax-5-3",
+      "ex": {
+        "kind": "listen",
+        "pair": [
+          "pull",
+          "pool"
+        ],
+        "ipa": [
+          "/pʊl/",
+          "/pul/"
+        ],
+        "id": "tense-lax-5"
+      },
+      "target": 1,
+      "speech": null,
+      "attempts": {
+        "max": 1,
+        "showModel": true,
+        "autoPlay": null
+      },
+      "label": null
+    },
+    {
+      "key": "tense-lax-6-4",
+      "ex": {
+        "kind": "word",
+        "word": "sheep",
+        "contrast": "ship",
+        "ipa": "/ʃip/",
+        "hint": "long, smiling EE",
+        "id": "tense-lax-6"
+      },
+      "speech": {
+        "kind": "word",
+        "text": "sheep",
+        "contrast": "ship"
+      },
+      "attempts": {
+        "max": 3,
+        "showModel": true,
+        "autoPlay": null
+      },
+      "label": null
+    },
+    {
+      "key": "wb-intonation-could-you-close-the-window-please-5",
+      "ex": {
+        "id": "wb-intonation-could-you-close-the-window-please",
+        "kind": "intonation",
+        "text": "Could you close the window, please?",
+        "pattern": "rise"
+      },
+      "role": "focus",
+      "area": "intonation",
+      "packNote": "For Hindi & Urdu speakers: Yes/no questions go up at the end (“Are you coming? ↗”). Indian English often keeps them level — let your voice clearly rise.",
+      "speech": {
+        "kind": "intonation",
+        "text": "Could you close the window, please?",
+        "pattern": "rise"
+      },
+      "attempts": {
+        "max": 3,
+        "showModel": true,
+        "autoPlay": null
+      },
+      "label": {
+        "kind": "focus",
+        "text": "Your focus: Melody",
+        "note": "For Hindi & Urdu speakers: Yes/no questions go up at the end (“Are you coming? ↗”). Indian English often keeps them level — let your voice clearly rise."
+      }
+    },
+    {
+      "key": "tense-lax-18-6",
+      "ex": {
+        "kind": "phrase",
+        "text": "I need a little more time.",
+        "hint": "need /i/ · little /ɪ/",
+        "id": "tense-lax-18"
+      },
+      "speech": {
+        "kind": "phrase",
+        "text": "I need a little more time."
+      },
+      "attempts": {
+        "max": 3,
+        "showModel": true,
+        "autoPlay": null
+      },
+      "label": null
+    },
+    {
+      "key": "wb-word-stress-potato-7",
+      "ex": {
+        "id": "wb-word-stress-potato",
+        "kind": "stress",
+        "word": "potato",
+        "syllables": [
+          "po",
+          "ta",
+          "to"
+        ],
+        "stressed": 1
+      },
+      "role": "review",
+      "area": "word-stress",
+      "speech": null,
+      "attempts": {
+        "max": 1,
+        "showModel": true,
+        "autoPlay": null
+      },
+      "label": {
+        "kind": "review",
+        "text": "Spaced review: Word stress"
+      }
+    },
+    {
+      "key": "wb-th-sounds-feather-8",
+      "ex": {
+        "id": "wb-th-sounds-feather",
+        "kind": "word",
+        "word": "feather"
+      },
+      "role": "check",
+      "area": "th-sounds",
+      "speech": {
+        "kind": "word",
+        "text": "feather"
+      },
+      "attempts": {
+        "max": 1,
+        "showModel": false,
+        "autoPlay": null
+      },
+      "label": {
+        "kind": "check",
+        "text": "Quick check: TH sounds"
+      }
+    }
+  ]
+}

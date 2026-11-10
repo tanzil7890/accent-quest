@@ -1,0 +1,54 @@
+{
+  "items": [
+    {
+      "key": "adapt-th-sounds",
+      "ex": {
+        "kind": "word",
+        "word": "those",
+        "contrast": "doze",
+        "id": "dx-probe-th-sounds-1"
+      },
+      "section": "Say the word",
+      "role": "check",
+      "speech": {
+        "kind": "word",
+        "text": "those",
+        "contrast": "doze"
+      },
+      "attempts": {
+        "max": 1,
+        "showModel": false,
+        "autoPlay": null
+      },
+      "label": {
+        "kind": "section",
+        "text": "Say the word"
+      }
+    },
+    {
+      "key": "adapt-tense-lax",
+      "ex": {
+        "kind": "word",
+        "word": "fit",
+        "contrast": "feet",
+        "id": "dx-probe-tense-lax-1"
+      },
+      "section": "Say the word",
+      "role": "check",
+      "speech": {
+        "kind": "word",
+        "text": "fit",
+        "contrast": "feet"
+      },
+      "attempts": {
+        "max": 1,
+        "showModel": false,
+        "autoPlay": null
+      },
+      "label": {
+        "kind": "section",
+        "text": "Say the word"
+      }
+    }
+  ]
+}

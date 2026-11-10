@@ -1,0 +1,74 @@
+{
+  "level": {
+    "id": "v-w-b",
+    "track": "accent",
+    "step": 7,
+    "phaseId": "signature",
+    "title": "V, W & B",
+    "subtitle": "very · west · berry",
+    "skill": "V / W / B",
+    "intro": "Many learners blend V, W and B. In American English they are three very different sounds: V uses your teeth on your lip, W uses rounded lips with no teeth, and B is a pop with both lips.",
+    "tips": [
+      "V (very): top teeth gently touch your bottom lip, and your voice buzzes.",
+      "W (west): round your lips like a kiss, then open — teeth never touch your lip.",
+      "B (berry): press both lips together and pop them open.",
+      "Slow it down at first: 'v-v-very well' — feel the buzz on your lip."
+    ],
+    "passScore": 76
+  },
+  "phase": {
+    "id": "signature",
+    "number": 2,
+    "title": "American Signature"
+  },
+  "mastery": {
+    "status": "locked",
+    "practiceCount": 0,
+    "daysPracticed": 0,
+    "baseline": null,
+    "recentAvg": null,
+    "improvement": null,
+    "checks": [
+      {
+        "id": "sessions",
+        "label": "Complete 3 practice sessions",
+        "detail": "0/3 done",
+        "met": false,
+        "progress": 0
+      },
+      {
+        "id": "days",
+        "label": "Practice on 2 different days",
+        "detail": "0/2 days",
+        "met": false,
+        "progress": 0
+      },
+      {
+        "id": "accuracy",
+        "label": "Recent average of 76% or more",
+        "detail": "No data yet",
+        "met": false,
+        "progress": 0
+      },
+      {
+        "id": "improvement",
+        "label": "Beat your first-session score",
+        "detail": "Your first session sets your baseline",
+        "met": false,
+        "progress": 0
+      }
+    ],
+    "checksMet": 0,
+    "examUnlocked": false,
+    "needsPracticeBeforeRetake": false,
+    "examPassScore": 81,
+    "lastExam": null,
+    "testOut": false
+  },
+  "blockedBy": {
+    "id": "tense-lax",
+    "title": "Ship or Sheep?"
+  },
+  "sessions": [],
+  "focus": false
+}

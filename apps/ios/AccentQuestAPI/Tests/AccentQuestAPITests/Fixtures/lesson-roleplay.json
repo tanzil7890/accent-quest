@@ -1,0 +1,145 @@
+{
+  "mode": "roleplay",
+  "title": "Investor pitch",
+  "level": null,
+  "record": {
+    "mode": "roleplay",
+    "levelId": null,
+    "target": "investor-pitch"
+  },
+  "adaptive": false,
+  "retryPenalty": 10,
+  "minutes": null,
+  "items": [
+    {
+      "key": "dx-talk-roleplay-0-0",
+      "ex": {
+        "kind": "talk",
+        "prompt": "Your turn: answer in your own words.",
+        "id": "dx-talk-roleplay-0"
+      },
+      "section": "Investor pitch",
+      "prompt": "Thanks for coming in. So — what are you building, and why now?",
+      "speech": {
+        "kind": "talk"
+      },
+      "attempts": {
+        "max": 1,
+        "showModel": false,
+        "autoPlay": null
+      },
+      "label": {
+        "kind": "section",
+        "text": "Investor pitch"
+      }
+    },
+    {
+      "key": "dx-talk-roleplay-1-1",
+      "ex": {
+        "kind": "talk",
+        "prompt": "Your turn: answer in your own words.",
+        "id": "dx-talk-roleplay-1"
+      },
+      "section": "Investor pitch",
+      "prompt": "Who's your customer, exactly?",
+      "roleplay": "investor-pitch",
+      "speech": {
+        "kind": "speaking",
+        "exercise": "answer",
+        "focus": null,
+        "prompt": "Who's your customer, exactly?",
+        "limit": 40
+      },
+      "attempts": {
+        "max": 1,
+        "showModel": true,
+        "autoPlay": "normal"
+      },
+      "label": {
+        "kind": "section",
+        "text": "Investor pitch"
+      }
+    },
+    {
+      "key": "dx-talk-roleplay-2-2",
+      "ex": {
+        "kind": "talk",
+        "prompt": "Your turn: answer in your own words.",
+        "id": "dx-talk-roleplay-2"
+      },
+      "section": "Investor pitch",
+      "prompt": "How do you make money?",
+      "roleplay": "investor-pitch",
+      "speech": {
+        "kind": "speaking",
+        "exercise": "answer",
+        "focus": null,
+        "prompt": "How do you make money?",
+        "limit": 40
+      },
+      "attempts": {
+        "max": 1,
+        "showModel": true,
+        "autoPlay": "normal"
+      },
+      "label": {
+        "kind": "section",
+        "text": "Investor pitch"
+      }
+    },
+    {
+      "key": "dx-talk-roleplay-3-3",
+      "ex": {
+        "kind": "talk",
+        "prompt": "Your turn: answer in your own words.",
+        "id": "dx-talk-roleplay-3"
+      },
+      "section": "Investor pitch",
+      "prompt": "What's the one number that shows this is working?",
+      "roleplay": "investor-pitch",
+      "speech": {
+        "kind": "speaking",
+        "exercise": "answer",
+        "focus": null,
+        "prompt": "What's the one number that shows this is working?",
+        "limit": 40
+      },
+      "attempts": {
+        "max": 1,
+        "showModel": true,
+        "autoPlay": "normal"
+      },
+      "label": {
+        "kind": "section",
+        "text": "Investor pitch"
+      }
+    },
+    {
+      "key": "dx-talk-roleplay-4-4",
+      "ex": {
+        "kind": "talk",
+        "prompt": "Your turn: answer in your own words.",
+        "id": "dx-talk-roleplay-4"
+      },
+      "section": "Investor pitch",
+      "prompt": "What would you do with the money you're raising?",
+      "roleplay": "investor-pitch",
+      "speech": {
+        "kind": "speaking",
+        "exercise": "answer",
+        "focus": null,
+        "prompt": "What would you do with the money you're raising?",
+        "limit": 40
+      },
+      "attempts": {
+        "max": 1,
+        "showModel": true,
+        "autoPlay": "normal"
+      },
+      "label": {
+        "kind": "section",
+        "text": "Investor pitch"
+      }
+    }
+  ]
+}

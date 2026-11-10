@@ -15,16 +15,17 @@ import {
   Target,
   Zap,
 } from "lucide-react";
-import type { AppState, SessionRecord, Track } from "@accent-quest/core/types";
+import type { AppState, Track } from "@accent-quest/core/types";
 import { AppPage } from "@/components/AppShell";
 import { ScoreChart } from "@/components/ScoreChart";
 import { SkillBars, skillStats } from "@/components/SkillBars";
 import { ButtonLink, Card, cx, ProgressBar } from "@/components/ui";
-import { levelsOf, phasesOf } from "@accent-quest/core/curriculum";
+import { levelsOf } from "@accent-quest/core/curriculum";
 import { currentLevel, enabledTracks, graduatedLevels } from "@accent-quest/core/mastery";
 import { TRACK_NAME } from "@accent-quest/core/confident";
 import { liveStreak } from "@/lib/store";
-import { addDays, dayKey, parseDay } from "@accent-quest/core/dates";
+import { dayKey } from "@accent-quest/core/dates";
+import { badges, heatmap, improvement } from "@accent-quest/core/views";
 
 export default function ProgressPage() {
   return (
@@ -123,13 +124,9 @@ function CourseCard({ state, track }: { state: AppState; track: Track }) {
 
 /** First 5 sessions vs. last 5 in one course (each course on its own scale). */
 function Improvement({ state, track, named }: { state: AppState; track: Track; named: boolean }) {
-  const sessions: SessionRecord[] = levelsOf(track)
-    .flatMap((l) => state.levels[l.id]?.sessions ?? [])
-    .sort((a, b) => a.at.localeCompare(b.at));
-  if (sessions.length < 6) return null;
-  const avg = (xs: SessionRecord[]) => Math.round(xs.reduce((a, s) => a + s.score, 0) / xs.length);
-  const start = avg(sessions.slice(0, 5));
-  const now = avg(sessions.slice(-5));
+  const change = improvement(state, track);
+  if (!change) return null;
+  const { first: start, last: now } = change;
   return (
     <Card className="flex flex-wrap items-center justify-between gap-4 p-5">
       <div>
@@ -162,20 +159,12 @@ function Stat({ icon, color, label, value }: { icon: React.ReactNode; color: str
 
 function Heatmap({ state }: { state: AppState }) {
   const today = dayKey();
-  const weeks = 13;
-  const weekday = parseDay(today).getDay();
-  const start = addDays(today, -((weeks - 1) * 7 + weekday));
-  const cells = Array.from({ length: weeks * 7 }, (_, i) => addDays(start, i));
-  const goal = state.profile?.dailyGoal ?? 50;
-  const activeDays = Object.values(state.days).filter((d) => d.sessions > 0).length;
+  const { days, activeDays } = heatmap(state, today);
 
   return (
     <div>
       <div className="grid w-fit grid-flow-col grid-rows-7 gap-1">
-        {cells.map((d) => {
-          const xp = state.days[d]?.xp ?? 0;
-          const future = d > today;
-          const level = xp === 0 ? 0 : xp < goal * 0.5 ? 1 : xp < goal ? 2 : 3;
+        {days.map(({ day: d, xp, future, level }) => {
           return (
             <span
               key={d}
@@ -208,40 +197,29 @@ function Heatmap({ state }: { state: AppState }) {
   );
 }
 
+const BADGE_ICONS: Record<string, typeof Mic> = {
+  "first-words": Rocket,
+  "on-fire": Flame,
+  "week-warrior": Medal,
+  unstoppable: Award,
+  sharpshooter: Target,
+  graduate: GraduationCap,
+  "xp-1000": Zap,
+  "phase-sounds": Mic,
+  "phase-signature": Sparkles,
+  "phase-rhythm": Music,
+  "phase-conversation": MessageCircle,
+  "phase-cc-clarity": Target,
+  "phase-cc-voice": Megaphone,
+  "phase-cc-moments": Crown,
+};
+
 function Badges({ state, tracks }: { state: AppState; tracks: Track[] }) {
-  const sessions = Object.values(state.levels).flatMap((l) => l.sessions).concat(state.reviews);
-  const levels = tracks.flatMap(levelsOf);
-  const phaseDone = (id: string) => levels.filter((l) => l.phaseId === id).every((l) => state.levels[l.id]?.graduatedAt);
-  const icons = {
-    sounds: Mic,
-    signature: Sparkles,
-    rhythm: Music,
-    conversation: MessageCircle,
-    "cc-clarity": Target,
-    "cc-voice": Megaphone,
-    "cc-moments": Crown,
-  } as Record<string, typeof Mic>;
-  const phases = tracks.flatMap(phasesOf);
-
-  const badges = [
-    { icon: Rocket, name: "First words", desc: "Finish your first session", got: sessions.length > 0 },
-    { icon: Flame, name: "On fire", desc: "3-day streak", got: state.streak.best >= 3 },
-    { icon: Medal, name: "Week warrior", desc: "7-day streak", got: state.streak.best >= 7 },
-    { icon: Award, name: "Unstoppable", desc: "30-day streak", got: state.streak.best >= 30 },
-    { icon: Target, name: "Sharpshooter", desc: "Score 95%+ in a session", got: sessions.some((s) => s.score >= 95) },
-    { icon: GraduationCap, name: "Graduate", desc: "Graduate your first level", got: tracks.some((t) => graduatedLevels(state, t).length > 0) },
-    { icon: Zap, name: "XP 1,000", desc: "Earn 1,000 XP", got: state.xp >= 1000 },
-    ...phases.map((p) => ({
-      icon: icons[p.id] ?? Crown,
-      name: p.title,
-      desc: tracks.length > 1 ? `${TRACK_NAME[p.track ?? "accent"]}: complete phase ${p.number}` : `Complete phase ${p.number}`,
-      got: phaseDone(p.id),
-    })),
-  ];
-
+  // Same badges as the iPhone app gets (core/views.ts); the website adds the icons.
+  const list = badges(state, tracks).map((b) => ({ ...b, icon: BADGE_ICONS[b.id] ?? Crown }));
   return (
     <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-      {badges.map((b) => (
+      {list.map((b) => (
         <li
           key={b.name}
           className={cx(

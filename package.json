@@ -16,6 +16,8 @@
     "lint": "npm run lint -w @accent-quest/web",
     "test": "npm run test -w @accent-quest/api",
     "smoke": "npm run smoke -w @accent-quest/api",
+    "schemas": "npm run schemas -w @accent-quest/api",
+    "swift:export": "npm run swift:export -w @accent-quest/api",
     "db:generate": "npm run db:generate -w @accent-quest/api",
     "db:migrate": "npm run db:migrate -w @accent-quest/api",
     "audio:generate": "npm run audio:generate -w @accent-quest/api",
