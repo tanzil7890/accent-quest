@@ -40,7 +40,9 @@ export interface ApiError {
 /* ---------------- progress ---------------- */
 
 const score = z.number().min(0).max(100);
-const subscore = score.nullable();
+// "Nullable" request fields also accept the key being left out (Swift and other generated
+// clients omit nil values): missing means null.
+const subscore = score.nullable().default(null);
 
 export const ItemResultSchema = z.object({
   exerciseId: z.string().min(1).max(80),
@@ -80,9 +82,9 @@ export const ItemResultSchema = z.object({
       pausesPerMin: z.number().min(0).max(200),
       clarity: score,
       fluency: score,
-      prosody: score.nullable(),
-      rhythm: score.nullable(),
-      pitchRange: z.number().min(0).max(60).nullable(),
+      prosody: score.nullable().default(null),
+      rhythm: score.nullable().default(null),
+      pitchRange: z.number().min(0).max(60).nullable().default(null),
       seconds: z.number().min(0).max(600),
     })
     .optional(),
@@ -96,7 +98,7 @@ export const ItemResultSchema = z.object({
 
 export const RecordSessionSchema = z.object({
   mode: z.enum(["practice", "exam", "review", "checkup", "booster", "story", "roleplay"]),
-  levelId: z.string().max(40).nullable(),
+  levelId: z.string().max(40).nullable().default(null),
   results: z.array(ItemResultSchema).min(1).max(40),
   kind: z.enum(["quick", "full", "weekly", "speaking"]).optional(),
   target: z.string().max(60).optional(),
@@ -237,7 +239,8 @@ export const SpeechTaskSchema = z.discriminatedUnion("kind", [
     focus: z
       .string()
       .refine((id) => CONFIDENT_AREA_IDS.has(id))
-      .nullable(),
+      .nullable()
+      .default(null),
     /** Answers: the question, and the time limit in seconds. */
     prompt: said(400).optional(),
     limit: z.number().int().min(5).max(120).optional(),

@@ -71,6 +71,15 @@ final class DecodingTests: XCTestCase {
         XCTAssertEqual(messages.count, 7)
     }
 
+    /// Swift leaves nil values out when encoding; the server treats a missing nullable field as null.
+    func testOptionalFieldsAreLeftOut() throws {
+        let json = #"{"mode":"review","levelId":null,"results":[{"exerciseId":"x","score":50}]}"#
+        let body = try JSONDecoder().decode(Components.Schemas.RecordSession.self, from: Data(json.utf8))
+        XCTAssertNil(body.levelId)
+        let encoded = String(decoding: try JSONEncoder().encode(body), as: UTF8.self)
+        XCTAssertFalse(encoded.contains("levelId"), "omitted, and the server reads it as null")
+    }
+
     func testRequestsEncode() throws {
         let request = Components.Schemas.LessonRequest.practice(.init(mode: .practice, levelId: "tense-lax"))
         let json = String(decoding: try JSONEncoder().encode(request), as: UTF8.self)

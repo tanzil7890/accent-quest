@@ -2,7 +2,7 @@ import { z } from "zod";
 
 /** What the app sends the coach after a session: text and measured issues only — never audio. */
 export const CoachRequestSchema = z.object({
-  level: z.object({ title: z.string().max(80), skill: z.string().max(80) }).nullable(),
+  level: z.object({ title: z.string().max(80), skill: z.string().max(80) }).nullable().default(null),
   mode: z.enum(["practice", "exam", "review"]),
   score: z.number().min(0).max(100),
   items: z

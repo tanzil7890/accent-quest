@@ -1,0 +1,12 @@
+// Accent Quest app settings. Values reach the app through Config/Info.plist.
+
+// The backend (apps/api). "/$()/" keeps "//" from starting an xcconfig comment.
+// Simulator: localhost is this Mac. A real iPhone: use the Mac's network address
+// (e.g. http:/$()/192.168.1.20:4000) or the Railway URL.
+AQ_API_BASE_URL = http:/$()/localhost:4000
+
+// Clerk publishable key: set in Secrets.xcconfig (git-ignored). `npm run ios:secrets`
+// copies it from apps/web/.env.local; or copy Secrets.example.xcconfig by hand.
+AQ_CLERK_PUBLISHABLE_KEY =
+
+#include? "Secrets.xcconfig"

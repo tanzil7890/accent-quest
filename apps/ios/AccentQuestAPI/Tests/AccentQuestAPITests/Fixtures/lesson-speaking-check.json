@@ -12,12 +12,12 @@
   "minutes": 4,
   "items": [
     {
-      "key": "dx-speaking-all-10-0",
+      "key": "dx-speaking-all-9-0",
       "ex": {
         "kind": "reframe",
-        "weak": "Sorry, I just wanted to quickly ask if the report might be ready soon?",
-        "model": "When will the report be ready?",
-        "id": "dx-speaking-all-10"
+        "weak": "I think maybe we could kind of try a different approach?",
+        "model": "Let's try a different approach.",
+        "id": "dx-speaking-all-9"
       },
       "section": "Say it with confidence",
       "role": "check",
@@ -25,8 +25,8 @@
         "kind": "speaking",
         "exercise": "reframe",
         "focus": null,
-        "weak": "Sorry, I just wanted to quickly ask if the report might be ready soon?",
-        "model": "When will the report be ready?"
+        "weak": "I think maybe we could kind of try a different approach?",
+        "model": "Let's try a different approach."
       },
       "attempts": {
         "max": 1,
@@ -64,34 +64,7 @@
       }
     },
     {
-      "key": "dx-speaking-all-3-2",
-      "ex": {
-        "kind": "answer",
-        "prompt": "What's one change your company should make, and why?",
-        "seconds": 40,
-        "id": "dx-speaking-all-3"
-      },
-      "section": "Answer the question",
-      "role": "check",
-      "speech": {
-        "kind": "speaking",
-        "exercise": "answer",
-        "focus": null,
-        "prompt": "What's one change your company should make, and why?",
-        "limit": 40
-      },
-      "attempts": {
-        "max": 1,
-        "showModel": false,
-        "autoPlay": null
-      },
-      "label": {
-        "kind": "section",
-        "text": "Answer the question"
-      }
-    },
-    {
-      "key": "dx-speaking-all-0-3",
+      "key": "dx-speaking-all-0-2",
       "ex": {
         "kind": "answer",
         "prompt": "Tell me what you do and why it matters.",
@@ -105,6 +78,33 @@
         "exercise": "answer",
         "focus": null,
         "prompt": "Tell me what you do and why it matters.",
+        "limit": 40
+      },
+      "attempts": {
+        "max": 1,
+        "showModel": false,
+        "autoPlay": null
+      },
+      "label": {
+        "kind": "section",
+        "text": "Answer the question"
+      }
+    },
+    {
+      "key": "dx-speaking-all-3-3",
+      "ex": {
+        "kind": "answer",
+        "prompt": "What's one change your company should make, and why?",
+        "seconds": 40,
+        "id": "dx-speaking-all-3"
+      },
+      "section": "Answer the question",
+      "role": "check",
+      "speech": {
+        "kind": "speaking",
+        "exercise": "answer",
+        "focus": null,
+        "prompt": "What's one change your company should make, and why?",
         "limit": 40
       },
       "attempts": {

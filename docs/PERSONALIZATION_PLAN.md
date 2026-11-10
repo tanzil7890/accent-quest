@@ -602,4 +602,27 @@ Decisions (user): native **Swift** iPhone app later; backend on **Node.js** (Hon
   services, every response validated against the description; `swift test` 5 tests (all fixtures
   decode); typecheck, lint, both production builds.
 
-Next: the iPhone app itself (SwiftUI, Clerk iOS sign-in, audio capture → speech stream).
+### The iPhone app (started)
+
+- `apps/ios/AccentQuest.xcodeproj` (synchronized folder, no project generator), SwiftUI, iOS 17+,
+  Swift 5 mode. Packages: Clerk iOS 1.6.1 (ClerkKit + ClerkKitUI `AuthView`), the local
+  AccentQuestAPI client.
+- Screens: sign-in, onboarding (choices from `/v1/options`), Learn (`/v1/home`: quests, next step,
+  suggestions, level path), level (`/v1/levels/{id}`), the lesson player (every exercise kind,
+  check-up adaptation, interviewer and role-play follow-ups, result), Progress, Settings.
+- Speech: AVAudioEngine → 16 kHz Int16 → `/v1/speech/stream`; scripted items stop by themselves;
+  free speech has a countdown and Stop; a local copy for "Play yours". Model voice: pre-made
+  clips (`/v1/audio`) or `/v1/tts`, slow = 70% with pitch kept.
+- Backend changes for native clients: tokens without `azp` (Clerk native SDK) are accepted
+  (Clerk's `authorizedParties` rejects them); nullable request fields may be omitted (Swift's
+  encoder drops nil); saved issues are capped at 12 (a long free answer could fail to save — also
+  on the website).
+- Debug harness: `npm run test-server` (a local API with one test token, temporary learner) and
+  the app's `AQ_API_URL` / `AQ_TEST_TOKEN` / `AQ_MIC_FILE` (debug builds only).
+- Verified in the iPhone 17 simulator (iOS 26.5): Clerk sign-in screen; onboarding → home →
+  an accent lesson (listening drills, a spoken word scored by Azure, skips) → saved (XP, streak,
+  quests updated); a Clear & Confident answer scored with Whisper + Claude (seven areas, tip,
+  tighter version); progress and settings.
+
+Next for the app: editing settings in the app, the check-up intro screens, plan and weekly report
+screens, icons and a launch screen, TestFlight.

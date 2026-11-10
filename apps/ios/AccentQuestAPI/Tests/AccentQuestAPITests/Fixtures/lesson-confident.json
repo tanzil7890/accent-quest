@@ -27,7 +27,28 @@
   "minutes": null,
   "items": [
     {
-      "key": "cc-point-7-0",
+      "key": "cc-point-6-0",
+      "ex": {
+        "kind": "choice",
+        "question": "Your manager asks, “Are we ready to launch?” Which answer leads with the point?",
+        "options": [
+          "Well, we've been testing a lot, and there were some issues last week, but mostly it's going okay…",
+          "Not yet. We need one more week to fix two bugs, and then we're ready."
+        ],
+        "answer": 1,
+        "explain": "The second answer gives the bottom line in the first two words, then the reason.",
+        "id": "cc-point-6"
+      },
+      "speech": null,
+      "attempts": {
+        "max": 1,
+        "showModel": true,
+        "autoPlay": null
+      },
+      "label": null
+    },
+    {
+      "key": "cc-point-7-1",
       "ex": {
         "kind": "choice",
         "question": "Which opening is strongest for a status update?",
@@ -49,43 +70,20 @@
       "label": null
     },
     {
-      "key": "cc-point-6-1",
+      "key": "cc-fillers-5-2",
       "ex": {
-        "kind": "choice",
-        "question": "Your manager asks, “Are we ready to launch?” Which answer leads with the point?",
-        "options": [
-          "Well, we've been testing a lot, and there were some issues last week, but mostly it's going okay…",
-          "Not yet. We need one more week to fix two bugs, and then we're ready."
-        ],
-        "answer": 1,
-        "explain": "The second answer gives the bottom line in the first two words, then the reason.",
-        "id": "cc-point-6"
-      },
-      "speech": null,
-      "attempts": {
-        "max": 1,
-        "showModel": true,
-        "autoPlay": null
-      },
-      "label": null
-    },
-    {
-      "key": "cc-fillers-2-2",
-      "ex": {
-        "kind": "answer",
-        "prompt": "What's a decision you made recently, and why?",
-        "seconds": 30,
-        "aim": "Pause instead of “um”",
-        "id": "cc-fillers-2"
+        "kind": "deliver",
+        "text": "Our goal this year is simple. Grow revenue. Keep our customers. And build a team we're proud of.",
+        "aim": "Pause at each full stop. No fillers.",
+        "id": "cc-fillers-5"
       },
       "role": "focus",
       "area": "cc-fillers",
       "speech": {
         "kind": "speaking",
-        "exercise": "answer",
+        "exercise": "deliver",
         "focus": "cc-fillers",
-        "prompt": "What's a decision you made recently, and why?",
-        "limit": 30
+        "script": "Our goal this year is simple. Grow revenue. Keep our customers. And build a team we're proud of."
       },
       "attempts": {
         "max": 3,
@@ -98,7 +96,29 @@
       }
     },
     {
-      "key": "cc-point-9-3",
+      "key": "cc-point-8-3",
+      "ex": {
+        "kind": "reframe",
+        "weak": "I know this is a long story, but in the end I think we should probably say no.",
+        "model": "We should say no. Here's why.",
+        "id": "cc-point-8"
+      },
+      "speech": {
+        "kind": "speaking",
+        "exercise": "reframe",
+        "focus": "cc-point",
+        "weak": "I know this is a long story, but in the end I think we should probably say no.",
+        "model": "We should say no. Here's why."
+      },
+      "attempts": {
+        "max": 3,
+        "showModel": true,
+        "autoPlay": null
+      },
+      "label": null
+    },
+    {
+      "key": "cc-point-9-4",
       "ex": {
         "kind": "reframe",
         "weak": "There's a lot of background here, but I guess the main thing is we might need more budget.",
@@ -120,45 +140,21 @@
       "label": null
     },
     {
-      "key": "cc-point-1-4",
+      "key": "cc-point-5-5",
       "ex": {
         "kind": "answer",
-        "prompt": "Should we hire one more person this quarter? Give your recommendation.",
-        "seconds": 30,
-        "aim": "Recommendation first",
-        "model": "Yes, we should hire one engineer now. We're turning away work, and the hire pays for itself in three months.",
-        "id": "cc-point-1"
+        "prompt": "Option A or option B — which do you prefer?",
+        "seconds": 25,
+        "aim": "Choice first",
+        "model": "Option B. It costs a little more, but it's faster and easier to support.",
+        "id": "cc-point-5"
       },
       "speech": {
         "kind": "speaking",
         "exercise": "answer",
         "focus": "cc-point",
-        "prompt": "Should we hire one more person this quarter? Give your recommendation.",
-        "limit": 30
-      },
-      "attempts": {
-        "max": 3,
-        "showModel": true,
-        "autoPlay": null
-      },
-      "label": null
-    },
-    {
-      "key": "cc-point-0-5",
-      "ex": {
-        "kind": "answer",
-        "prompt": "What does your team or company do?",
-        "seconds": 30,
-        "aim": "Bottom line first",
-        "model": "We help small clinics fill empty appointments. Clinics that use us see twenty percent more patients every week.",
-        "id": "cc-point-0"
-      },
-      "speech": {
-        "kind": "speaking",
-        "exercise": "answer",
-        "focus": "cc-point",
-        "prompt": "What does your team or company do?",
-        "limit": 30
+        "prompt": "Option A or option B — which do you prefer?",
+        "limit": 25
       },
       "attempts": {
         "max": 3,

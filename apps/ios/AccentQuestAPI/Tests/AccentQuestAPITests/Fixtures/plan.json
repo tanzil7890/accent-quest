@@ -454,35 +454,35 @@
   ],
   "events": [
     {
-      "id": "06a04234-0742-4434-830a-6884ac817e86",
+      "id": "5804e06f-837b-4d3f-bd4d-fc299b912bca",
       "at": "2026-09-06T10:00:00.000Z",
       "target": "word-stress",
       "kind": "maintenance",
       "reason": "Word stress is at 81 now. It leaves your focus list and moves to regular review."
     },
     {
-      "id": "6b3d5579-d101-49c1-b4ba-53530a86428c",
+      "id": "28c5189e-c832-4625-894f-c9a19bf18b0b",
       "at": "2026-09-06T10:00:00.000Z",
       "target": "word-stress",
       "kind": "review",
       "reason": "Word stress is stable now, so it moves to spaced review: a quick check in 3 days, then 7, 14 and 30."
     },
     {
-      "id": "11095a91-6ece-487b-ac8a-9f294c60c00d",
+      "id": "0952a682-9555-411c-9d85-b4cafea16827",
       "at": "2026-09-06T10:00:00.000Z",
       "target": "word-stress",
       "kind": "stage",
       "reason": "Word stress moved up: Learning → Stable."
     },
     {
-      "id": "c87e5c85-97f5-4f4d-9068-069f4c8b1850",
+      "id": "5d909306-c27e-4177-8c9c-d02ab49bf5f3",
       "at": "2026-09-06T10:00:00.000Z",
       "target": "th-sounds",
       "kind": "stage",
       "reason": "TH sounds moved up: Learning → Improving."
     },
     {
-      "id": "01c708e2-3edb-4e0f-87e6-bf88ddfeb3cd",
+      "id": "dd83de72-0d9f-4d75-85c8-4e9191f86339",
       "at": "2026-09-04T10:00:00.000Z",
       "target": "tense-lax",
       "kind": "stage",

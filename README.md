@@ -6,7 +6,7 @@ confidently** (the Clear & Confident course). Learners speak out loud, get score
 
 ## Architecture
 
-One repository (npm workspaces), three parts plus the iPhone app's API package:
+One repository (npm workspaces for the TypeScript parts), plus the iPhone app:
 
 ```
                  ┌───────────────────────────────┐
@@ -16,11 +16,9 @@ One repository (npm workspaces), three parts plus the iPhone app's API package:
           /v1 API (JSON, Bearer token) + live speech stream (WebSocket)
                  ┌───────────────┴───────────────┐
       ┌──────────▼───────────┐       ┌───────────▼──────────┐
-      │ apps/web (Next.js)   │       │ iPhone app (Swift)   │
-      │ http://localhost:3457│       │ planned; its API     │
-      └──────────────────────┘       │ client is ready:     │
-                                     │ apps/ios/AccentQuestAPI
-                                     └──────────────────────┘
+      │ apps/web (Next.js)   │       │ apps/ios (SwiftUI)   │
+      │ http://localhost:3457│       │ iPhone app           │
+      └──────────────────────┘       └──────────────────────┘
       packages/core — shared TypeScript: curriculum, scoring formulas, progress rules,
       types and the API contract (used by the backend and the website)
 ```
@@ -40,9 +38,10 @@ One repository (npm workspaces), three parts plus the iPhone app's API package:
   (`packages/core/src/lessons.ts`, `views.ts`), so web and iPhone always agree.
 - **apps/web** — the Next.js website. It has no API routes of its own: everything goes through
   `src/lib/api.ts` to the backend, with the signed-in learner's token.
-- **apps/ios/AccentQuestAPI** — a Swift package with the typed API client for the iPhone app,
-  generated from the OpenAPI description (Apple's swift-openapi-generator). Its tests decode real
-  responses with the generated models. See its README.
+- **apps/ios** — the native iPhone app (SwiftUI, iOS 17+, Clerk sign-in). It shows the lessons
+  and screens the backend builds and streams the microphone for scoring; see
+  [apps/ios/README.md](apps/ios/README.md). Its API client (`apps/ios/AccentQuestAPI`) is
+  generated from the OpenAPI description, and its tests decode real responses.
 - **packages/core** — plain TypeScript with no browser or server dependencies. Request shapes
   live in `contract.ts`; the backend validates with them and generates the OpenAPI description from them.
 - **OpenAPI** — `GET /v1/openapi.json` describes every route and every request and response in
@@ -59,11 +58,13 @@ cp apps/web/.env.example apps/web/.env.local   # website: Clerk keys + NEXT_PUBL
 npm run db:migrate           # once: create the database tables
 npm run audio:generate       # once, after adding OPENAI_API_KEY
 npm run dev                  # backend on :4000 and website on :3457 together
-npm test                     # 352 logic checks (scoring, rules, lessons, screens, API description …)
+npm test                     # 355 logic checks (scoring, rules, lessons, screens, API description …)
 npm run smoke                # every API route + the speech stream end to end, temporary learner (a few cents)
 npm run schemas              # after changing a request or response type: regenerate the API schemas
 npm run swift:export         # copy the API description + sample responses into the Swift package
 (cd apps/ios/AccentQuestAPI && swift test)   # the Swift client builds and decodes real responses
+npm run ios:secrets          # the iPhone app's Clerk key (from apps/web/.env.local), then open apps/ios in Xcode
+npm run test-server          # debug: a local API for the simulator without sign-in (see apps/ios/README.md)
 npm run typecheck            # all three packages
 npm run build                # backend bundle (apps/api/dist) + website
 ```
@@ -281,7 +282,9 @@ apps/web/                       the website (Next.js)
   src/proxy.ts                    Clerk on every page; signed-out visitors go to sign-in
   public/audio/                   pre-generated model voice clips
 
-apps/ios/AccentQuestAPI/        Swift package: the iPhone app's typed API client (generated)
+apps/ios/                       the iPhone app (SwiftUI) — see apps/ios/README.md
+  AccentQuest/                    app source: sign-in, screens, lesson player, microphone and speech stream
+  AccentQuestAPI/                 Swift package: the typed API client (generated from the OpenAPI description)
 ```
 
 ## Notes and limits

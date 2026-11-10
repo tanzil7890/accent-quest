@@ -346,6 +346,10 @@ const subscoresOf = (a: Assessment) => ({
   prosody: a.prosody === null ? null : Math.round(a.prosody),
 });
 
+/** Issues saved with a result: the worst first, as many as a saved result may carry (ItemResultSchema). */
+export const MAX_FOUND = 12;
+const foundOf = (issues: Issue[]) => issues.slice(0, MAX_FOUND).map(({ word, kind, expected, heard }) => ({ word, kind, expected, heard }));
+
 /** Highest score a single word can get when one of its sounds was replaced by another. */
 export const SUBSTITUTION_CAP = 55;
 
@@ -370,7 +374,7 @@ export function assessWord(word: string, contrast: string | undefined, a: Assess
     // meaningful on one word (Azure reports fluency 0 when the word is mispronounced).
     issues: issues.slice(0, 3).map(describeIssue),
     details: issues.slice(0, 3).map(explainIssue),
-    found: issues.map(({ word, kind, expected, heard }) => ({ word, kind, expected, heard })),
+    found: foundOf(issues),
     phonemes: phonemeStats(a),
     quality: isLowQuality(a) ? "low" : undefined,
   };
@@ -388,7 +392,7 @@ export function assessPhrase(text: string, a: Assessment): SpeechScore {
     subscores: subscoresOf(a),
     issues: issues.slice(0, 3).map(describeIssue),
     details: issues.slice(0, 3).map(explainIssue),
-    found: issues.map(({ word, kind, expected, heard }) => ({ word, kind, expected, heard })),
+    found: foundOf(issues),
     phonemes: phonemeStats(a),
     rhythm: rhythmOf(a) ?? undefined,
     quality: isLowQuality(a) ? "low" : undefined,
@@ -418,7 +422,7 @@ export function assessTalk(a: Assessment, pitch: PitchPoint[]): SpeechScore {
     subscores: subscoresOf(a),
     issues: issues.slice(0, 3).map(describeIssue),
     details: issues.slice(0, 3).map(explainIssue),
-    found: issues.map(({ word, kind, expected, heard }) => ({ word, kind, expected, heard })),
+    found: foundOf(issues),
     phonemes: phonemeStats(a),
     rhythm: rhythmOf(a) ?? undefined,
     speech: metrics ?? undefined,

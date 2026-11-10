@@ -4,7 +4,7 @@ import { evaluateLevel } from "@accent-quest/core/mastery";
 import { LEVELS } from "@accent-quest/core/curriculum";
 import { buildLevelSession, isSpeaking } from "@accent-quest/core/session";
 import type { AppState, SessionRecord, Track } from "@accent-quest/core/types";
-import { parseAzureResult, assessWord, assessPhrase, assessIntonation, findIssues } from "@accent-quest/core/assessment";
+import { parseAzureResult, assessWord, assessPhrase, assessIntonation, assessTalk, findIssues } from "@accent-quest/core/assessment";
 import { SOUNDS, fixFor } from "@accent-quest/core/phonemes";
 import { applySession, emptyState, ProgressError } from "@accent-quest/core/progress";
 import { createPcm16Resampler } from "@accent-quest/core/resample";
@@ -65,6 +65,7 @@ import { buildSchemas, SCHEMAS_FILE } from "./build-schemas";
 import { at, day, lessonOf, resultsFor, sampleLearners } from "./sample-learner";
 import { SWIFT_OPENAPI, swiftOpenapiText } from "./export-swift";
 import { openapiDocument } from "../src/openapi";
+import { clerkAuthenticator, partyAllowed } from "../src/auth";
 
 let fails = 0;
 const ok = (cond: boolean, msg: string, extra?: unknown) => {
@@ -1499,6 +1500,48 @@ await (async () => {
   ok(home.courses.length === 2 && home.courses[0].path.flatMap((p) => p.levels).length === LEVELS.length && home.courses[0].daily.cta.action.type !== "screen", "home: both courses, the whole path, a next step");
   const prog = progressView(st, day(9));
   ok(prog.sessions > 5 && prog.courses[0].skills.length > 0 && prog.badges.find((b) => b.id === "first-words")?.got === true && prog.heatmap.days.length === 91, "progress: sessions, skills, badges, activity");
+})();
+
+/* ---------------- a long free answer still saves ---------------- */
+{
+  const many: Assessment = {
+    text: "long answer",
+    accuracy: 60,
+    fluency: 70,
+    completeness: 100,
+    prosody: 70,
+    pron: 62,
+    words: Array.from({ length: 40 }, (_, i) => ({
+      word: `word${i}`,
+      score: 40,
+      errorType: "Mispronunciation",
+      monotone: false,
+      offset: i * 0.4,
+      duration: 0.3,
+      phonemes: [{ phoneme: "θ", score: 30, heard: "s" }, { phoneme: "ɪ", score: 45 }],
+    })),
+  };
+  const talkScore = assessTalk(many, []);
+  ok(
+    talkScore.found!.length === 12 && ItemResultSchema.safeParse({ exerciseId: "x", score: talkScore.score, issues: talkScore.found }).success,
+    "a free answer with dozens of mistakes keeps the worst 12 issues, so the check-up still saves",
+  );
+}
+
+/* ---------------- sign-in: website and iPhone tokens ---------------- */
+await (async () => {
+  const web = ["http://localhost:3457"];
+  ok(partyAllowed("http://localhost:3457", web) && partyAllowed(undefined, web) && !partyAllowed("https://evil.example", web), "tokens: our website or the native app, not another site");
+  const fake = (claims: Record<string, unknown> | null, isAuthenticated = true) => async () => ({
+    isAuthenticated,
+    toAuth: () => ({ userId: "user_1", orgId: null, orgRole: null, sessionClaims: claims }),
+  });
+  const req = new Request("http://api.local/v1/me");
+  const app = await clerkAuthenticator(web, fake({ sub: "user_1" }))(req);
+  const site = await clerkAuthenticator(web, fake({ sub: "user_1", azp: "http://localhost:3457" }))(req);
+  const other = await clerkAuthenticator(web, fake({ sub: "user_1", azp: "https://evil.example" }))(req);
+  const signedOut = await clerkAuthenticator(web, fake(null, false))(req);
+  ok(app?.userId === "user_1" && site?.userId === "user_1" && other === null && signedOut === null, "iPhone tokens (no azp) are accepted; other sites' tokens are not");
 })();
 
 console.log(fails ? `\n${fails} FAILED` : "\nALL PASSED");

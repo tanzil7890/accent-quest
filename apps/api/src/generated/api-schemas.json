@@ -728,6 +728,7 @@
     "type": "object",
     "properties": {
       "level": {
+        "default": null,
         "anyOf": [
           {
             "type": "object",
@@ -810,7 +811,6 @@
       }
     },
     "required": [
-      "level",
       "mode",
       "score",
       "items",
@@ -1596,6 +1596,7 @@
               "type": "object",
               "properties": {
                 "accuracy": {
+                  "default": null,
                   "anyOf": [
                     {
                       "type": "number",
@@ -1608,6 +1609,7 @@
                   ]
                 },
                 "fluency": {
+                  "default": null,
                   "anyOf": [
                     {
                       "type": "number",
@@ -1620,6 +1622,7 @@
                   ]
                 },
                 "completeness": {
+                  "default": null,
                   "anyOf": [
                     {
                       "type": "number",
@@ -1632,6 +1635,7 @@
                   ]
                 },
                 "prosody": {
+                  "default": null,
                   "anyOf": [
                     {
                       "type": "number",
@@ -1643,13 +1647,7 @@
                     }
                   ]
                 }
-              },
-              "required": [
-                "accuracy",
-                "fluency",
-                "completeness",
-                "prosody"
-              ]
+              }
             },
             "issues": {
               "maxItems": 12,
@@ -1771,6 +1769,7 @@
                   "maximum": 100
                 },
                 "prosody": {
+                  "default": null,
                   "anyOf": [
                     {
                       "type": "number",
@@ -1783,6 +1782,7 @@
                   ]
                 },
                 "rhythm": {
+                  "default": null,
                   "anyOf": [
                     {
                       "type": "number",
@@ -1795,6 +1795,7 @@
                   ]
                 },
                 "pitchRange": {
+                  "default": null,
                   "anyOf": [
                     {
                       "type": "number",
@@ -1817,9 +1818,6 @@
                 "pausesPerMin",
                 "clarity",
                 "fluency",
-                "prosody",
-                "rhythm",
-                "pitchRange",
                 "seconds"
               ]
             },
@@ -3522,6 +3520,7 @@
         ]
       },
       "levelId": {
+        "default": null,
         "anyOf": [
           {
             "type": "string",
@@ -3574,6 +3573,7 @@
               "type": "object",
               "properties": {
                 "accuracy": {
+                  "default": null,
                   "anyOf": [
                     {
                       "type": "number",
@@ -3586,6 +3586,7 @@
                   ]
                 },
                 "fluency": {
+                  "default": null,
                   "anyOf": [
                     {
                       "type": "number",
@@ -3598,6 +3599,7 @@
                   ]
                 },
                 "completeness": {
+                  "default": null,
                   "anyOf": [
                     {
                       "type": "number",
@@ -3610,6 +3612,7 @@
                   ]
                 },
                 "prosody": {
+                  "default": null,
                   "anyOf": [
                     {
                       "type": "number",
@@ -3621,13 +3624,7 @@
                     }
                   ]
                 }
-              },
-              "required": [
-                "accuracy",
-                "fluency",
-                "completeness",
-                "prosody"
-              ]
+              }
             },
             "issues": {
               "maxItems": 12,
@@ -3749,6 +3746,7 @@
                   "maximum": 100
                 },
                 "prosody": {
+                  "default": null,
                   "anyOf": [
                     {
                       "type": "number",
@@ -3761,6 +3759,7 @@
                   ]
                 },
                 "rhythm": {
+                  "default": null,
                   "anyOf": [
                     {
                       "type": "number",
@@ -3773,6 +3772,7 @@
                   ]
                 },
                 "pitchRange": {
+                  "default": null,
                   "anyOf": [
                     {
                       "type": "number",
@@ -3795,9 +3795,6 @@
                 "pausesPerMin",
                 "clarity",
                 "fluency",
-                "prosody",
-                "rhythm",
-                "pitchRange",
                 "seconds"
               ]
             },
@@ -3842,7 +3839,6 @@
     },
     "required": [
       "mode",
-      "levelId",
       "results"
     ]
   },
@@ -4503,6 +4499,7 @@
                 ]
               },
               "focus": {
+                "default": null,
                 "type": [
                   "string",
                   "null"
@@ -4536,8 +4533,7 @@
             },
             "required": [
               "kind",
-              "exercise",
-              "focus"
+              "exercise"
             ]
           }
         ]
@@ -5137,6 +5133,7 @@
                 ]
               },
               "focus": {
+                "default": null,
                 "type": [
                   "string",
                   "null"
@@ -5170,8 +5167,7 @@
             },
             "required": [
               "kind",
-              "exercise",
-              "focus"
+              "exercise"
             ]
           }
         ]

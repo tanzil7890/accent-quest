@@ -716,6 +716,7 @@
         "type": "object",
         "properties": {
           "level": {
+            "default": null,
             "type": [
               "object",
               "null"
@@ -794,7 +795,6 @@
           }
         },
         "required": [
-          "level",
           "mode",
           "score",
           "items",
@@ -1566,6 +1566,7 @@
                   "type": "object",
                   "properties": {
                     "accuracy": {
+                      "default": null,
                       "type": [
                         "number",
                         "null"
@@ -1574,6 +1575,7 @@
                       "maximum": 100
                     },
                     "fluency": {
+                      "default": null,
                       "type": [
                         "number",
                         "null"
@@ -1582,6 +1584,7 @@
                       "maximum": 100
                     },
                     "completeness": {
+                      "default": null,
                       "type": [
                         "number",
                         "null"
@@ -1590,6 +1593,7 @@
                       "maximum": 100
                     },
                     "prosody": {
+                      "default": null,
                       "type": [
                         "number",
                         "null"
@@ -1597,13 +1601,7 @@
                       "minimum": 0,
                       "maximum": 100
                     }
-                  },
-                  "required": [
-                    "accuracy",
-                    "fluency",
-                    "completeness",
-                    "prosody"
-                  ]
+                  }
                 },
                 "issues": {
                   "maxItems": 12,
@@ -1725,6 +1723,7 @@
                       "maximum": 100
                     },
                     "prosody": {
+                      "default": null,
                       "type": [
                         "number",
                         "null"
@@ -1733,6 +1732,7 @@
                       "maximum": 100
                     },
                     "rhythm": {
+                      "default": null,
                       "type": [
                         "number",
                         "null"
@@ -1741,6 +1741,7 @@
                       "maximum": 100
                     },
                     "pitchRange": {
+                      "default": null,
                       "type": [
                         "number",
                         "null"
@@ -1759,9 +1760,6 @@
                     "pausesPerMin",
                     "clarity",
                     "fluency",
-                    "prosody",
-                    "rhythm",
-                    "pitchRange",
                     "seconds"
                   ]
                 },
@@ -3416,6 +3414,7 @@
             ]
           },
           "levelId": {
+            "default": null,
             "type": [
               "string",
               "null"
@@ -3464,6 +3463,7 @@
                   "type": "object",
                   "properties": {
                     "accuracy": {
+                      "default": null,
                       "type": [
                         "number",
                         "null"
@@ -3472,6 +3472,7 @@
                       "maximum": 100
                     },
                     "fluency": {
+                      "default": null,
                       "type": [
                         "number",
                         "null"
@@ -3480,6 +3481,7 @@
                       "maximum": 100
                     },
                     "completeness": {
+                      "default": null,
                       "type": [
                         "number",
                         "null"
@@ -3488,6 +3490,7 @@
                       "maximum": 100
                     },
                     "prosody": {
+                      "default": null,
                       "type": [
                         "number",
                         "null"
@@ -3495,13 +3498,7 @@
                       "minimum": 0,
                       "maximum": 100
                     }
-                  },
-                  "required": [
-                    "accuracy",
-                    "fluency",
-                    "completeness",
-                    "prosody"
-                  ]
+                  }
                 },
                 "issues": {
                   "maxItems": 12,
@@ -3623,6 +3620,7 @@
                       "maximum": 100
                     },
                     "prosody": {
+                      "default": null,
                       "type": [
                         "number",
                         "null"
@@ -3631,6 +3629,7 @@
                       "maximum": 100
                     },
                     "rhythm": {
+                      "default": null,
                       "type": [
                         "number",
                         "null"
@@ -3639,6 +3638,7 @@
                       "maximum": 100
                     },
                     "pitchRange": {
+                      "default": null,
                       "type": [
                         "number",
                         "null"
@@ -3657,9 +3657,6 @@
                     "pausesPerMin",
                     "clarity",
                     "fluency",
-                    "prosody",
-                    "rhythm",
-                    "pitchRange",
                     "seconds"
                   ]
                 },
@@ -3704,7 +3701,6 @@
         },
         "required": [
           "mode",
-          "levelId",
           "results"
         ]
       },
@@ -4358,6 +4354,7 @@
                     ]
                   },
                   "focus": {
+                    "default": null,
                     "type": [
                       "string",
                       "null"
@@ -4391,8 +4388,7 @@
                 },
                 "required": [
                   "kind",
-                  "exercise",
-                  "focus"
+                  "exercise"
                 ]
               }
             ]
@@ -4985,6 +4981,7 @@
                     ]
                   },
                   "focus": {
+                    "default": null,
                     "type": [
                       "string",
                       "null"
@@ -5018,8 +5015,7 @@
                 },
                 "required": [
                   "kind",
-                  "exercise",
-                  "focus"
+                  "exercise"
                 ]
               }
             ]
