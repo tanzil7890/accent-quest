@@ -1,0 +1,392 @@
+{
+  "recommended": [
+    {
+      "id": "checkup:auto",
+      "track": "accent",
+      "icon": "checkup",
+      "title": "Your first check-up",
+      "detail": "6 min · orders your course around what you need",
+      "quote": null,
+      "score": null,
+      "due": true,
+      "locked": null,
+      "action": {
+        "type": "checkup",
+        "kind": "auto"
+      },
+      "call": null
+    }
+  ],
+  "everyday": [
+    {
+      "id": "review",
+      "track": null,
+      "icon": "review",
+      "title": "Daily review",
+      "detail": "A quick mix of everything you've graduated",
+      "quote": null,
+      "score": null,
+      "due": false,
+      "locked": "Graduate your first level to unlock it.",
+      "action": {
+        "type": "review"
+      },
+      "call": null
+    }
+  ],
+  "fromCalls": null,
+  "courses": [
+    {
+      "track": "accent",
+      "name": "Accent",
+      "emoji": "🇺🇸",
+      "sections": [
+        {
+          "id": "accent-checkups",
+          "title": "Check-ups",
+          "sub": "Measure your accent and keep your plan up to date.",
+          "items": [
+            {
+              "id": "checkup:auto",
+              "track": "accent",
+              "icon": "checkup",
+              "title": "Your first check-up",
+              "detail": "6 min · orders your course around what you need",
+              "quote": null,
+              "score": null,
+              "due": true,
+              "locked": null,
+              "action": {
+                "type": "checkup",
+                "kind": "auto"
+              },
+              "call": null
+            }
+          ]
+        },
+        {
+          "id": "accent-story",
+          "title": "Stories",
+          "sub": "One short chapter a day, full of your focus sounds.",
+          "items": [
+            {
+              "id": "story",
+              "track": "accent",
+              "icon": "story",
+              "title": "Your story",
+              "detail": "Written for your focus sounds",
+              "quote": null,
+              "score": null,
+              "due": false,
+              "locked": "Unlocks after a few lessons.",
+              "action": {
+                "type": "story"
+              },
+              "call": null
+            }
+          ]
+        },
+        {
+          "id": "accent-roleplays",
+          "title": "Role-plays",
+          "sub": "Real conversations, five turns each.",
+          "items": [
+            {
+              "id": "roleplay:client-call",
+              "track": "accent",
+              "icon": "roleplay",
+              "title": "Client call",
+              "detail": "5 turns · fits your goal",
+              "quote": "Hi! Thanks for joining. Can you give me a quick update on where the project stands?",
+              "score": null,
+              "due": false,
+              "locked": "Needs speech scoring, which isn't set up on this server.",
+              "action": {
+                "type": "roleplay",
+                "scenario": "client-call"
+              },
+              "call": null
+            },
+            {
+              "id": "roleplay:team-meeting",
+              "track": "accent",
+              "icon": "roleplay",
+              "title": "Team meeting",
+              "detail": "5 turns · fits your goal",
+              "quote": "Morning, everyone. Let's start with you — what did you work on this week?",
+              "score": null,
+              "due": false,
+              "locked": "Needs speech scoring, which isn't set up on this server.",
+              "action": {
+                "type": "roleplay",
+                "scenario": "team-meeting"
+              },
+              "call": null
+            },
+            {
+              "id": "roleplay:job-interview",
+              "track": "accent",
+              "icon": "roleplay",
+              "title": "Job interview",
+              "detail": "5 turns · fits your goal",
+              "quote": "Thanks for coming in today. To start, could you tell me a little about yourself?",
+              "score": null,
+              "due": false,
+              "locked": "Needs speech scoring, which isn't set up on this server.",
+              "action": {
+                "type": "roleplay",
+                "scenario": "job-interview"
+              },
+              "call": null
+            },
+            {
+              "id": "roleplay:presentation-qa",
+              "track": "accent",
+              "icon": "roleplay",
+              "title": "Questions after a talk",
+              "detail": "5 turns · fits your goal",
+              "quote": "Great talk, thank you. What's the biggest challenge you see with your idea?",
+              "score": null,
+              "due": false,
+              "locked": "Needs speech scoring, which isn't set up on this server.",
+              "action": {
+                "type": "roleplay",
+                "scenario": "presentation-qa"
+              },
+              "call": null
+            },
+            {
+              "id": "roleplay:office-hours",
+              "track": "accent",
+              "icon": "roleplay",
+              "title": "Professor's office hours",
+              "detail": "5 turns",
+              "quote": "Come on in! What would you like to talk about today?",
+              "score": null,
+              "due": false,
+              "locked": "Needs speech scoring, which isn't set up on this server.",
+              "action": {
+                "type": "roleplay",
+                "scenario": "office-hours"
+              },
+              "call": null
+            },
+            {
+              "id": "roleplay:coffee-chat",
+              "track": "accent",
+              "icon": "roleplay",
+              "title": "Coffee with a neighbor",
+              "detail": "5 turns",
+              "quote": "Hey, I don't think we've met — are you new around here?",
+              "score": null,
+              "due": false,
+              "locked": "Needs speech scoring, which isn't set up on this server.",
+              "action": {
+                "type": "roleplay",
+                "scenario": "coffee-chat"
+              },
+              "call": null
+            },
+            {
+              "id": "roleplay:hotel-checkin",
+              "track": "accent",
+              "icon": "roleplay",
+              "title": "Hotel check-in",
+              "detail": "5 turns",
+              "quote": "Good evening, welcome! Do you have a reservation with us?",
+              "score": null,
+              "due": false,
+              "locked": "Needs speech scoring, which isn't set up on this server.",
+              "action": {
+                "type": "roleplay",
+                "scenario": "hotel-checkin"
+              },
+              "call": null
+            },
+            {
+              "id": "roleplay:doctor-visit",
+              "track": "accent",
+              "icon": "roleplay",
+              "title": "Doctor's visit",
+              "detail": "5 turns",
+              "quote": "Hi there, what brings you in today?",
+              "score": null,
+              "due": false,
+              "locked": "Needs speech scoring, which isn't set up on this server.",
+              "action": {
+                "type": "roleplay",
+                "scenario": "doctor-visit"
+              },
+              "call": null
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "track": "confident",
+      "name": "Clear & Confident",
+      "emoji": "🎯",
+      "sections": [
+        {
+          "id": "confident-check",
+          "title": "Speaking check",
+          "sub": "Measures all seven areas on fresh questions.",
+          "items": [
+            {
+              "id": "checkup:speaking",
+              "track": "confident",
+              "icon": "speaking",
+              "title": "Your first speaking check",
+              "detail": "4 min · find your starting point",
+              "quote": null,
+              "score": null,
+              "due": false,
+              "locked": "Needs speech scoring, which isn't set up on this server.",
+              "action": {
+                "type": "checkup",
+                "kind": "speaking"
+              },
+              "call": null
+            }
+          ]
+        },
+        {
+          "id": "confident-roleplays",
+          "title": "Role-plays",
+          "sub": "Real work conversations, scored for clarity and confidence.",
+          "items": [
+            {
+              "id": "roleplay:investor-pitch",
+              "track": "confident",
+              "icon": "roleplay",
+              "title": "Investor pitch",
+              "detail": "5 turns · fits your role",
+              "quote": "Thanks for coming in. So — what are you building, and why now?",
+              "score": null,
+              "due": false,
+              "locked": "Needs speech scoring, which isn't set up on this server.",
+              "action": {
+                "type": "roleplay",
+                "scenario": "investor-pitch"
+              },
+              "call": null
+            },
+            {
+              "id": "roleplay:investor-tough",
+              "track": "confident",
+              "icon": "roleplay",
+              "title": "The investor's tough question",
+              "detail": "5 turns · fits your role",
+              "quote": "I'll be honest: I've seen ten companies like yours this month. Why are you different?",
+              "score": null,
+              "due": false,
+              "locked": "Needs speech scoring, which isn't set up on this server.",
+              "action": {
+                "type": "roleplay",
+                "scenario": "investor-tough"
+              },
+              "call": null
+            },
+            {
+              "id": "roleplay:board-update",
+              "track": "confident",
+              "icon": "roleplay",
+              "title": "Board update",
+              "detail": "5 turns · fits your role",
+              "quote": "Let's start with the headline. How was the quarter?",
+              "score": null,
+              "due": false,
+              "locked": "Needs speech scoring, which isn't set up on this server.",
+              "action": {
+                "type": "roleplay",
+                "scenario": "board-update"
+              },
+              "call": null
+            },
+            {
+              "id": "roleplay:say-no-client",
+              "track": "confident",
+              "icon": "roleplay",
+              "title": "Saying no to a client",
+              "detail": "5 turns · fits your role",
+              "quote": "We really need this extra report by next Friday, and we'd expect it at no extra cost. Can you make that happen?",
+              "score": null,
+              "due": false,
+              "locked": "Needs speech scoring, which isn't set up on this server.",
+              "action": {
+                "type": "roleplay",
+                "scenario": "say-no-client"
+              },
+              "call": null
+            },
+            {
+              "id": "roleplay:bad-news-team",
+              "track": "confident",
+              "icon": "roleplay",
+              "title": "Bad news to your team",
+              "detail": "5 turns · fits your role",
+              "quote": "Wait — so the launch is delayed? What happened, and what does this mean for us?",
+              "score": null,
+              "due": false,
+              "locked": "Needs speech scoring, which isn't set up on this server.",
+              "action": {
+                "type": "roleplay",
+                "scenario": "bad-news-team"
+              },
+              "call": null
+            },
+            {
+              "id": "roleplay:price-negotiation",
+              "track": "confident",
+              "icon": "roleplay",
+              "title": "Defending your price",
+              "detail": "5 turns · fits your role",
+              "quote": "Your proposal looks good, but your price is thirty percent higher than the other offer. Why should we pay more?",
+              "score": null,
+              "due": false,
+              "locked": "Needs speech scoring, which isn't set up on this server.",
+              "action": {
+                "type": "roleplay",
+                "scenario": "price-negotiation"
+              },
+              "call": null
+            },
+            {
+              "id": "roleplay:all-hands",
+              "track": "confident",
+              "icon": "roleplay",
+              "title": "Company all-hands",
+              "detail": "5 turns · fits your role",
+              "quote": "Thanks for the update. A lot of us are wondering — where do you see the company a year from now?",
+              "score": null,
+              "due": false,
+              "locked": "Needs speech scoring, which isn't set up on this server.",
+              "action": {
+                "type": "roleplay",
+                "scenario": "all-hands"
+              },
+              "call": null
+            },
+            {
+              "id": "roleplay:ask-for-raise",
+              "track": "confident",
+              "icon": "roleplay",
+              "title": "Asking for a raise",
+              "detail": "5 turns",
+              "quote": "You asked for this meeting — what did you want to talk about?",
+              "score": null,
+              "due": false,
+              "locked": "Needs speech scoring, which isn't set up on this server.",
+              "action": {
+                "type": "roleplay",
+                "scenario": "ask-for-raise"
+              },
+              "call": null
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

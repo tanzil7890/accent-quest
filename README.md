@@ -34,10 +34,14 @@ One repository (npm workspaces for the TypeScript parts), plus the iPhone app:
   (practice, exam, review, booster, story, role-play, check-up) with everything a client needs per
   item: what to send for speech scoring, how many tries, whether to offer the model voice, the
   label. `GET /v1/home`, `/levels/{id}`, `/progress`, `/plan`, `/report/weekly` and `/roleplays`
-  return finished screens. The website computes the same things with the same functions
-  (`packages/core/src/lessons.ts`, `views.ts`), so web and iPhone always agree.
-- **apps/web** — the Next.js website. It has no API routes of its own: everything goes through
-  `src/lib/api.ts` to the backend, with the signed-in learner's token.
+  return finished screens. The website shows the same server-built screens as the app
+  (`src/lib/screens.ts`), so web and iPhone always agree.
+- **apps/web** — the Next.js website, with the same five tabs as the iPhone app: **Learn** (your
+  day and the accent course), **Practice** (everything to practise, most important first),
+  **Tutor** (live calls with Pip in the browser, reports, phrases, memory, Clear & Confident),
+  **Progress** (speaking level, sounds, courses) and **Profile** (totals, courses, achievements,
+  settings). It has no API routes of its own: everything goes through `src/lib/api.ts` to the
+  backend, with the signed-in learner's token.
 - **apps/ios** — the native iPhone app (SwiftUI, iOS 17+, Clerk sign-in). It shows the lessons
   and screens the backend builds and streams the microphone for scoring; see
   [apps/ios/README.md](apps/ios/README.md). Its API client (`apps/ios/AccentQuestAPI`) is
@@ -113,6 +117,9 @@ session is written atomically (session, attempts, sound issues, streak, daily ac
 | `level_progress` | Per level: baseline, best score, practice/exam counts, graduation date |
 | `daily_activity` | XP and sessions per learner per day |
 | `coach_notes` | Each piece of AI coach advice, linked to its session |
+| `tutor_calls` | Each tutor call as text: the plan it followed, what was said with the feedback on each answer, scores and the report |
+| `tutor_memory` | What the tutor remembers (short notes), the learner's goal and course progress |
+| `tutor_phrases` | Phrases saved from calls, with their spaced-review schedule |
 
 Voice recordings are never stored. Schema: `apps/api/src/server/db/schema.ts`. After changing it:
 
@@ -129,6 +136,7 @@ the browser's built-in version, so the app always works. **Settings → AI featu
 | Feature | Service | Key(s) | Fallback |
 | --- | --- | --- | --- |
 | Natural American model voice | OpenAI `gpt-4o-mini-tts`, steered to General American | `OPENAI_API_KEY` (optional `OPENAI_TTS_VOICE`, default `marin`) | Browser speech synthesis |
+| Tutor's voice on calls | ElevenLabs streaming (`eleven_flash_v2_5` by default) | `ELEVENLABS_API_KEY` (optional `ELEVENLABS_TUTOR_VOICE_ID`, `ELEVENLABS_TUTOR_MODEL`) | The OpenAI model voice |
 | Sound-by-sound scoring | Azure AI Speech pronunciation assessment, run by the backend (phoneme scores, what you said instead, fluency, rhythm and intonation) | `AZURE_SPEECH_KEY`, `AZURE_SPEECH_REGION` | Website: browser speech recognition (Chrome, Edge, Safari) for words and sentences |
 | AI coach | Anthropic Claude (`claude-opus-5-5`, structured output) | `ANTHROPIC_API_KEY` | Hidden |
 
@@ -137,6 +145,8 @@ the browser's built-in version, so the app always works. **Settings → AI featu
 - **Voice.** `npm run audio:generate` creates every lesson clip once, at normal and slow speed (about 400 short MP3s, roughly 6,400 characters in total), saves them under `apps/web/public/audio/`, and records them in `apps/web/src/lib/audio-manifest.json`. They're served as static files, so learners never trigger voice charges. Other text, like the coach's practice sentences, goes through the API's `/v1/tts`, which has a length cap, a rate limit and a cache. Re-run the script after editing the curriculum; it only generates missing clips.
 - **Scoring.** The website streams the learner's mic audio (16 kHz PCM) to the API's `/v1/speech/stream`, which passes it to Azure as it arrives, measures pitch on the same audio and sends back the finished score, so results are ready about a second after the learner stops. Words and sentences end by themselves when the learner stops talking. The Azure key never leaves the server, and it works in every browser with a microphone (Firefox included).
 - **Coach.** After each session, the API's `/v1/coach` sends Claude the exercises, scores and measured issues (never audio). Claude returns a summary, one or two sounds to focus on with a concrete fix, and three practice sentences. Server-side refusal fallbacks are enabled. The coach never grades; graduation stays based on measured scores.
+
+- **Tutor's voice.** On a call each sentence is read as soon as it's written and streamed as 24 kHz PCM. With `ELEVENLABS_API_KEY` set, ElevenLabs reads it (each sentence sent with the one before it, so the line flows); otherwise, or if ElevenLabs fails before any audio, the OpenAI voice does, and stays in use for a minute. `npm run voice:try -w @accent-quest/api` times both voices and saves a WAV of each to listen to.
 
 All paid routes are rate-limited per learner in memory (`apps/api/src/server/rate-limit.ts`). If you run more than one server instance, swap that for a shared store such as Redis.
 
@@ -239,6 +249,31 @@ To graduate, you then pass the exam with the bar + 5%. If you fail the exam, you
 
 You get streaks, a daily XP goal, daily quests, an activity heatmap, skill trend bars, badges, and a **daily review** of graduated levels that gives your weakest skills more practice.
 
+### The AI tutor (calls)
+
+A live voice call with the tutor, Pip, in the **Tutor** tab of the iPhone app and the website (the
+Clear & Confident course lives there too). Protocol and details: [docs/TUTOR_CALL.md](docs/TUTOR_CALL.md).
+
+- **Talk like on a phone call.** The microphone streams the whole call; the tutor answers out loud
+  about 2.5 s after you stop, and you can talk over it to interrupt. Help gives ideas for what to say.
+- **Feedback on every answer, during the call:** a better way to say it, real corrections with the
+  rule, unclear words and the sound behind each, pace, filler words and softeners, and the Clear &
+  Confident areas (measured from your own audio, not guessed).
+- **A report after each call:** an estimated level (A2–C2) and five skills (pronunciation,
+  fluency, grammar, vocabulary, confidence) with changes since last time, the one thing to fix,
+  recurring mistakes, phrases to learn (saved for spaced review), word upgrades, sounds to drill
+  (each opens a booster), and the whole conversation with its feedback.
+- **The next call is planned from the last ones** by fixed rules (`planNextCall` in
+  `packages/core/src/tutor.ts`): the weakest skill (switching when one stalls), last call's
+  mistakes and top fix, unclear words, phrases due, your goal and its date, and the next step of a
+  course (interview, meetings, small talk, presenting, everyday English). The tutor remembers short
+  notes from earlier calls (you can read and delete them).
+- **Topics:** today's call, free talk, a mock interview for your job, and 26 real-life situations.
+- **One loop with the courses:** a call counts for the streak and XP, and the sounds and Clear &
+  Confident areas measured in it update the same plans, focus areas and boosters as lessons.
+- **Cost control:** `TUTOR_DAILY_MINUTES` (default 20) per learner per day, calls up to 15 minutes.
+  Live replies use Claude Haiku 5.5, corrections Sonnet 5.5, reports Opus 5.5.
+
 ## Project layout
 
 ```
@@ -276,8 +311,13 @@ apps/api/                       the backend (Node + Hono)
                                   generate-audio, word bank, pools, db-migrate
 
 apps/web/                       the website (Next.js)
-  src/app/                        pages (no API routes)
+  src/app/                        pages (no API routes): learn, practice, tutor (+ call, calls,
+                                  phrases, memory, confident), progress, profile, settings, lessons
   src/lib/api.ts                  calls the backend with the learner's Clerk token
+  src/lib/screens.ts              server-built screens (/home, /practice, /tutor, /progress…), cached
+  src/lib/tutor-call.ts           a call with Pip in the browser (WebSocket, mic, the tutor's voice)
+  src/components/kit.tsx          shared building blocks matching the app (tabs, chips, cards, skills)
+  src/components/tutor/           call feedback, call report, topic tiles, call settings
   src/lib/store.ts                the learner's progress in the browser, loaded from / saved via the API
   src/lib/speech-stream.ts        streams one recording to the backend and gets the score back
   src/lib/tts.ts                  model voice (static clips → API → browser)
@@ -294,4 +334,4 @@ apps/ios/                       the iPhone app (SwiftUI) — see apps/ios/README
 ## Notes and limits
 
 - The graduation targets (70–80%) were tuned for browser scoring. Azure's scoring is stricter and more detailed, so re-check them against real learner data once Azure is on.
-- **Privacy.** With Azure on, recordings stream to the app's backend, which passes them to Microsoft to be scored and keeps nothing. In Clear & Confident answers they are also sent to OpenAI (Whisper) to be transcribed word for word, and the transcript text goes to Anthropic to label structure; none of it is stored by the app. The coach (Anthropic) only receives text and scores. In fallback mode, Chrome sends speech to Google's recognition service. Tell your users this in your privacy policy.
+- **Privacy.** With Azure on, recordings stream to the app's backend, which passes them to Microsoft to be scored and keeps nothing. In Clear & Confident answers they are also sent to OpenAI (Whisper) to be transcribed word for word, and the transcript text goes to Anthropic to label structure; none of it is stored by the app. The coach (Anthropic) only receives text and scores. In fallback mode, Chrome sends speech to Google's recognition service. Tutor calls are saved as text (the conversation, feedback and report) so the learner can review them; they can delete any call, phrase or memory note. Tell your users this in your privacy policy.

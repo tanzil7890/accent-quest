@@ -18,6 +18,7 @@ import { resolveExercise, type Resolved } from "./catalog";
 import { buildPlan, buildProfile } from "./plan";
 import { applyRules, checkSeries, scheduleReviews, STAGE_LABEL, stageOf, stageRank, type Stage } from "./rules";
 import { SCENARIO_BY_ID } from "./roleplay";
+import { CALL_EXERCISE_ID, TOPIC_BY_ID } from "./tutor";
 import { linearUpdate, nextMastery, observe, RATE, TARGET_BY_ID, TARGETS, type Step } from "./targets";
 import { dayKey, daysBetween } from "./dates";
 
@@ -108,6 +109,7 @@ export function computeXp(results: ItemResult[], mode: SessionMode, passed: bool
   xp += 10; // completion bonus
   if (avgScore >= 95) xp += 10; // near-perfect bonus
   if (mode === "exam" && passed) xp += 50;
+  if (mode === "call") xp += 15; // a whole conversation
   return xp;
 }
 
@@ -196,6 +198,11 @@ function resolveResults(before: AppState, input: SessionInput): Resolved[] {
       if (!input.target || !SCENARIO_BY_ID[input.target]) throw new ProgressError("Unknown role-play.");
       if (resolved.some((r) => r.source !== "bank" || r.use !== "talk" || r.ex.kind !== "talk")) throw new ProgressError("That isn't part of this role-play.");
       return resolved;
+    case "call":
+      // Saved by the server at the end of a tutor call (never sent by an app).
+      if (input.levelId || !input.target || !TOPIC_BY_ID[input.target]) throw new ProgressError("Unknown call topic.");
+      if (resolved.some((r) => r.ex.id !== CALL_EXERCISE_ID)) throw new ProgressError("That isn't part of a call.");
+      return resolved;
     case "booster": {
       const t = input.target;
       if (!t || !TARGET_BY_ID[t]) throw new ProgressError("Unknown booster area.");
@@ -264,7 +271,7 @@ export function applySession(
     items: input.results.length,
     passed,
     kind,
-    target: input.mode === "booster" || input.mode === "story" || input.mode === "roleplay" ? input.target : undefined,
+    target: input.mode === "booster" || input.mode === "story" || input.mode === "roleplay" || input.mode === "call" ? input.target : undefined,
   };
 
   const last = before.streak.lastDay;

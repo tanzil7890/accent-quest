@@ -1,7 +1,7 @@
 import AccentQuestAPI
 import SwiftUI
 
-/// Settings: courses, profile, daily goal, your data (reset, delete) and the account.
+/// Settings (opened from Profile): courses, profile, daily goal, your data (reset, delete) and the account.
 /// Each change saves right away (PATCH /v1/me), like the website.
 struct SettingsScreen: View {
     @Environment(AppSession.self) private var session
@@ -15,7 +15,8 @@ struct SettingsScreen: View {
     @FocusState private var nameFocused: Bool
 
     var body: some View {
-        NavigationStack {
+        // Pushed from Profile, inside its navigation stack.
+        Group {
             Form {
                 if let error {
                     Section { ErrorBanner(message: error) { self.error = nil } }

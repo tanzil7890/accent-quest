@@ -22,7 +22,7 @@ struct PlanScreen: View {
             }
             .padding()
         }
-        .background(Color(.systemGroupedBackground))
+        .background(Theme.canvas)
         .navigationTitle("My plan")
         .refreshable { await load() }
         .task(id: session.revision) { await load() }
@@ -41,12 +41,8 @@ struct PlanScreen: View {
             }
         } else {
             Card(padding: 20) {
-                Image(systemName: "stethoscope")
-                    .font(.title2.bold())
-                    .foregroundStyle(.white)
-                    .frame(width: 52, height: 52)
-                    .background(Theme.violet, in: RoundedRectangle(cornerRadius: 14))
-                Text("Personalize your course").font(.title2.bold())
+                Mascot(mood: .excited, size: 70)
+                Text("Personalize your course").font(.system(.title2, design: .rounded).weight(.heavy))
                 Text("A 6-minute check-up finds the sounds that matter most for you, skips what you already do well, and keeps your weak spots in every lesson until they're fixed.")
                     .foregroundStyle(.secondary)
                 BigButton(title: "Take the check-up", color: Theme.violet) { lesson = LessonRequest(mode: "checkup", kind: "auto") }
@@ -106,7 +102,7 @@ struct PlanScreen: View {
                 }
             }
             .padding(.horizontal, 14)
-            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18))
+            .panel(18)
         }
 
         if let metrics = plan.checks.last(where: { $0.speech != nil })?.speech {
@@ -142,7 +138,7 @@ struct PlanScreen: View {
                 }
             }
             .padding(.horizontal, 14)
-            .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18))
+            .panel(18)
         }
     }
 
@@ -153,7 +149,7 @@ struct PlanScreen: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .padding(14)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16))
+        .panel(16)
     }
 
     private func reviewText(_ due: String?) -> String {
@@ -332,7 +328,7 @@ struct EventsList: View {
                         Spacer(minLength: 0)
                     }
                     .padding(12)
-                    .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14))
+                    .panel(14)
                 }
             }
         }

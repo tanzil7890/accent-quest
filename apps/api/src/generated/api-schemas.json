@@ -1,4 +1,99 @@
 {
+  "AccentReport": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "name": {
+        "type": "string"
+      },
+      "tip": {
+        "type": "string"
+      },
+      "call": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "This call: the sound's average, and its score in the first and last answer that had it."
+      },
+      "first": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "last": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "count": {
+        "type": "number",
+        "description": "Times said, and how many came out clearly."
+      },
+      "clear": {
+        "type": "number"
+      },
+      "course": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "The learner's level on the sound before this call (from all their practice)."
+      },
+      "drills": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "words": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/DrillWord"
+              }
+            },
+            "score": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "words",
+            "score"
+          ]
+        }
+      },
+      "good": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Words said clearly with the sound, and words where it slipped."
+      },
+      "tricky": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "required": [
+      "id",
+      "name",
+      "tip",
+      "call",
+      "first",
+      "last",
+      "count",
+      "clear",
+      "course",
+      "drills",
+      "good",
+      "tricky"
+    ]
+  },
   "AccountDeleted": {
     "type": "object",
     "properties": {
@@ -37,6 +132,9 @@
         "$ref": "#/components/schemas/ActionLevel"
       },
       {
+        "$ref": "#/components/schemas/ActionCall"
+      },
+      {
         "$ref": "#/components/schemas/ActionScreen"
       }
     ],
@@ -50,6 +148,7 @@
         "roleplay": "#/components/schemas/ActionRoleplay",
         "checkup": "#/components/schemas/ActionCheckup",
         "level": "#/components/schemas/ActionLevel",
+        "call": "#/components/schemas/ActionCall",
         "screen": "#/components/schemas/ActionScreen"
       }
     }
@@ -68,6 +167,22 @@
     "required": [
       "type",
       "target"
+    ]
+  },
+  "ActionCall": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "const": "call"
+      },
+      "topic": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "type",
+      "topic"
     ]
   },
   "ActionCheckup": {
@@ -177,7 +292,10 @@
           "progress",
           "report",
           "roleplays",
-          "settings"
+          "settings",
+          "tutor",
+          "phrases",
+          "calls"
         ]
       }
     },
@@ -622,6 +740,544 @@
       "got"
     ]
   },
+  "CallList": {
+    "type": "object",
+    "properties": {
+      "calls": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/CallListItem"
+        }
+      }
+    },
+    "required": [
+      "calls"
+    ]
+  },
+  "CallListItem": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "at": {
+        "type": "string"
+      },
+      "day": {
+        "type": "string"
+      },
+      "topic": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": "string"
+          },
+          "icon": {
+            "$ref": "#/components/schemas/TopicIcon"
+          }
+        },
+        "required": [
+          "id",
+          "title",
+          "icon"
+        ]
+      },
+      "seconds": {
+        "type": "number"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "live",
+          "processing",
+          "ready",
+          "failed"
+        ]
+      },
+      "overall": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "level": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "summary": {
+        "type": [
+          "string",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "id",
+      "at",
+      "day",
+      "topic",
+      "seconds",
+      "status",
+      "overall",
+      "level",
+      "summary"
+    ]
+  },
+  "CallReport": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "at": {
+        "type": "string"
+      },
+      "status": {
+        "type": "string",
+        "enum": [
+          "live",
+          "processing",
+          "ready",
+          "failed"
+        ]
+      },
+      "tutor": {
+        "type": "string"
+      },
+      "topic": {
+        "$ref": "#/components/schemas/TopicCard"
+      },
+      "details": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "seconds": {
+        "type": "number"
+      },
+      "focus": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "why": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "label",
+          "why"
+        ],
+        "description": "What this call focused on, and why."
+      },
+      "overall": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "level": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "id",
+              "name"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "skills": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "detail": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "id": {
+              "$ref": "#/components/schemas/TutorSkillId"
+            },
+            "name": {
+              "type": "string"
+            },
+            "what": {
+              "type": "string"
+            },
+            "score": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "change": {
+              "type": [
+                "number",
+                "null"
+              ],
+              "description": "Since the call before (null when either wasn't measured)."
+            }
+          },
+          "required": [
+            "change",
+            "detail",
+            "id",
+            "name",
+            "score",
+            "what"
+          ]
+        }
+      },
+      "areas": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "score": {
+              "type": "number"
+            }
+          },
+          "required": [
+            "id",
+            "name",
+            "score"
+          ]
+        },
+        "description": "Clear & Confident areas measured in this call."
+      },
+      "stats": {
+        "type": "object",
+        "properties": {
+          "answers": {
+            "type": "number"
+          },
+          "words": {
+            "type": "number"
+          },
+          "wpm": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "fillers": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "number"
+              },
+              "top": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "word": {
+                      "type": "string"
+                    },
+                    "count": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "word",
+                    "count"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "total",
+              "top"
+            ]
+          },
+          "hedges": {
+            "type": "number"
+          },
+          "corrections": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "answers",
+          "words",
+          "wpm",
+          "fillers",
+          "hedges",
+          "corrections"
+        ]
+      },
+      "summary": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "wins": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "next": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "title": {
+                "type": "string"
+              },
+              "why": {
+                "type": "string"
+              },
+              "how": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "title",
+              "why",
+              "how"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "mistakes": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "pattern": {
+              "type": "string"
+            },
+            "rule": {
+              "type": "string"
+            },
+            "examples": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "wrong": {
+                    "type": "string"
+                  },
+                  "right": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "wrong",
+                  "right"
+                ]
+              }
+            }
+          },
+          "required": [
+            "pattern",
+            "rule",
+            "examples"
+          ]
+        }
+      },
+      "phrases": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "text",
+            "note"
+          ]
+        }
+      },
+      "vocabulary": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "label": {
+                "$ref": "#/components/schemas/VocabLabel"
+              },
+              "upgrades": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "word": {
+                      "type": "string"
+                    },
+                    "better": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  },
+                  "required": [
+                    "word",
+                    "better"
+                  ]
+                }
+              }
+            },
+            "required": [
+              "label",
+              "upgrades"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "sounds": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "target": {
+              "type": "string"
+            },
+            "name": {
+              "type": "string"
+            },
+            "tip": {
+              "type": "string"
+            },
+            "words": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "target",
+            "name",
+            "tip",
+            "words"
+          ]
+        },
+        "description": "Sounds that slipped, with the accent area to practise."
+      },
+      "accent": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/AccentReport"
+        },
+        "description": "Accent coaching in this call (empty when it was off): each sound, how it went, and the drills."
+      },
+      "transcript": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "who": {
+              "type": "string",
+              "enum": [
+                "tutor",
+                "you"
+              ]
+            },
+            "text": {
+              "type": "string"
+            },
+            "interrupted": {
+              "type": "boolean"
+            },
+            "feedback": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/TurnFeedback"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "practice": {
+              "anyOf": [
+                {
+                  "$ref": "#/components/schemas/PracticeResult"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "who",
+            "text",
+            "interrupted",
+            "feedback",
+            "practice"
+          ]
+        },
+        "description": "The conversation. `practice`: a \"say it better\" attempt, with how it went."
+      }
+    },
+    "required": [
+      "id",
+      "at",
+      "status",
+      "tutor",
+      "topic",
+      "details",
+      "seconds",
+      "focus",
+      "overall",
+      "level",
+      "skills",
+      "areas",
+      "stats",
+      "summary",
+      "wins",
+      "next",
+      "mistakes",
+      "phrases",
+      "vocabulary",
+      "sounds",
+      "accent",
+      "transcript"
+    ]
+  },
   "CheckupDue": {
     "anyOf": [
       {
@@ -902,6 +1558,141 @@
       "weakSkills"
     ]
   },
+  "CoachSound": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "name": {
+        "type": "string"
+      },
+      "example": {
+        "type": "string"
+      },
+      "tip": {
+        "type": "string",
+        "description": "How to make the sound, in plain words."
+      },
+      "course": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "The learner's level on this sound from all their practice (null: not measured yet)."
+      },
+      "reason": {
+        "type": "string",
+        "enum": [
+          "measured",
+          "likely",
+          "heard"
+        ],
+        "description": "Why this sound: measured as weak, or common for speakers of their language."
+      },
+      "call": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "This call so far: average score, times said, and drills done."
+      },
+      "count": {
+        "type": "number"
+      },
+      "drills": {
+        "type": "number"
+      },
+      "first": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Score in the first and the latest answer with the sound."
+      },
+      "last": {
+        "type": [
+          "number",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "call",
+      "count",
+      "course",
+      "drills",
+      "example",
+      "first",
+      "id",
+      "last",
+      "name",
+      "reason",
+      "tip"
+    ],
+    "description": "One of today's sounds, live during the call."
+  },
+  "CoachTarget": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "name": {
+        "type": "string"
+      },
+      "example": {
+        "type": "string"
+      },
+      "tip": {
+        "type": "string",
+        "description": "How to make the sound, in plain words."
+      },
+      "course": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "The learner's level on this sound from all their practice (null: not measured yet)."
+      },
+      "reason": {
+        "type": "string",
+        "enum": [
+          "measured",
+          "likely",
+          "heard"
+        ],
+        "description": "Why this sound: measured as weak, or common for speakers of their language."
+      }
+    },
+    "required": [
+      "id",
+      "name",
+      "example",
+      "tip",
+      "course",
+      "reason"
+    ]
+  },
+  "CoachView": {
+    "type": "object",
+    "properties": {
+      "on": {
+        "type": "boolean"
+      },
+      "sounds": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/CoachSound"
+        }
+      }
+    },
+    "required": [
+      "on",
+      "sounds"
+    ],
+    "description": "Accent coaching during a call: on or off, and today's sounds."
+  },
   "ConciseLabel": {
     "type": "string",
     "enum": [
@@ -1018,6 +1809,18 @@
       "cta"
     ]
   },
+  "Deleted": {
+    "type": "object",
+    "properties": {
+      "deleted": {
+        "type": "boolean",
+        "const": true
+      }
+    },
+    "required": [
+      "deleted"
+    ]
+  },
   "DeliverExercise": {
     "type": "object",
     "properties": {
@@ -1045,6 +1848,107 @@
       "text"
     ],
     "description": "Read a short script out loud with authority. \" / \" in the text marks a silent pause (pause drills): we check the learner really paused there."
+  },
+  "DrillPlan": {
+    "type": "object",
+    "properties": {
+      "target": {
+        "type": "string"
+      },
+      "name": {
+        "type": "string"
+      },
+      "tip": {
+        "type": "string"
+      },
+      "words": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "from": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The word from their answer that started it, if any."
+      }
+    },
+    "required": [
+      "target",
+      "name",
+      "tip",
+      "words",
+      "from"
+    ]
+  },
+  "DrillResult": {
+    "type": "object",
+    "properties": {
+      "target": {
+        "type": "string"
+      },
+      "name": {
+        "type": "string"
+      },
+      "tip": {
+        "type": "string"
+      },
+      "words": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/DrillWord"
+        }
+      },
+      "score": {
+        "type": "number",
+        "description": "0–100: the sound's average over the drill words (an unsaid word counts as 0)."
+      },
+      "scripted": {
+        "type": "boolean",
+        "description": "Scored against the words (Azure scripted) or from free recognition."
+      }
+    },
+    "required": [
+      "target",
+      "name",
+      "tip",
+      "words",
+      "score",
+      "scripted"
+    ]
+  },
+  "DrillWord": {
+    "type": "object",
+    "properties": {
+      "word": {
+        "type": "string"
+      },
+      "score": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "The sound's score in this word (null: the word wasn't said)."
+      },
+      "ok": {
+        "type": "boolean"
+      },
+      "heard": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "What it sounded like instead (e.g. \"T\"), or the word heard instead (\"tree\")."
+      }
+    },
+    "required": [
+      "word",
+      "score",
+      "ok",
+      "heard"
+    ]
   },
   "Exercise": {
     "oneOf": [
@@ -1348,6 +2252,33 @@
           "$ref": "#/components/schemas/CourseView"
         }
       },
+      "addable": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "track": {
+              "$ref": "#/components/schemas/Track"
+            },
+            "name": {
+              "type": "string"
+            },
+            "emoji": {
+              "type": "string"
+            },
+            "tagline": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "track",
+            "name",
+            "emoji",
+            "tagline"
+          ]
+        },
+        "description": "Courses the learner doesn't take yet (to offer on Learn)."
+      },
       "suggestCheckup": {
         "type": "boolean",
         "description": "Accent learners who haven't taken the first check-up yet."
@@ -1355,6 +2286,29 @@
       "speakingMeasured": {
         "type": "boolean",
         "description": "Clear & Confident: a speaking check has been taken."
+      },
+      "tutor": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "name": {
+                "type": "string"
+              },
+              "calledToday": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "name",
+              "calledToday"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Calls with the tutor (null where they aren't available)."
       }
     },
     "required": [
@@ -1365,8 +2319,10 @@
       "streak",
       "mainTrack",
       "courses",
+      "addable",
       "suggestCheckup",
-      "speakingMeasured"
+      "speakingMeasured",
+      "tutor"
     ]
   },
   "InterviewRequest": {
@@ -2625,6 +3581,25 @@
       "focus"
     ]
   },
+  "MemoryNote": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "text": {
+        "type": "string"
+      },
+      "at": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "id",
+      "text",
+      "at"
+    ]
+  },
   "NextLine": {
     "type": "object",
     "properties": {
@@ -2949,6 +3924,10 @@
       "practiceCount": {
         "type": "number"
       },
+      "progress": {
+        "type": "number",
+        "description": "Share of the exam checks met (0–1): the ring around the active level."
+      },
       "focus": {
         "type": "boolean",
         "description": "One of the learner's focus areas right now."
@@ -2977,6 +3956,7 @@
       "examUnlocked",
       "testOut",
       "practiceCount",
+      "progress",
       "focus",
       "badge"
     ]
@@ -3088,6 +4068,85 @@
       "text"
     ],
     "description": "Repeat a phrase or sentence after the model."
+  },
+  "PhraseList": {
+    "type": "object",
+    "properties": {
+      "due": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/PhraseView"
+        }
+      },
+      "all": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/PhraseView"
+        }
+      }
+    },
+    "required": [
+      "due",
+      "all"
+    ]
+  },
+  "PhraseReview": {
+    "type": "object",
+    "properties": {
+      "score": {
+        "type": "number",
+        "minimum": 0,
+        "maximum": 100
+      }
+    },
+    "required": [
+      "score"
+    ]
+  },
+  "PhraseView": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "text": {
+        "type": "string"
+      },
+      "said": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "note": {
+        "type": "string"
+      },
+      "box": {
+        "type": "number"
+      },
+      "due": {
+        "type": "boolean"
+      },
+      "dueDay": {
+        "type": "string"
+      },
+      "lastScore": {
+        "type": [
+          "number",
+          "null"
+        ]
+      }
+    },
+    "required": [
+      "id",
+      "text",
+      "said",
+      "note",
+      "box",
+      "due",
+      "dueDay",
+      "lastScore"
+    ]
   },
   "PlanEvent": {
     "type": "object",
@@ -3261,6 +4320,262 @@
       "partly",
       "no"
     ]
+  },
+  "PracticeItem": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "track": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/Track"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "The course it belongs to (null: both, like daily review)."
+      },
+      "icon": {
+        "type": "string",
+        "enum": [
+          "review",
+          "booster",
+          "story",
+          "roleplay",
+          "checkup",
+          "speaking",
+          "phrases",
+          "call"
+        ]
+      },
+      "title": {
+        "type": "string"
+      },
+      "detail": {
+        "type": "string",
+        "description": "One line: how long, and why."
+      },
+      "quote": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "A line to show under it (a role-play's first line)."
+      },
+      "score": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Current score (boosters)."
+      },
+      "due": {
+        "type": "boolean",
+        "description": "Recommended now."
+      },
+      "locked": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "Why it can't start yet (null: ready)."
+      },
+      "action": {
+        "$ref": "#/components/schemas/Action"
+      },
+      "call": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The same situation as a live call with the tutor (role-plays), when calls are available."
+      }
+    },
+    "required": [
+      "id",
+      "track",
+      "icon",
+      "title",
+      "detail",
+      "quote",
+      "score",
+      "due",
+      "locked",
+      "action",
+      "call"
+    ],
+    "description": "One way to practise: what it is, whether it's due, and what starts it."
+  },
+  "PracticeResult": {
+    "type": "object",
+    "properties": {
+      "target": {
+        "type": "string",
+        "description": "What they were practising, and what was heard."
+      },
+      "said": {
+        "type": "string"
+      },
+      "score": {
+        "type": "number",
+        "description": "0–100: corrections used and words of the target said, weighted by how clearly."
+      },
+      "matched": {
+        "type": "number"
+      },
+      "total": {
+        "type": "number"
+      },
+      "missed": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Target words that were left out or came out as another word."
+      },
+      "clarity": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Azure's pronunciation score for the attempt (null when not measured)."
+      },
+      "fixes": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "wrong": {
+              "type": "string"
+            },
+            "right": {
+              "type": "string"
+            },
+            "used": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "wrong",
+            "right",
+            "used"
+          ]
+        },
+        "description": "Each correction from that answer, and whether the attempt used the right form."
+      },
+      "sound": {
+        "$ref": "#/components/schemas/DrillResult",
+        "description": "A sound drill (accent coaching) rather than saying an answer again: how each word came out."
+      }
+    },
+    "required": [
+      "target",
+      "said",
+      "score",
+      "matched",
+      "total",
+      "missed",
+      "clarity",
+      "fixes"
+    ]
+  },
+  "PracticeSection": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "title": {
+        "type": "string"
+      },
+      "sub": {
+        "type": [
+          "string",
+          "null"
+        ]
+      },
+      "items": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/PracticeItem"
+        }
+      }
+    },
+    "required": [
+      "id",
+      "title",
+      "sub",
+      "items"
+    ]
+  },
+  "PracticeView": {
+    "type": "object",
+    "properties": {
+      "recommended": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/PracticeItem"
+        },
+        "description": "Due now, most important first (up to 4; these also appear in their sections)."
+      },
+      "everyday": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/PracticeItem"
+        },
+        "description": "For every course: daily review, and the phrases saved from calls."
+      },
+      "fromCalls": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/PracticeSection"
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "What calls with the tutor turned up to work on (null without calls)."
+      },
+      "courses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "track": {
+              "$ref": "#/components/schemas/Track"
+            },
+            "name": {
+              "type": "string"
+            },
+            "emoji": {
+              "type": "string"
+            },
+            "sections": {
+              "type": "array",
+              "items": {
+                "$ref": "#/components/schemas/PracticeSection"
+              }
+            }
+          },
+          "required": [
+            "track",
+            "name",
+            "emoji",
+            "sections"
+          ]
+        }
+      }
+    },
+    "required": [
+      "recommended",
+      "everyday",
+      "fromCalls",
+      "courses"
+    ],
+    "description": "Everything to practise besides the level path: recommended first, then by course."
   },
   "Profile": {
     "type": "object",
@@ -3527,6 +4842,13 @@
                   "samples"
                 ]
               }
+            },
+            "recent": {
+              "type": "array",
+              "items": {
+                "type": "number"
+              },
+              "description": "This course's last practice scores, oldest first (up to 20)."
             }
           },
           "required": [
@@ -3536,7 +4858,8 @@
             "total",
             "next",
             "improvement",
-            "skills"
+            "skills",
+            "recent"
           ]
         }
       },
@@ -3555,6 +4878,125 @@
         "items": {
           "$ref": "#/components/schemas/Badge"
         }
+      },
+      "speaking": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "history": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "day": {
+                      "type": "string"
+                    },
+                    "overall": {
+                      "type": "number"
+                    }
+                  },
+                  "required": [
+                    "day",
+                    "overall"
+                  ]
+                },
+                "description": "The speaking level after each scored call, oldest first (up to 12)."
+              },
+              "tutor": {
+                "type": "string"
+              },
+              "level": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "overall": {
+                        "type": "number"
+                      },
+                      "progress": {
+                        "type": "number"
+                      },
+                      "next": {
+                        "anyOf": [
+                          {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "name"
+                            ]
+                          },
+                          {
+                            "type": "null"
+                          }
+                        ]
+                      },
+                      "weeks": {
+                        "type": [
+                          "number",
+                          "null"
+                        ]
+                      },
+                      "calls": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "overall",
+                      "progress",
+                      "next",
+                      "weeks",
+                      "calls"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ],
+                "description": "Estimated speaking level: the average of the last (up to) three scored calls, so one good or bad day doesn't move it. `calls`: how many calls it's based on."
+              },
+              "skills": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/SkillRow"
+                }
+              }
+            },
+            "required": [
+              "history",
+              "level",
+              "skills",
+              "tutor"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Speaking level and skills from calls with the tutor, and the level after each call (null where calls aren't available and none were made)."
+      },
+      "sounds": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/SoundProgress"
+        },
+        "description": "Every sound (accent) and speaking area (Clear & Confident) of the courses taken, measured from everything: lessons, check-ups, boosters and calls. Focus areas first, then weakest first; areas not measured yet last."
       }
     },
     "required": [
@@ -3566,7 +5008,9 @@
       "courses",
       "scores",
       "heatmap",
-      "badges"
+      "badges",
+      "speaking",
+      "sounds"
     ]
   },
   "Quest": {
@@ -3577,7 +5021,8 @@
         "enum": [
           "practice",
           "xp",
-          "review"
+          "review",
+          "talk"
         ]
       },
       "label": {
@@ -4072,7 +5517,8 @@
       "checkup",
       "booster",
       "story",
-      "roleplay"
+      "roleplay",
+      "call"
     ],
     "description": "\"checkup\" measures progress (quick, full or weekly); \"booster\" is a short extra session for one focus area that has stopped improving."
   },
@@ -4184,6 +5630,40 @@
     ],
     "description": "POST /v1/sessions."
   },
+  "SkillRow": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "$ref": "#/components/schemas/TutorSkillId"
+      },
+      "name": {
+        "type": "string"
+      },
+      "what": {
+        "type": "string"
+      },
+      "score": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "change": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Since the call before (null when either wasn't measured)."
+      }
+    },
+    "required": [
+      "id",
+      "name",
+      "what",
+      "score",
+      "change"
+    ]
+  },
   "SoundAreaRow": {
     "type": "object",
     "properties": {
@@ -4289,6 +5769,86 @@
       "method",
       "focusTip",
       "reviewDue"
+    ]
+  },
+  "SoundCheck": {
+    "type": "object",
+    "properties": {
+      "target": {
+        "type": "string"
+      },
+      "name": {
+        "type": "string"
+      },
+      "score": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Average score of the sound in this answer (null: not said)."
+      },
+      "count": {
+        "type": "number",
+        "description": "Times said, and how many came out clearly."
+      },
+      "clear": {
+        "type": "number"
+      },
+      "missed": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/SoundHit"
+        },
+        "description": "Words where it was missed, worst first (at most 3)."
+      },
+      "good": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        },
+        "description": "Words where it came out clearly (at most 3)."
+      },
+      "tip": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "How to fix the worst miss, in plain words."
+      }
+    },
+    "required": [
+      "target",
+      "name",
+      "score",
+      "count",
+      "clear",
+      "missed",
+      "good",
+      "tip"
+    ],
+    "description": "One sound area in one answer."
+  },
+  "SoundHit": {
+    "type": "object",
+    "properties": {
+      "word": {
+        "type": "string"
+      },
+      "score": {
+        "type": "number"
+      },
+      "heard": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "What it sounded like instead (e.g. \"T\"), when Azure could tell."
+      }
+    },
+    "required": [
+      "word",
+      "score",
+      "heard"
     ]
   },
   "SoundIssue": {
@@ -4428,6 +5988,58 @@
       "lastSeen"
     ],
     "description": "How well a learner currently makes one sound area (a target, see targets.ts), as a moving average over every scored attempt. Check-up items count more than practice."
+  },
+  "SoundProgress": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "name": {
+        "type": "string"
+      },
+      "track": {
+        "$ref": "#/components/schemas/Track"
+      },
+      "example": {
+        "type": "string"
+      },
+      "score": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "0–100 (null: not measured yet)."
+      },
+      "status": {
+        "type": "object",
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "tone": {
+            "$ref": "#/components/schemas/StageTone"
+          }
+        },
+        "required": [
+          "label",
+          "tone"
+        ]
+      },
+      "focus": {
+        "type": "boolean",
+        "description": "One of the learner's focus areas now."
+      }
+    },
+    "required": [
+      "id",
+      "name",
+      "track",
+      "example",
+      "score",
+      "status",
+      "focus"
+    ]
   },
   "SpeakingResult": {
     "type": "object",
@@ -5711,6 +7323,104 @@
       "areas"
     ]
   },
+  "TopicCard": {
+    "type": "object",
+    "properties": {
+      "id": {
+        "type": "string"
+      },
+      "title": {
+        "type": "string"
+      },
+      "blurb": {
+        "type": "string"
+      },
+      "kind": {
+        "$ref": "#/components/schemas/TopicKind"
+      },
+      "icon": {
+        "$ref": "#/components/schemas/TopicIcon"
+      },
+      "ask": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "placeholder": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "placeholder"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Ask for details before calling (mock interview)."
+      },
+      "confident": {
+        "type": "boolean"
+      },
+      "category": {
+        "$ref": "#/components/schemas/TopicCategory"
+      }
+    },
+    "required": [
+      "id",
+      "title",
+      "blurb",
+      "kind",
+      "icon",
+      "ask",
+      "confident",
+      "category"
+    ]
+  },
+  "TopicCategory": {
+    "type": "string",
+    "enum": [
+      "work",
+      "interviews",
+      "leadership",
+      "everyday"
+    ]
+  },
+  "TopicIcon": {
+    "type": "string",
+    "enum": [
+      "sparkles",
+      "chat",
+      "briefcase",
+      "people",
+      "present",
+      "handshake",
+      "plane",
+      "heart",
+      "coffee",
+      "chart",
+      "mic",
+      "star",
+      "shield",
+      "bolt",
+      "book"
+    ],
+    "description": "Clients map these to their own icons."
+  },
+  "TopicKind": {
+    "type": "string",
+    "enum": [
+      "daily",
+      "free",
+      "interview",
+      "situation"
+    ]
+  },
   "Track": {
     "type": "string",
     "enum": [
@@ -5718,6 +7428,1503 @@
       "confident"
     ],
     "description": "The two courses: accent training, and speaking clearly with authority."
+  },
+  "TurnFeedback": {
+    "type": "object",
+    "properties": {
+      "turn": {
+        "type": "number",
+        "description": "Which answer (0 = the first)."
+      },
+      "said": {
+        "type": "string",
+        "description": "What the learner said, word for word when `verbatim` (fillers kept)."
+      },
+      "verbatim": {
+        "type": "boolean"
+      },
+      "marks": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "text": {
+              "type": "string"
+            },
+            "tag": {
+              "type": [
+                "string",
+                "null"
+              ],
+              "enum": [
+                "filler",
+                "hedge",
+                null
+              ]
+            }
+          },
+          "required": [
+            "text",
+            "tag"
+          ]
+        },
+        "description": "`said` split for highlighting fillers and softeners."
+      },
+      "better": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "How a fluent speaker would say the same thing (null when it was already natural)."
+      },
+      "fixes": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/TurnFix"
+        }
+      },
+      "good": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "One specific thing done well."
+      },
+      "pronunciation": {
+        "type": [
+          "number",
+          "null"
+        ],
+        "description": "Azure pronunciation score for this answer, and the words that came out unclearly."
+      },
+      "weak": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "word": {
+              "type": "string"
+            },
+            "score": {
+              "type": "number"
+            },
+            "sound": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "heard": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "target": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "word",
+            "score",
+            "sound",
+            "heard",
+            "target"
+          ]
+        }
+      },
+      "wpm": {
+        "type": [
+          "number",
+          "null"
+        ]
+      },
+      "fillers": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "hedges": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      },
+      "areas": {
+        "type": "object",
+        "additionalProperties": {
+          "type": "number"
+        },
+        "description": "Clear & Confident area scores (point first, fillers, pace…)."
+      },
+      "tip": {
+        "type": [
+          "string",
+          "null"
+        ],
+        "description": "The single most useful thing to try next."
+      },
+      "clear": {
+        "type": "boolean",
+        "description": "False when the audio was too noisy or unclear to judge: no corrections or sound advice then."
+      },
+      "sounds": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/SoundCheck"
+        },
+        "description": "Accent coaching: how today's sounds came out in this answer."
+      }
+    },
+    "required": [
+      "turn",
+      "said",
+      "verbatim",
+      "marks",
+      "better",
+      "fixes",
+      "good",
+      "pronunciation",
+      "weak",
+      "wpm",
+      "fillers",
+      "hedges",
+      "areas",
+      "tip",
+      "clear"
+    ],
+    "description": "Feedback on one answer in a call, measured from the audio plus the tutor's corrections."
+  },
+  "TurnFix": {
+    "type": "object",
+    "properties": {
+      "wrong": {
+        "type": "string"
+      },
+      "right": {
+        "type": "string"
+      },
+      "why": {
+        "type": "string"
+      },
+      "kind": {
+        "type": "string",
+        "enum": [
+          "grammar",
+          "word",
+          "phrasing"
+        ]
+      }
+    },
+    "required": [
+      "wrong",
+      "right",
+      "why",
+      "kind"
+    ],
+    "description": "A correction: what was said, the better way, and why (one short line)."
+  },
+  "TutorClientMessage": {
+    "oneOf": [
+      {
+        "$ref": "#/components/schemas/TutorClientMessageStart"
+      },
+      {
+        "$ref": "#/components/schemas/TutorClientMessageHint"
+      },
+      {
+        "$ref": "#/components/schemas/TutorClientMessagePlayed"
+      },
+      {
+        "$ref": "#/components/schemas/TutorClientMessageInterrupt"
+      },
+      {
+        "$ref": "#/components/schemas/TutorClientMessageSimpler"
+      },
+      {
+        "$ref": "#/components/schemas/TutorClientMessageRetry"
+      },
+      {
+        "$ref": "#/components/schemas/TutorClientMessageRetryCancel"
+      },
+      {
+        "$ref": "#/components/schemas/TutorClientMessagePrefs"
+      },
+      {
+        "$ref": "#/components/schemas/TutorClientMessageDrill"
+      },
+      {
+        "$ref": "#/components/schemas/TutorClientMessageEnd"
+      }
+    ],
+    "discriminator": {
+      "propertyName": "type",
+      "mapping": {
+        "start": "#/components/schemas/TutorClientMessageStart",
+        "hint": "#/components/schemas/TutorClientMessageHint",
+        "played": "#/components/schemas/TutorClientMessagePlayed",
+        "interrupt": "#/components/schemas/TutorClientMessageInterrupt",
+        "simpler": "#/components/schemas/TutorClientMessageSimpler",
+        "retry": "#/components/schemas/TutorClientMessageRetry",
+        "retry-cancel": "#/components/schemas/TutorClientMessageRetryCancel",
+        "prefs": "#/components/schemas/TutorClientMessagePrefs",
+        "drill": "#/components/schemas/TutorClientMessageDrill",
+        "end": "#/components/schemas/TutorClientMessageEnd"
+      }
+    }
+  },
+  "TutorClientMessageDrill": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "const": "drill"
+      },
+      "target": {
+        "type": "string",
+        "maxLength": 40
+      },
+      "word": {
+        "default": null,
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 40
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "type",
+      "target"
+    ]
+  },
+  "TutorClientMessageEnd": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "const": "end"
+      }
+    },
+    "required": [
+      "type"
+    ]
+  },
+  "TutorClientMessageHint": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "const": "hint"
+      }
+    },
+    "required": [
+      "type"
+    ]
+  },
+  "TutorClientMessageInterrupt": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "const": "interrupt"
+      }
+    },
+    "required": [
+      "type"
+    ]
+  },
+  "TutorClientMessagePlayed": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "const": "played"
+      },
+      "id": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      }
+    },
+    "required": [
+      "type",
+      "id"
+    ]
+  },
+  "TutorClientMessagePrefs": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "const": "prefs"
+      },
+      "corrections": {
+        "type": "string",
+        "enum": [
+          "gentle",
+          "direct",
+          "screen"
+        ]
+      },
+      "pace": {
+        "type": "string",
+        "enum": [
+          "normal",
+          "slow"
+        ]
+      },
+      "accent": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "type"
+    ]
+  },
+  "TutorClientMessageRetry": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "const": "retry"
+      },
+      "turn": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 9007199254740991
+      }
+    },
+    "required": [
+      "type",
+      "turn"
+    ]
+  },
+  "TutorClientMessageRetryCancel": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "const": "retry-cancel"
+      }
+    },
+    "required": [
+      "type"
+    ]
+  },
+  "TutorClientMessageSimpler": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "const": "simpler"
+      }
+    },
+    "required": [
+      "type"
+    ]
+  },
+  "TutorClientMessageStart": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "const": "start"
+      },
+      "token": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 8000
+      },
+      "topic": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40
+      },
+      "details": {
+        "default": null,
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 3000
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "type",
+      "token",
+      "topic"
+    ]
+  },
+  "TutorCourse": {
+    "type": "object",
+    "properties": {
+      "course": {
+        "type": "string",
+        "maxLength": 40
+      }
+    },
+    "required": [
+      "course"
+    ]
+  },
+  "TutorErrorCode": {
+    "type": "string",
+    "enum": [
+      "bad-request",
+      "unauthorized",
+      "too-many",
+      "not-configured",
+      "limit",
+      "no-profile",
+      "timeout",
+      "unavailable"
+    ]
+  },
+  "TutorGoal": {
+    "type": "object",
+    "properties": {
+      "text": {
+        "type": "string",
+        "maxLength": 200
+      },
+      "date": {
+        "default": null,
+        "anyOf": [
+          {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "text"
+    ]
+  },
+  "TutorHomeView": {
+    "type": "object",
+    "properties": {
+      "tutor": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "name"
+        ]
+      },
+      "available": {
+        "type": "boolean",
+        "description": "False when the server lacks speech scoring, the voice or Claude."
+      },
+      "minutes": {
+        "type": "object",
+        "properties": {
+          "limit": {
+            "type": "number"
+          },
+          "left": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "limit",
+          "left"
+        ]
+      },
+      "streak": {
+        "$ref": "#/components/schemas/StreakView"
+      },
+      "plan": {
+        "type": "object",
+        "properties": {
+          "topic": {
+            "$ref": "#/components/schemas/TopicCard"
+          },
+          "course": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "step": {
+                    "type": "number"
+                  },
+                  "total": {
+                    "type": "number"
+                  },
+                  "aim": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "id",
+                  "title",
+                  "step",
+                  "total",
+                  "aim"
+                ]
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "focus": {
+            "type": "object",
+            "properties": {
+              "label": {
+                "type": "string"
+              },
+              "why": {
+                "type": "string"
+              },
+              "tip": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "label",
+              "why",
+              "tip"
+            ]
+          },
+          "reason": {
+            "type": "string"
+          },
+          "fix": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Last call's one thing to fix, practised again in this call."
+          }
+        },
+        "required": [
+          "topic",
+          "course",
+          "focus",
+          "reason",
+          "fix"
+        ]
+      },
+      "level": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string"
+              },
+              "name": {
+                "type": "string"
+              },
+              "overall": {
+                "type": "number"
+              },
+              "progress": {
+                "type": "number"
+              },
+              "next": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "weeks": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "calls": {
+                "type": "number"
+              }
+            },
+            "required": [
+              "id",
+              "name",
+              "overall",
+              "progress",
+              "next",
+              "weeks",
+              "calls"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Estimated speaking level: the average of the last (up to) three scored calls, so one good or bad day doesn't move it. `calls`: how many calls it's based on."
+      },
+      "skills": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/SkillRow"
+        }
+      },
+      "goal": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "date": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "daysLeft": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "text",
+              "date",
+              "daysLeft"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ]
+      },
+      "courses": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "title": {
+              "type": "string"
+            },
+            "blurb": {
+              "type": "string"
+            },
+            "icon": {
+              "$ref": "#/components/schemas/TopicIcon"
+            },
+            "done": {
+              "type": "number"
+            },
+            "total": {
+              "type": "number"
+            },
+            "active": {
+              "type": "boolean"
+            },
+            "next": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "steps": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "title": {
+                    "type": "string"
+                  },
+                  "aim": {
+                    "type": "string"
+                  },
+                  "topic": {
+                    "type": "string"
+                  },
+                  "done": {
+                    "type": "boolean"
+                  }
+                },
+                "required": [
+                  "title",
+                  "aim",
+                  "topic",
+                  "done"
+                ]
+              }
+            }
+          },
+          "required": [
+            "id",
+            "title",
+            "blurb",
+            "icon",
+            "done",
+            "total",
+            "active",
+            "next",
+            "steps"
+          ]
+        }
+      },
+      "quick": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/TopicCard"
+        },
+        "description": "Today's call, free talk and mock interview."
+      },
+      "topics": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/TopicCard"
+        },
+        "description": "Situations, best fit first, and the shelves they're grouped on."
+      },
+      "categories": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/components/schemas/TopicCategory"
+            },
+            "title": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "title"
+          ]
+        }
+      },
+      "recent": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/CallListItem"
+        }
+      },
+      "review": {
+        "type": "object",
+        "properties": {
+          "mistakes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "pattern": {
+                  "type": "string"
+                },
+                "rule": {
+                  "type": "string"
+                },
+                "example": {
+                  "anyOf": [
+                    {
+                      "type": "object",
+                      "properties": {
+                        "wrong": {
+                          "type": "string"
+                        },
+                        "right": {
+                          "type": "string"
+                        }
+                      },
+                      "required": [
+                        "wrong",
+                        "right"
+                      ]
+                    },
+                    {
+                      "type": "null"
+                    }
+                  ]
+                },
+                "calls": {
+                  "type": "number"
+                }
+              },
+              "required": [
+                "pattern",
+                "rule",
+                "example",
+                "calls"
+              ]
+            }
+          },
+          "sounds": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "target": {
+                  "type": "string"
+                },
+                "name": {
+                  "type": "string"
+                },
+                "tip": {
+                  "type": "string"
+                },
+                "words": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              },
+              "required": [
+                "target",
+                "name",
+                "tip",
+                "words"
+              ]
+            }
+          }
+        },
+        "required": [
+          "mistakes",
+          "sounds"
+        ],
+        "description": "What keeps coming up across recent calls: mistakes and sounds to work on."
+      },
+      "settings": {
+        "$ref": "#/components/schemas/TutorSettings"
+      },
+      "accent": {
+        "type": "object",
+        "properties": {
+          "on": {
+            "type": "boolean"
+          },
+          "sounds": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/CoachTarget"
+            }
+          }
+        },
+        "required": [
+          "on",
+          "sounds"
+        ],
+        "description": "Accent coaching: whether it's on, and the sounds the next call will work on."
+      },
+      "phrases": {
+        "type": "object",
+        "properties": {
+          "due": {
+            "type": "number"
+          },
+          "total": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "due",
+          "total"
+        ]
+      },
+      "notes": {
+        "type": "number"
+      },
+      "confident": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "graduated": {
+                "type": "number"
+              },
+              "total": {
+                "type": "number"
+              },
+              "path": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/components/schemas/PathPhase"
+                }
+              }
+            },
+            "required": [
+              "graduated",
+              "total",
+              "path"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Clear & Confident: its level path lives in the Tutor tab. Null if the learner doesn't take it."
+      }
+    },
+    "required": [
+      "tutor",
+      "available",
+      "minutes",
+      "streak",
+      "plan",
+      "level",
+      "skills",
+      "goal",
+      "courses",
+      "quick",
+      "topics",
+      "categories",
+      "recent",
+      "review",
+      "settings",
+      "accent",
+      "phrases",
+      "notes",
+      "confident"
+    ]
+  },
+  "TutorMemoryView": {
+    "type": "object",
+    "properties": {
+      "tutor": {
+        "type": "string"
+      },
+      "notes": {
+        "type": "array",
+        "items": {
+          "$ref": "#/components/schemas/MemoryNote"
+        }
+      },
+      "goal": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "text": {
+                "type": "string"
+              },
+              "date": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "text",
+              "date"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "tutor",
+      "notes",
+      "goal"
+    ]
+  },
+  "TutorServerMessage": {
+    "oneOf": [
+      {
+        "$ref": "#/components/schemas/TutorServerMessageReady"
+      },
+      {
+        "$ref": "#/components/schemas/TutorServerMessageTutor"
+      },
+      {
+        "$ref": "#/components/schemas/TutorServerMessageSpoken"
+      },
+      {
+        "$ref": "#/components/schemas/TutorServerMessageStopAudio"
+      },
+      {
+        "$ref": "#/components/schemas/TutorServerMessageYou"
+      },
+      {
+        "$ref": "#/components/schemas/TutorServerMessageThinking"
+      },
+      {
+        "$ref": "#/components/schemas/TutorServerMessageFeedback"
+      },
+      {
+        "$ref": "#/components/schemas/TutorServerMessageHints"
+      },
+      {
+        "$ref": "#/components/schemas/TutorServerMessagePractice"
+      },
+      {
+        "$ref": "#/components/schemas/TutorServerMessageCoach"
+      },
+      {
+        "$ref": "#/components/schemas/TutorServerMessagePracticed"
+      },
+      {
+        "$ref": "#/components/schemas/TutorServerMessageEnded"
+      },
+      {
+        "$ref": "#/components/schemas/TutorServerMessageError"
+      }
+    ],
+    "discriminator": {
+      "propertyName": "type",
+      "mapping": {
+        "ready": "#/components/schemas/TutorServerMessageReady",
+        "tutor": "#/components/schemas/TutorServerMessageTutor",
+        "spoken": "#/components/schemas/TutorServerMessageSpoken",
+        "stop-audio": "#/components/schemas/TutorServerMessageStopAudio",
+        "you": "#/components/schemas/TutorServerMessageYou",
+        "thinking": "#/components/schemas/TutorServerMessageThinking",
+        "feedback": "#/components/schemas/TutorServerMessageFeedback",
+        "hints": "#/components/schemas/TutorServerMessageHints",
+        "practice": "#/components/schemas/TutorServerMessagePractice",
+        "coach": "#/components/schemas/TutorServerMessageCoach",
+        "practiced": "#/components/schemas/TutorServerMessagePracticed",
+        "ended": "#/components/schemas/TutorServerMessageEnded",
+        "error": "#/components/schemas/TutorServerMessageError"
+      }
+    }
+  },
+  "TutorServerMessageCoach": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "const": "coach"
+      },
+      "coach": {
+        "$ref": "#/components/schemas/CoachView"
+      }
+    },
+    "required": [
+      "type",
+      "coach"
+    ]
+  },
+  "TutorServerMessageEnded": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "const": "ended"
+      },
+      "callId": {
+        "type": "string"
+      },
+      "reason": {
+        "type": "string",
+        "enum": [
+          "you",
+          "time",
+          "idle",
+          "error"
+        ]
+      },
+      "report": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "type",
+      "callId",
+      "reason",
+      "report"
+    ]
+  },
+  "TutorServerMessageError": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "const": "error"
+      },
+      "error": {
+        "$ref": "#/components/schemas/TutorErrorCode"
+      },
+      "message": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "type",
+      "error",
+      "message"
+    ]
+  },
+  "TutorServerMessageFeedback": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "const": "feedback"
+      },
+      "feedback": {
+        "$ref": "#/components/schemas/TurnFeedback"
+      }
+    },
+    "required": [
+      "type",
+      "feedback"
+    ]
+  },
+  "TutorServerMessageHints": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "const": "hints"
+      },
+      "id": {
+        "type": "number"
+      },
+      "hints": {
+        "type": "array",
+        "items": {
+          "type": "string"
+        }
+      }
+    },
+    "required": [
+      "type",
+      "id",
+      "hints"
+    ]
+  },
+  "TutorServerMessagePractice": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "const": "practice"
+      },
+      "turn": {
+        "type": "number"
+      },
+      "target": {
+        "type": "string"
+      },
+      "sound": {
+        "$ref": "#/components/schemas/DrillPlan"
+      }
+    },
+    "required": [
+      "type",
+      "turn",
+      "target"
+    ]
+  },
+  "TutorServerMessagePracticed": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "const": "practiced"
+      },
+      "turn": {
+        "type": "number"
+      },
+      "result": {
+        "anyOf": [
+          {
+            "$ref": "#/components/schemas/PracticeResult"
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "type",
+      "turn",
+      "result"
+    ]
+  },
+  "TutorServerMessageReady": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "const": "ready"
+      },
+      "callId": {
+        "type": "string"
+      },
+      "maxSeconds": {
+        "type": "number"
+      },
+      "tutor": {
+        "type": "string"
+      },
+      "topic": {
+        "type": "string"
+      },
+      "focus": {
+        "type": "string"
+      },
+      "tip": {
+        "type": "string"
+      }
+    },
+    "required": [
+      "type",
+      "callId",
+      "maxSeconds",
+      "tutor",
+      "topic",
+      "focus",
+      "tip"
+    ]
+  },
+  "TutorServerMessageSpoken": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "const": "spoken"
+      },
+      "id": {
+        "type": "number"
+      }
+    },
+    "required": [
+      "type",
+      "id"
+    ]
+  },
+  "TutorServerMessageStopAudio": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "const": "stop-audio"
+      },
+      "id": {
+        "type": "number"
+      }
+    },
+    "required": [
+      "type",
+      "id"
+    ]
+  },
+  "TutorServerMessageThinking": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "const": "thinking"
+      }
+    },
+    "required": [
+      "type"
+    ]
+  },
+  "TutorServerMessageTutor": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "const": "tutor"
+      },
+      "id": {
+        "type": "number"
+      },
+      "text": {
+        "type": "string"
+      },
+      "done": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "type",
+      "id",
+      "text",
+      "done"
+    ]
+  },
+  "TutorServerMessageYou": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "const": "you"
+      },
+      "turn": {
+        "type": "number"
+      },
+      "text": {
+        "type": "string"
+      },
+      "done": {
+        "type": "boolean"
+      }
+    },
+    "required": [
+      "type",
+      "turn",
+      "text",
+      "done"
+    ]
+  },
+  "TutorSettings": {
+    "type": "object",
+    "properties": {
+      "corrections": {
+        "type": "string",
+        "enum": [
+          "gentle",
+          "direct",
+          "screen"
+        ]
+      },
+      "pace": {
+        "type": "string",
+        "enum": [
+          "normal",
+          "slow"
+        ]
+      },
+      "liveFeedback": {
+        "type": "boolean"
+      },
+      "accent": {
+        "type": "boolean",
+        "description": "Accent coaching: the tutor works on the learner's weakest sounds live (see accent-coach.ts)."
+      }
+    },
+    "required": [
+      "corrections",
+      "pace",
+      "liveFeedback",
+      "accent"
+    ],
+    "description": "How the learner wants calls to go:  - corrections: \"gentle\" (the tutor recasts naturally, details on screen), \"direct\" (the tutor    briefly points out the most important mistake, then carries on), \"screen\" (the tutor never    corrects; feedback only on screen);  - pace: how fast the tutor speaks (\"slow\" also means shorter sentences and simpler words);  - liveFeedback: show feedback under each answer during the call (off: only in the report);  - accent: accent coaching (today's sounds checked in every answer, quick drills)."
+  },
+  "TutorSettingsUpdate": {
+    "type": "object",
+    "properties": {
+      "corrections": {
+        "type": "string",
+        "enum": [
+          "gentle",
+          "direct",
+          "screen"
+        ]
+      },
+      "pace": {
+        "type": "string",
+        "enum": [
+          "normal",
+          "slow"
+        ]
+      },
+      "liveFeedback": {
+        "type": "boolean"
+      },
+      "accent": {
+        "type": "boolean"
+      }
+    }
+  },
+  "TutorSkillId": {
+    "type": "string",
+    "enum": [
+      "pronunciation",
+      "fluency",
+      "grammar",
+      "vocabulary",
+      "confidence"
+    ]
+  },
+  "TutorStart": {
+    "type": "object",
+    "properties": {
+      "type": {
+        "type": "string",
+        "const": "start"
+      },
+      "token": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 8000
+      },
+      "topic": {
+        "type": "string",
+        "minLength": 1,
+        "maxLength": 40
+      },
+      "details": {
+        "default": null,
+        "anyOf": [
+          {
+            "type": "string",
+            "maxLength": 3000
+          },
+          {
+            "type": "null"
+          }
+        ]
+      }
+    },
+    "required": [
+      "type",
+      "token",
+      "topic"
+    ]
+  },
+  "VocabLabel": {
+    "type": "string",
+    "enum": [
+      "basic",
+      "everyday",
+      "good",
+      "rich",
+      "advanced"
+    ],
+    "description": "How Claude rates the range of words (it labels; this rule turns the label into a number)."
   },
   "WeeklyReport": {
     "type": "object",
@@ -5811,6 +9018,63 @@
       },
       "due": {
         "$ref": "#/components/schemas/CheckupDue"
+      },
+      "calls": {
+        "anyOf": [
+          {
+            "type": "object",
+            "properties": {
+              "count": {
+                "type": "number"
+              },
+              "minutes": {
+                "type": "number"
+              },
+              "level": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "id": {
+                        "type": "string"
+                      },
+                      "name": {
+                        "type": "string"
+                      },
+                      "overall": {
+                        "type": "number"
+                      }
+                    },
+                    "required": [
+                      "id",
+                      "name",
+                      "overall"
+                    ]
+                  },
+                  {
+                    "type": "null"
+                  }
+                ]
+              },
+              "change": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              }
+            },
+            "required": [
+              "count",
+              "minutes",
+              "level",
+              "change"
+            ]
+          },
+          {
+            "type": "null"
+          }
+        ],
+        "description": "Calls with the tutor this week, and the speaking level now (null without calls)."
       }
     },
     "required": [
@@ -5824,7 +9088,8 @@
       "wins",
       "changes",
       "next",
-      "due"
+      "due",
+      "calls"
     ]
   },
   "WordExercise": {

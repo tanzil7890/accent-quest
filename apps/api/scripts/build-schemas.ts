@@ -27,6 +27,12 @@ import {
   RoleplayRequestSchema,
   SpeechClientMessageSchema,
   SpeechStartSchema,
+  PhraseReviewSchema,
+  TutorClientMessageSchema,
+  TutorCourseSchema,
+  TutorGoalSchema,
+  TutorSettingsSchema,
+  TutorStartSchema,
 } from "@accent-quest/core/contract";
 
 type Schema = Record<string, unknown>;
@@ -70,6 +76,12 @@ const REQUESTS: Record<string, z.ZodType> = {
   LessonAdapt: LessonAdaptSchema,
   SpeechStart: SpeechStartSchema,
   SpeechClientMessage: SpeechClientMessageSchema,
+  TutorStart: TutorStartSchema,
+  TutorClientMessage: TutorClientMessageSchema,
+  TutorGoal: TutorGoalSchema,
+  TutorCourse: TutorCourseSchema,
+  PhraseReview: PhraseReviewSchema,
+  TutorSettingsUpdate: TutorSettingsSchema,
 };
 
 const pascal = (s: string) => s.replace(/(^|[-_ ])(\w)/g, (_, __, c: string) => c.toUpperCase());

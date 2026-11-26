@@ -1,0 +1,303 @@
+{
+  "id": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+  "at": "2026-09-08T10:00:00.000Z",
+  "status": "ready",
+  "tutor": "Pip",
+  "topic": {
+    "id": "daily",
+    "title": "Today's call",
+    "blurb": "A chat planned from your last calls.",
+    "kind": "daily",
+    "icon": "sparkles",
+    "ask": null,
+    "confident": false,
+    "category": "everyday"
+  },
+  "details": null,
+  "seconds": 312,
+  "focus": {
+    "label": "Vocabulary",
+    "why": "Board update is a good place to practise vocabulary."
+  },
+  "overall": 82,
+  "level": {
+    "id": "C1",
+    "name": "Advanced"
+  },
+  "skills": [
+    {
+      "id": "pronunciation",
+      "name": "Pronunciation",
+      "what": "How clearly each sound comes out, measured sound by sound.",
+      "score": 79,
+      "change": 4,
+      "detail": "1 word came out unclearly."
+    },
+    {
+      "id": "fluency",
+      "name": "Fluency",
+      "what": "Steady pace, natural pauses, few filler words.",
+      "score": 90,
+      "change": -3,
+      "detail": "129 words a minute, 1 filler word."
+    },
+    {
+      "id": "grammar",
+      "name": "Grammar",
+      "what": "Correct sentences: mistakes per 100 words.",
+      "score": 79,
+      "change": -9,
+      "detail": "2 mistakes in 75 words."
+    },
+    {
+      "id": "vocabulary",
+      "name": "Vocabulary",
+      "what": "The range and precision of your words.",
+      "score": 80,
+      "change": 12,
+      "detail": "Range: good."
+    },
+    {
+      "id": "confidence",
+      "name": "Confidence",
+      "what": "Point first, confident words, strong endings (Clear & Confident).",
+      "score": 87,
+      "change": null,
+      "detail": "Weakest: Concise (79)."
+    }
+  ],
+  "areas": [
+    {
+      "id": "cc-point",
+      "name": "Point first",
+      "score": 83
+    },
+    {
+      "id": "cc-concise",
+      "name": "Concise",
+      "score": 79
+    },
+    {
+      "id": "cc-hedges",
+      "name": "Confident words",
+      "score": 91
+    },
+    {
+      "id": "cc-fillers",
+      "name": "Filler words",
+      "score": 93
+    },
+    {
+      "id": "cc-pace",
+      "name": "Pace & pauses",
+      "score": 91
+    }
+  ],
+  "stats": {
+    "answers": 2,
+    "words": 75,
+    "wpm": 129,
+    "fillers": {
+      "total": 1,
+      "top": [
+        {
+          "word": "um",
+          "count": 1
+        }
+      ]
+    },
+    "hedges": 1,
+    "corrections": 3
+  },
+  "summary": "A relaxed, friendly call. You explained your product clearly and kept going even when you searched for words. The main thing to work on is past tense when you tell what happened.",
+  "wins": [
+    "You led with the answer: “We help small clinics book patients online.”",
+    "You kept talking for over a minute without stopping."
+  ],
+  "next": {
+    "title": "Past tense in stories",
+    "why": "You said “yesterday I go” and “last week we launch”.",
+    "how": "When you start with a time word like “yesterday”, slow down for the verb right after it."
+  },
+  "mistakes": [
+    {
+      "pattern": "Past tense after a time word",
+      "rule": "After “yesterday” or “last week”, use the past form.",
+      "examples": [
+        {
+          "wrong": "yesterday I go",
+          "right": "yesterday I went"
+        },
+        {
+          "wrong": "last week we launch",
+          "right": "last week we launched"
+        }
+      ]
+    }
+  ],
+  "phrases": [
+    {
+      "text": "Long story short, we launched on time.",
+      "note": "To jump to the point of a story."
+    },
+    {
+      "text": "The short answer is yes.",
+      "note": "To lead with your answer."
+    }
+  ],
+  "vocabulary": {
+    "label": "good",
+    "upgrades": [
+      {
+        "word": "very good",
+        "better": [
+          "excellent",
+          "impressive"
+        ]
+      }
+    ]
+  },
+  "sounds": [
+    {
+      "target": "th-sounds",
+      "name": "TH sounds",
+      "tip": "Let your tongue tip peek out between your teeth and blow air past it.",
+      "words": [
+        "three"
+      ]
+    }
+  ],
+  "accent": [],
+  "transcript": [
+    {
+      "who": "tutor",
+      "text": "Hi Sam! Great to talk again. What did you work on this week?",
+      "interrupted": false,
+      "feedback": null,
+      "practice": null
+    },
+    {
+      "who": "you",
+      "text": "So, um, yesterday I go to meet a new clinic in my city and we talk about how they book patients today. They still use paper and phone calls, and it takes very much time for the front desk, so I think our product can really help them a lot.",
+      "interrupted": false,
+      "feedback": {
+        "turn": 0,
+        "said": "So, um, yesterday I go to meet a new clinic in my city and we talk about how they book patients today. They still use paper and phone calls, and it takes very much time for the front desk, so I think our product can really help them a lot.",
+        "verbatim": true,
+        "marks": [
+          {
+            "text": "So,",
+            "tag": null
+          },
+          {
+            "text": "um,",
+            "tag": "filler"
+          },
+          {
+            "text": "yesterday I go to meet a new clinic in my city and we talk about how they book patients today. They still use paper and phone calls, and it takes very much time for the front desk, so",
+            "tag": null
+          },
+          {
+            "text": "I think",
+            "tag": "hedge"
+          },
+          {
+            "text": "our product can really help them a lot.",
+            "tag": null
+          }
+        ],
+        "better": "Yesterday I met a new clinic in my city. They still book patients on paper and by phone, which takes up a lot of the front desk's time — our product can really help.",
+        "fixes": [
+          {
+            "wrong": "yesterday I go",
+            "right": "yesterday I went",
+            "why": "Past event: use the past form.",
+            "kind": "grammar"
+          },
+          {
+            "wrong": "it takes very much time",
+            "right": "it takes a lot of time",
+            "why": "We say “a lot of time”, not “very much time”.",
+            "kind": "word"
+          }
+        ],
+        "good": "Clear example of the problem you solve.",
+        "pronunciation": 76,
+        "weak": [
+          {
+            "word": "three",
+            "score": 41,
+            "sound": "θ",
+            "heard": "t",
+            "target": "th-sounds"
+          }
+        ],
+        "wpm": 128,
+        "fillers": [
+          "um"
+        ],
+        "hedges": [
+          "I think"
+        ],
+        "areas": {
+          "cc-fillers": 85,
+          "cc-hedges": 82,
+          "cc-pace": 90,
+          "cc-point": 65,
+          "cc-concise": 70
+        },
+        "tip": "Say “yesterday I went”, not “yesterday I go”.",
+        "clear": true
+      },
+      "practice": null
+    },
+    {
+      "who": "tutor",
+      "text": "That sounds like a big win for them. How did the clinic react?",
+      "interrupted": true,
+      "feedback": null,
+      "practice": null
+    },
+    {
+      "who": "you",
+      "text": "They loved it. Last week we launch a pilot with them and the first results are very good, the no-shows went down by twenty percent.",
+      "interrupted": false,
+      "feedback": {
+        "turn": 1,
+        "said": "They loved it. Last week we launch a pilot with them and the first results are very good, the no-shows went down by twenty percent.",
+        "verbatim": true,
+        "marks": [
+          {
+            "text": "They loved it. Last week we launch a pilot with them and the first results are very good, the no-shows went down by twenty percent.",
+            "tag": null
+          }
+        ],
+        "better": "They loved it. Last week we launched a pilot with them, and the first results are excellent: no-shows are down twenty percent.",
+        "fixes": [
+          {
+            "wrong": "we launch",
+            "right": "we launched",
+            "why": "Past event: use the past form.",
+            "kind": "grammar"
+          }
+        ],
+        "good": "You led with the answer.",
+        "pronunciation": 84,
+        "weak": [],
+        "wpm": 128,
+        "fillers": [],
+        "hedges": [],
+        "areas": {
+          "cc-fillers": 100,
+          "cc-hedges": 100,
+          "cc-pace": 92,
+          "cc-point": 100,
+          "cc-concise": 88
+        },
+        "tip": "Clear, confident and to the point.",
+        "clear": true
+      },
+      "practice": null
+    }
+  ]
+}

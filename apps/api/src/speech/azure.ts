@@ -171,3 +171,16 @@ export const startAzureRecognition: Recognize = ({ referenceText, continuous, on
     result,
   };
 };
+
+/**
+ * Score a short recording (a WAV from `wavFile`) against known words, sound by sound: the sound
+ * drills in tutor calls. Scored against the words, "tree" for "three" shows as a missed TH.
+ */
+export async function scoreAgainst(wav: Blob, reference: string): Promise<Assessment | null> {
+  const pcm = new Uint8Array(await wav.arrayBuffer()).subarray(44);
+  const recognition = startAzureRecognition({ referenceText: reference, continuous: false, onInterim: () => {} });
+  for (let i = 0; i < pcm.length; i += 3200) recognition.write(pcm.slice(i, Math.min(pcm.length, i + 3200)).buffer);
+  recognition.end();
+  const outcome = await recognition.result;
+  return outcome.assessment;
+}

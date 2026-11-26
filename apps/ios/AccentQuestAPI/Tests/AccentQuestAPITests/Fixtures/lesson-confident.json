@@ -71,12 +71,12 @@
       "label": null
     },
     {
-      "key": "dx-drill-cc-fillers-2-2",
+      "key": "dx-drill-cc-fillers-5-2",
       "ex": {
         "kind": "deliver",
-        "text": "I have one request / please send the numbers / by Friday at noon.",
+        "text": "We tried three ideas / two failed / one worked / and we're doubling down on it.",
         "aim": "Pause silently at each ⏸ — close your mouth, no “um”.",
-        "id": "dx-drill-cc-fillers-2"
+        "id": "dx-drill-cc-fillers-5"
       },
       "role": "focus",
       "area": "cc-fillers",
@@ -84,7 +84,7 @@
         "kind": "speaking",
         "exercise": "deliver",
         "focus": "cc-fillers",
-        "script": "I have one request / please send the numbers / by Friday at noon."
+        "script": "We tried three ideas / two failed / one worked / and we're doubling down on it."
       },
       "attempts": {
         "max": 3,
@@ -97,19 +97,21 @@
       }
     },
     {
-      "key": "cc-point-9-3",
+      "key": "cc-point-3-3",
       "ex": {
-        "kind": "reframe",
-        "weak": "There's a lot of background here, but I guess the main thing is we might need more budget.",
-        "model": "We need more budget. Here's why.",
-        "id": "cc-point-9"
+        "kind": "answer",
+        "prompt": "Why is the report late?",
+        "seconds": 30,
+        "aim": "Answer first, no long excuse",
+        "model": "The report will be ready tomorrow at noon. I underestimated the data cleanup, and I've asked for help so it won't slip again.",
+        "id": "cc-point-3"
       },
       "speech": {
         "kind": "speaking",
-        "exercise": "reframe",
+        "exercise": "answer",
         "focus": "cc-point",
-        "weak": "There's a lot of background here, but I guess the main thing is we might need more budget.",
-        "model": "We need more budget. Here's why."
+        "prompt": "Why is the report late?",
+        "limit": 30
       },
       "attempts": {
         "max": 3,
@@ -119,21 +121,21 @@
       "label": null
     },
     {
-      "key": "cc-point-2-4",
+      "key": "cc-point-5-4",
       "ex": {
         "kind": "answer",
-        "prompt": "How did last week go?",
-        "seconds": 30,
-        "aim": "Headline first",
-        "model": "Last week went well: we shipped the new dashboard on time. One risk is open — the data import is slow, and we're fixing it this week.",
-        "id": "cc-point-2"
+        "prompt": "Option A or option B — which do you prefer?",
+        "seconds": 25,
+        "aim": "Choice first",
+        "model": "Option B. It costs a little more, but it's faster and easier to support.",
+        "id": "cc-point-5"
       },
       "speech": {
         "kind": "speaking",
         "exercise": "answer",
         "focus": "cc-point",
-        "prompt": "How did last week go?",
-        "limit": 30
+        "prompt": "Option A or option B — which do you prefer?",
+        "limit": 25
       },
       "attempts": {
         "max": 3,

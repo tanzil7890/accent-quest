@@ -6,6 +6,7 @@ import Foundation
 ///   AQ_API_URL     another backend (e.g. a local test server on http://localhost:4100)
 ///   AQ_TEST_TOKEN  skip Clerk and send this token (only a local test server accepts one)
 ///   AQ_MIC_FILE    a WAV file to use instead of the microphone
+///   AQ_CALL_FILES  tutor calls: comma-separated WAV files, said one per turn instead of the microphone
 enum AppConfig {
     static let apiBaseURL: URL = {
         #if DEBUG
@@ -34,6 +35,14 @@ enum AppConfig {
         return env("AQ_MIC_FILE").map { URL(fileURLWithPath: $0) }
         #else
         return nil
+        #endif
+    }
+
+    static var callFiles: [URL] {
+        #if DEBUG
+        return (env("AQ_CALL_FILES") ?? "").split(separator: ",").map { URL(fileURLWithPath: String($0)) }
+        #else
+        return []
         #endif
     }
 

@@ -179,11 +179,12 @@
     "Word stress moved up: Learning → Stable.",
     "TH sounds moved up: Learning → Improving.",
     "Long vs. short vowels moved up: Learning → Improving.",
-    "You practised on 6 days this week."
+    "You practised on 6 days this week.",
+    "You had 3 calls with Pip (16 min)."
   ],
   "changes": [
     {
-      "id": "d749a791-77d1-4659-a2a7-1138094ea162",
+      "id": "e8d412f0-3a1b-41ce-8821-97fb36755837",
       "at": "2026-09-06T10:00:00.000Z",
       "target": "word-stress",
       "kind": "review",
@@ -200,5 +201,15 @@
   "due": {
     "kind": "full",
     "reason": "Your full check-up adds a short conversation and a hearing test, so the plan fits you better."
+  },
+  "calls": {
+    "count": 3,
+    "minutes": 16,
+    "level": {
+      "id": "C1",
+      "name": "Advanced",
+      "overall": 82
+    },
+    "change": null
   }
 }

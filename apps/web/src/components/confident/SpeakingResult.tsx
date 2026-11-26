@@ -139,8 +139,8 @@ export function SpeakingResult({ before, state }: { before: AppState; state: App
 
       <footer className="fixed inset-x-0 bottom-0 border-t-2 border-line bg-white">
         <div className="mx-auto flex max-w-xl flex-col-reverse gap-3 px-4 py-4 sm:flex-row [&>*]:flex-1">
-          <ButtonLink href="/learn?track=confident" variant="outline" size="lg">
-            Back to Learn
+          <ButtonLink href="/tutor/confident" variant="outline" size="lg">
+            Your path
           </ButtonLink>
           {start && (
             <ButtonLink href={`/level/${start.id}`} size="lg">

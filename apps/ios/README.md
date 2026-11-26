@@ -68,22 +68,53 @@ TEST_TOKEN=$(openssl rand -hex 24) npm run test-server        # http://localhost
 Then, in Xcode (Product → Scheme → Edit Scheme → Run → Environment Variables), set
 `AQ_API_URL=http://localhost:4100` and `AQ_TEST_TOKEN` to the same value. `AQ_MIC_FILE` set
 to a WAV file plays that recording instead of the microphone, for testing speech without speaking.
-None of this exists in release builds.
+`AQ_CALL_FILES` (comma-separated WAV files) does the same for tutor calls: one recording is said
+each time the tutor finishes speaking. None of this exists in release builds.
 
 ## What's in the app
 
-- **Learn**: today's quests and next step, suggestions, the level path; levels and lessons.
-- **Lessons**: every exercise kind; check-ups open with an intro (what's in it, how long) that the
-  server sends with the lesson (`intro`), then adapt as they go.
-- **Progress**: totals, each course, recent scores, badges, and links to
-  **My plan** (`GET /v1/plan`: the check-up profile, focus areas, spaced review, every sound area,
-  why the plan changed, the course order; weekly and full check-ups start here) and the
-  **Weekly report** (`GET /v1/report/weekly`). Suggestions on Learn that point at the plan or the
-  report open them in this tab.
-- **Settings**: courses and main focus, name, first language, English goal, role, field, daily goal
-  (each saves at once with `PATCH /v1/me`; `""` clears a choice), reset progress
-  (`DELETE /v1/me/progress`), delete account (`DELETE /v1/me`: everything saved, and the Clerk
-  user), sign out.
+Five tabs, each with one job, and every feature in one home, linked from wherever it matters.
+Everything you do (lessons, check-ups, boosters, stories, role-plays, calls) feeds the same
+learner model, so a call moves your sounds and focus areas, and a lesson shows up in Progress. The
+accent course lives in Learn; Clear & Confident lives in Tutor, next to the calls. Learners whose
+main course is Clear & Confident open on Tutor.
+
+- **Learn** (`GET /v1/home`): your day and the accent course: one "Up next" card with today's main
+  button, then the level trail. Today's quests are the lesson, XP, review and a call with Pip
+  (done once you've called today). Streak, XP and today's goal sit in the top bar; the streak and
+  today's quests open as sheets.
+- **Practice** (`GET /v1/practice`, built on the server): everything to practise. What's due now
+  (also the tab's badge), every day: daily review and the phrases saved from calls; mistakes from
+  your calls (each practised in a call); then per course: focus-sound boosters, check-ups and
+  stories (Accent), the speaking check (Clear & Confident), and role-plays, each also a live call
+  with Pip (you choose). Locked items say why.
+- **Tutor** (`GET /v1/tutor`, docs/TUTOR_CALL.md): calls. Today's call with Pip (planned from the
+  last calls, with its focus and why, and accent coaching), then Talk (free talk, a mock interview,
+  real-life situations), Courses (and the Clear & Confident path) and History (your goal, recent
+  calls, what Pip remembers, and links to your level in Progress and your phrases in Practice). A
+  call (`Tutor/CallSession.swift`, `Tutor/CallAudio.swift`) streams the microphone the whole time
+  with the phone's echo cancellation, plays the tutor's voice as it arrives, shows feedback under
+  each answer, and ends with the report. Calls also start from Learn and Practice.
+- **Progress** (`GET /v1/progress`): one place for "am I improving?": your speaking level and five
+  skills from calls (and how the level moved), every sound and speaking area measured from all
+  practice, each course's levels and lesson scores, and the weekly report (with the week's calls),
+  My plan (Accent) and every call.
+- **Profile**: name, totals, your courses (add one here too), achievements, and **Settings**
+  (courses and main focus, name, first language, English goal, role, field, daily goal, reset
+  progress, delete account, sign out).
+- **Lessons**: every exercise kind; check-ups open with an intro the server sends with the lesson.
+
+## Look and feel
+
+The website's playful style, in SwiftUI: rounded type, chunky 3D buttons that press down
+(`ChunkyButtonStyle`, `BigButton`), bordered cards with a little depth (`Card`, `.panel()`), thick
+progress bars and rings, and the buddy (`App/Mascot.swift`): a speech-bubble character drawn in code
+that blinks, bobs and changes mood (happy, excited, thinking, sad). In lessons, answers turn green
+or red (wrong ones shake), a feedback bar slides up with a cheer and a haptic
+(`Lesson/LessonFooter.swift`), a flame counts good answers in a row, and the result screen counts up
+the score and XP and throws confetti for a graduation, the daily goal or a score of 85+. Learn shows
+the week's streak, today's quests and the level trail winding down the screen. All in
+`App/Theme.swift`; light and dark mode both work.
 
 ## How a lesson works
 

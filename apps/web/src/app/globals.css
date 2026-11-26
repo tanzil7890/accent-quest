@@ -27,6 +27,16 @@
   --color-gold-soft: #fff4d6;
 
   --color-flame: #ff7417;
+  --color-flame-dark: #d95a00;
+  --color-flame-soft: #fff0e5;
+
+  /* The same palette as the iPhone app (Theme.swift). */
+  --color-violet: #7c4dff;
+  --color-violet-dark: #5b2fd6;
+  --color-violet-soft: #f0eaff;
+  --color-sky: #0ea5e9;
+  --color-sky-dark: #0284c7;
+  --color-sky-soft: #e0f4fd;
 
   --animate-pop: pop 0.4s cubic-bezier(0.2, 1.5, 0.4, 1);
   --animate-shake: shake 0.42s ease-in-out;

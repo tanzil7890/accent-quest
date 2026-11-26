@@ -21,9 +21,10 @@ import { currentLevel } from "@accent-quest/core/mastery";
 import { applySession } from "@accent-quest/core/progress";
 import { buildWeeklyReport } from "@accent-quest/core/report";
 import { scoreAccentTask, scoreSpokenAnswer, speakingMeasures } from "@accent-quest/core/speech-task";
-import { homeView, levelView, options, planView, progressView, roleplayList } from "@accent-quest/core/views";
+import { homeView, levelView, options, planView, practiceView, progressView, roleplayList } from "@accent-quest/core/views";
 import { openapiDocument } from "../src/openapi";
 import { at, lessonOf, resultsFor, sampleLearners } from "./sample-learner";
+import { sampleTutor } from "./sample-tutor";
 
 const here = path.dirname(fileURLToPath(import.meta.url));
 export const SWIFT_PACKAGE = path.join(here, "..", "..", "ios", "AccentQuestAPI");
@@ -84,18 +85,22 @@ function fixtures(): Record<string, unknown> {
     { type: "error", error: "no-speech", message: "We didn't hear anything." },
   ];
 
+  // A learner who also talks with the tutor: calls show up on Learn, Practice, Progress and the report.
+  const calls = sampleTutor(learner).summary;
   return {
     "state": learner,
     "state-new": fresh,
-    "home": homeView(learner, now),
+    "home": homeView(learner, now, calls),
     "home-new": homeView(fresh, now),
-    "progress": progressView(learner, now.today),
+    "progress": progressView(learner, now.today, calls),
     "plan": planView(learner, now.now),
     "plan-new": planView(fresh, now.now),
-    "weekly-report": buildWeeklyReport(learner, now.now),
+    "weekly-report": buildWeeklyReport(learner, now.now, calls),
     "level": levelView(learner, level.id),
     "level-locked": levelView(fresh, LEVELS[6].id),
     "roleplays": roleplayList(learner),
+    "practice": practiceView(learner, now, { canScore: true }, calls),
+    "practice-new": practiceView(fresh, now, { canScore: false }),
     "options": options(),
     "lesson-practice": practice,
     "lesson-confident": lessonOf(learner, { mode: "practice", levelId: CONFIDENT_LEVELS[0].id }),
@@ -106,6 +111,19 @@ function fixtures(): Record<string, unknown> {
     "lesson-blocked": "blocked" in blocked ? blocked.blocked : null,
     "session-saved": { state: saved.state, outcome: saved.outcome },
     "speech-messages": stream,
+    ...(() => {
+      const t = sampleTutor(learner);
+      return {
+        "tutor-home": t.home,
+        "tutor-home-new": t.homeNew,
+        "tutor-report": t.report,
+        "tutor-report-processing": t.reportProcessing,
+        "tutor-calls": t.list,
+        "tutor-phrases": t.phraseList,
+        "tutor-memory": t.memoryView,
+        "tutor-messages": t.messages,
+      };
+    })(),
   };
 }
 

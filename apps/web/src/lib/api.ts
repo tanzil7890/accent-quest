@@ -12,6 +12,13 @@ import { API_VERSION } from "@accent-quest/core/contract";
 
 export const API_URL = (process.env.NEXT_PUBLIC_API_URL ?? "http://localhost:4000").replace(/\/+$/, "");
 
+/**
+ * Development only: the token of a local test API (`npm run test-server`), so every page works
+ * without signing in, like the iPhone app's AQ_TEST_TOKEN. Never set in production builds.
+ */
+const TEST_TOKEN = process.env.NODE_ENV === "development" ? process.env.NEXT_PUBLIC_TEST_TOKEN || null : null;
+export const testMode = !!TEST_TOKEN;
+
 type TokenGetter = () => Promise<string | null>;
 
 let getToken: TokenGetter | null = null;
@@ -43,6 +50,7 @@ export const apiSocketUrl = (fullPath: string) => `${API_URL.replace(/^http/, "w
  * to load on first use, so calls made while the page is starting aren't anonymous.
  */
 export async function sessionToken(): Promise<string | null> {
+  if (TEST_TOKEN) return TEST_TOKEN;
   await Promise.race([ready, new Promise((r) => setTimeout(r, 5000))]);
   return getToken ? await getToken().catch(() => null) : null;
 }

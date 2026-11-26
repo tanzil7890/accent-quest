@@ -363,6 +363,8 @@ add("drill", "cc-concise", [
 
 // Role-play turns: the line shown comes from the scenario or the AI character.
 add("talk", "roleplay", Array.from({ length: 5 }, () => talk("Your turn: answer in your own words.")));
+// A tutor call: each part of the conversation is saved as this item (see tutor.ts).
+add("talk", "call", [talk("A live call with your tutor.")]);
 
 const counters: Record<string, number> = {};
 export const BANK: BankItem[] = drafts.map(({ use, target, ex }) => {

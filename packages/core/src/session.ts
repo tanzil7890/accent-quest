@@ -84,6 +84,7 @@ export const SESSION_SIZE: Record<SessionMode, number> = {
   booster: 6,
   story: 3,
   roleplay: ROLEPLAY_TURNS,
+  call: 5,
 };
 
 /** Most items carried in for weak areas, across all of them (a regressing area gets 2). */

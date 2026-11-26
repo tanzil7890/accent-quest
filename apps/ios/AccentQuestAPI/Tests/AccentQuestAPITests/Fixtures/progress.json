@@ -76,6 +76,14 @@
           "trend": 16,
           "samples": 6
         }
+      ],
+      "recent": [
+        79,
+        82,
+        85,
+        88,
+        91,
+        93
       ]
     },
     {
@@ -96,6 +104,9 @@
           "trend": 0,
           "samples": 6
         }
+      ],
+      "recent": [
+        78
       ]
     }
   ],
@@ -807,6 +818,262 @@
       "name": "Leadership moments",
       "desc": "Clear & Confident: complete phase 3",
       "got": false
+    }
+  ],
+  "speaking": {
+    "level": {
+      "id": "C1",
+      "name": "Advanced",
+      "overall": 82,
+      "progress": 0.46153846153846156,
+      "next": {
+        "id": "C2",
+        "name": "Proficient"
+      },
+      "weeks": 6,
+      "calls": 2
+    },
+    "skills": [
+      {
+        "id": "pronunciation",
+        "name": "Pronunciation",
+        "what": "How clearly each sound comes out, measured sound by sound.",
+        "score": 79,
+        "change": 4
+      },
+      {
+        "id": "fluency",
+        "name": "Fluency",
+        "what": "Steady pace, natural pauses, few filler words.",
+        "score": 90,
+        "change": -3
+      },
+      {
+        "id": "grammar",
+        "name": "Grammar",
+        "what": "Correct sentences: mistakes per 100 words.",
+        "score": 79,
+        "change": -9
+      },
+      {
+        "id": "vocabulary",
+        "name": "Vocabulary",
+        "what": "The range and precision of your words.",
+        "score": 80,
+        "change": 12
+      },
+      {
+        "id": "confidence",
+        "name": "Confidence",
+        "what": "Point first, confident words, strong endings (Clear & Confident).",
+        "score": 87,
+        "change": null
+      }
+    ],
+    "history": [
+      {
+        "day": "2026-09-06",
+        "overall": 81
+      },
+      {
+        "day": "2026-09-08",
+        "overall": 82
+      }
+    ],
+    "tutor": "Pip"
+  },
+  "sounds": [
+    {
+      "id": "cc-fillers",
+      "name": "Filler words",
+      "track": "confident",
+      "example": "um · uh · like · you know",
+      "score": 60,
+      "status": {
+        "label": "Needs work",
+        "tone": "bad"
+      },
+      "focus": true
+    },
+    {
+      "id": "th-sounds",
+      "name": "TH sounds",
+      "track": "accent",
+      "example": "think · this",
+      "score": 65,
+      "status": {
+        "label": "Needs work",
+        "tone": "bad"
+      },
+      "focus": true
+    },
+    {
+      "id": "tense-lax",
+      "name": "Long vs. short vowels",
+      "track": "accent",
+      "example": "sheep · ship · pool · pull",
+      "score": 76,
+      "status": {
+        "label": "Getting there",
+        "tone": "ok"
+      },
+      "focus": true
+    },
+    {
+      "id": "intonation",
+      "name": "Melody",
+      "track": "accent",
+      "example": "Are you coming? ↗ · Where are you from? ↘",
+      "score": 76,
+      "status": {
+        "label": "Getting there",
+        "tone": "ok"
+      },
+      "focus": true
+    },
+    {
+      "id": "open-vowels",
+      "name": "Open vowels",
+      "track": "accent",
+      "example": "cat · cut · hot · bed",
+      "score": 82,
+      "status": {
+        "label": "Getting there",
+        "tone": "ok"
+      },
+      "focus": false
+    },
+    {
+      "id": "american-r",
+      "name": "The American R",
+      "track": "accent",
+      "example": "right · her · car",
+      "score": 82,
+      "status": {
+        "label": "Getting there",
+        "tone": "ok"
+      },
+      "focus": false
+    },
+    {
+      "id": "endings",
+      "name": "Word endings",
+      "track": "accent",
+      "example": "walked · dogs · asked",
+      "score": 82,
+      "status": {
+        "label": "Getting there",
+        "tone": "ok"
+      },
+      "focus": false
+    },
+    {
+      "id": "v-w-b",
+      "name": "V, W and B",
+      "track": "accent",
+      "example": "very · west · berry",
+      "score": 82,
+      "status": {
+        "label": "Getting there",
+        "tone": "ok"
+      },
+      "focus": false
+    },
+    {
+      "id": "word-stress",
+      "name": "Word stress",
+      "track": "accent",
+      "example": "PHO-to-graph · pho-TOG-ra-phy",
+      "score": 83,
+      "status": {
+        "label": "Getting there",
+        "tone": "ok"
+      },
+      "focus": false
+    },
+    {
+      "id": "reductions",
+      "name": "Rhythm",
+      "track": "accent",
+      "example": "I'm GON-na GRAB some COF-fee",
+      "score": null,
+      "status": {
+        "label": "Not measured yet",
+        "tone": "none"
+      },
+      "focus": false
+    },
+    {
+      "id": "cc-point",
+      "name": "Point first",
+      "track": "confident",
+      "example": "“We should launch in March. Here's why…”",
+      "score": null,
+      "status": {
+        "label": "Not measured yet",
+        "tone": "none"
+      },
+      "focus": false
+    },
+    {
+      "id": "cc-concise",
+      "name": "Concise",
+      "track": "confident",
+      "example": "One point, one reason, one example",
+      "score": null,
+      "status": {
+        "label": "Not measured yet",
+        "tone": "none"
+      },
+      "focus": false
+    },
+    {
+      "id": "cc-hedges",
+      "name": "Confident words",
+      "track": "confident",
+      "example": "“I think maybe we could…” → “We should…”",
+      "score": null,
+      "status": {
+        "label": "Not measured yet",
+        "tone": "none"
+      },
+      "focus": false
+    },
+    {
+      "id": "cc-pace",
+      "name": "Pace & pauses",
+      "track": "confident",
+      "example": "130–165 words a minute",
+      "score": null,
+      "status": {
+        "label": "Not measured yet",
+        "tone": "none"
+      },
+      "focus": false
+    },
+    {
+      "id": "cc-endings",
+      "name": "Strong endings",
+      "track": "confident",
+      "example": "“We hit our target. ↘”",
+      "score": null,
+      "status": {
+        "label": "Not measured yet",
+        "tone": "none"
+      },
+      "focus": false
+    },
+    {
+      "id": "cc-variety",
+      "name": "Vocal variety",
+      "track": "confident",
+      "example": "“Not ten percent — FORTY.”",
+      "score": null,
+      "status": {
+        "label": "Not measured yet",
+        "tone": "none"
+      },
+      "focus": false
     }
   ]
 }

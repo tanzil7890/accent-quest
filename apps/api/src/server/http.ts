@@ -37,8 +37,19 @@ export function requestTimezone(req: Request): string | null {
   return validTimezone(req.headers.get("x-timezone"));
 }
 
+/** An error with the HTTP status and message to send back. */
+export class HttpError extends Error {
+  constructor(
+    readonly status: number,
+    message: string,
+  ) {
+    super(message);
+  }
+}
+
 /** Turn repository errors into responses: rule violations are 400s, anything else is logged. */
 export function errorResponse(err: unknown, where: string): Response {
+  if (err instanceof HttpError) return Response.json({ error: err.message }, { status: err.status });
   if (err instanceof ProgressError) return Response.json({ error: err.message }, { status: 400 });
   console.error(`[${where}]`, err);
   return Response.json({ error: "Something went wrong saving your progress." }, { status: 500 });

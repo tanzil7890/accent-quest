@@ -7,7 +7,9 @@
   - Audio: recordings are streamed to the backend and on to Azure (and OpenAI for Clear &
     Confident answers) to be scored, then discarded. Not linked to the learner by those services.
   - Other user content: what the learner said, as text, sent to Claude for the next line of a
-    conversation or role-play. Not stored.
+    conversation, role-play or tutor call. Tutor calls are saved to the account as text (the
+    conversation, feedback, report, short memory notes and saved phrases) so the learner can
+    review them; they can delete any call, note or phrase. Audio is never saved.
   - Other data: scores, levels, check-ups and streaks, saved to the account.
 -->
 <plist version="1.0">
@@ -72,7 +74,7 @@
 			<key>NSPrivacyCollectedDataType</key>
 			<string>NSPrivacyCollectedDataTypeOtherUserContent</string>
 			<key>NSPrivacyCollectedDataTypeLinked</key>
-			<false/>
+			<true/>
 			<key>NSPrivacyCollectedDataTypeTracking</key>
 			<false/>
 			<key>NSPrivacyCollectedDataTypePurposes</key>

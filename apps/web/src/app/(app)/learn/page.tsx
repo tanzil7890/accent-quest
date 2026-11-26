@@ -1,20 +1,29 @@
 "use client";
 
+import { useOrganization } from "@clerk/nextjs";
+import { ArrowRight, GraduationCap, Phone, Play, Stethoscope, Waves } from "lucide-react";
+import Link from "next/link";
+import type { AppState } from "@accent-quest/core/types";
+import type { CourseView, HomeView } from "@accent-quest/core/views";
 import { AppPage } from "@/components/AppShell";
 import { DailyQuests, StreakCard } from "@/components/DailyPanel";
+import { SuggestionCard } from "@/components/kit";
 import { LevelPath } from "@/components/LevelPath";
-import { levelsOf } from "@accent-quest/core/curriculum";
-import { graduatedLevels } from "@accent-quest/core/mastery";
-import { ButtonLink, cx, ProgressBar } from "@/components/ui";
-import { ArrowRight, MessagesSquare, Stethoscope } from "lucide-react";
-import Link from "next/link";
-import { useState } from "react";
-import { nextSteps } from "@accent-quest/core/report";
-import { useOrganization } from "@clerk/nextjs";
+import { Pip, PipSays } from "@/components/Pip";
 import { SharingCard } from "@/components/team/SharingCard";
-import { SpeakingProfile } from "@/components/confident/SpeakingResult";
-import { TRACKS } from "@accent-quest/core/confident";
-import type { AppState, Track } from "@accent-quest/core/types";
+import { ButtonLink, Card, cx, ProgressBar, Skeleton } from "@/components/ui";
+import { useScreen } from "@/lib/screens";
+
+/*
+ * Learn: your day and the accent course (GET /v1/home, the same screen as the iPhone app's
+ * Learn tab). "Up next" with today's main button, today's quests (lessons, review and a call
+ * with Pip), then the level trail. Clear & Confident lives in the Tutor tab, with the calls;
+ * everything else to practise is in Practice, and progress in Progress.
+ */
+
+export default function LearnPage() {
+  return <AppPage>{(state) => <LearnView state={state} />}</AppPage>;
+}
 
 /** Asks once whether to share progress with the learner's company workspace. */
 function CompanyPrompt({ state }: { state: AppState }) {
@@ -28,94 +37,58 @@ function greeting() {
   return h < 12 ? "Good morning" : h < 18 ? "Good afternoon" : "Good evening";
 }
 
-export default function LearnPage() {
-  return <AppPage>{(state) => <LearnView state={state} />}</AppPage>;
-}
-
-/** Which course to show: ?track=… (links from results), else the learner's main course. */
-function initialTrack(state: AppState): Track {
-  const tracks = state.profile?.tracks ?? ["accent"];
-  const asked = (typeof window === "undefined" ? null : new URLSearchParams(window.location.search).get("track")) as Track | null;
-  if (asked && tracks.includes(asked)) return asked;
-  return state.profile?.mainTrack ?? tracks[0];
-}
-
-function TrackTabs({ tracks, track, onChange }: { tracks: Track[]; track: Track; onChange: (t: Track) => void }) {
-  if (tracks.length < 2) return null;
-  return (
-    <div role="tablist" aria-label="Course" className="grid grid-cols-2 gap-1 rounded-2xl bg-canvas p-1">
-      {TRACKS.filter((t) => tracks.includes(t.id)).map((t) => (
-        <button
-          key={t.id}
-          role="tab"
-          aria-selected={track === t.id}
-          onClick={() => onChange(t.id)}
-          className={cx(
-            "rounded-xl px-3 py-2 text-sm font-black transition",
-            track === t.id ? "bg-white text-ink shadow-sm" : "text-muted hover:text-ink",
-          )}
-        >
-          {t.emoji} {t.name}
-        </button>
-      ))}
-    </div>
-  );
-}
-
 function LearnView({ state }: { state: AppState }) {
-  const tracks = state.profile?.tracks ?? ["accent"];
-  const [track, setTrack] = useState<Track>(() => initialTrack(state));
-  const choose = (t: Track) => {
-    setTrack(t);
-    window.history.replaceState(null, "", `/learn?track=${t}`);
-  };
-  const levels = levelsOf(track);
-  const done = graduatedLevels(state, track).length;
-  const confident = track === "confident";
-  const measured = state.checks.some((c) => c.kind === "speaking");
-  return (
-    <div className="mx-auto grid max-w-5xl gap-8 px-4 py-8 lg:grid-cols-[1fr_340px]">
-      <div className="order-2 lg:order-1">
-        <LevelPath state={state} track={track} />
+  const { data: home } = useScreen<HomeView>("/home");
+  if (!home) return <Skeleton />;
+  const course = home.courses.find((c) => c.track === "accent");
+
+  if (!course) {
+    // Clear & Confident only: that course lives in the Tutor tab.
+    const accent = home.addable.find((a) => a.track === "accent");
+    return (
+      <div className="mx-auto flex max-w-2xl flex-col gap-4 px-4 py-8">
+        <PipSays text="Your Clear & Confident course is in the Tutor tab, with your calls." />
+        <SuggestionCard title="Open the Tutor" text="Calls, your skills and the Clear & Confident path." icon={Phone} tint="flame" href="/tutor" />
+        {accent && <SuggestionCard title={`Add the ${accent.name} course`} text={accent.tagline} icon={Waves} tint="brand" href="/settings" />}
       </div>
-      <aside className="order-1 flex flex-col gap-5 lg:sticky lg:top-24 lg:order-2 lg:self-start">
-        <TrackTabs tracks={tracks} track={track} onChange={choose} />
+    );
+  }
+
+  return (
+    <div className="mx-auto grid max-w-6xl gap-8 px-4 py-6 sm:py-8 lg:grid-cols-[1fr_360px]">
+      <aside className="flex flex-col gap-5 lg:sticky lg:top-24 lg:order-2 lg:self-start">
         <div>
           <p className="text-sm font-extrabold text-muted">
             {greeting()}
-            {state.profile?.name ? `, ${state.profile.name}` : ""} 👋
+            {home.name ? `, ${home.name}` : ""} 👋
           </p>
-          <h1 className="text-2xl font-black">{confident ? "Clear & Confident" : "American English"}</h1>
-          <div className="mt-3 flex items-center gap-3">
-            <ProgressBar value={done / levels.length} className="h-3 flex-1" barClassName="bg-gold" />
+          <h1 className="text-2xl font-black">{course.name}</h1>
+          <div className="mt-2 flex items-center gap-3">
+            <ProgressBar value={course.total ? course.graduated / course.total : 0} className="h-3 flex-1" barClassName="bg-gold" />
             <span className="text-xs font-black text-muted">
-              {done}/{levels.length} levels
+              {course.graduated}/{course.total} levels
             </span>
           </div>
         </div>
-        {!confident && !state.speech && (
-          <div className="rounded-3xl border-2 border-violet-200 bg-violet-50 p-4">
-            <p className="flex items-center gap-2 font-black text-violet-800">
-              <Stethoscope className="size-5" /> Personalize your course
-            </p>
-            <p className="mt-1 text-sm font-semibold text-ink-soft">
-              A 6-minute check-up orders your levels around what you need, lets you skip what you already do well,
-              and keeps your weak sounds in every lesson.
-            </p>
-            <ButtonLink href="/checkup" size="sm" className="mt-3">
-              Take the check-up
-            </ButtonLink>
-          </div>
+        <UpNext course={course} />
+        {home.suggestCheckup && (
+          <SuggestionCard
+            title="Personalize your course"
+            text="A 6-minute check-up finds the sounds that matter most for you and orders your levels around them."
+            icon={Stethoscope}
+            tint="violet"
+            href="/checkup"
+          />
         )}
         <CompanyPrompt state={state} />
-        {nextSteps(state, new Date(), track).map((step) => (
+        {course.steps.slice(0, 3).map((step) => (
           <Link
             key={step.href}
             href={step.href}
             className={cx(
               "flex items-start gap-3 rounded-3xl border-2 p-4 transition hover:brightness-[0.98]",
-              step.tone === "flame" && "border-flame/30 bg-flame/5",
-              step.tone === "violet" && "border-violet-200 bg-violet-50",
+              step.tone === "flame" && "border-flame/30 bg-flame-soft",
+              step.tone === "violet" && "border-violet/30 bg-violet-soft",
               step.tone === "brand" && "border-brand/20 bg-brand-soft",
             )}
           >
@@ -126,28 +99,41 @@ function LearnView({ state }: { state: AppState }) {
             <ArrowRight className="mt-1 size-5 shrink-0 text-muted" />
           </Link>
         ))}
-        {confident && measured && (
-          <section className="rounded-3xl border-2 border-line p-4">
-            <h2 className="mb-3 text-sm font-black uppercase tracking-wide text-muted">Your speaking</h2>
-            <SpeakingProfile state={state} compact />
-          </section>
-        )}
-        {confident && (
-          <Link
-            href="/roleplay?track=confident"
-            className="flex items-start gap-3 rounded-3xl border-2 border-brand/20 bg-brand-soft p-4 transition hover:brightness-[0.98]"
-          >
-            <MessagesSquare className="mt-0.5 size-5 shrink-0 text-brand" />
-            <span className="min-w-0 flex-1">
-              <span className="block font-black">Leadership role-plays</span>
-              <span className="block text-sm font-semibold text-ink-soft">Pitch an investor, give bad news, defend your price — out loud.</span>
-            </span>
-            <ArrowRight className="mt-1 size-5 shrink-0 text-muted" />
-          </Link>
-        )}
-        <DailyQuests state={state} track={track} />
+        <DailyQuests state={state} plan={course.daily} />
         <StreakCard state={state} />
       </aside>
+      <div className="lg:order-1">
+        {course.personalOrder && (
+          <p className="mb-2 text-center text-xs font-black uppercase tracking-widest text-violet">Your trail is ordered from your check-up</p>
+        )}
+        <LevelPath state={state} track="accent" />
+      </div>
     </div>
+  );
+}
+
+/** The one thing to do now: today's lesson and button, with how today's quests are going. */
+function UpNext({ course }: { course: CourseView }) {
+  const done = course.daily.quests.filter((q) => q.done).length;
+  const total = course.daily.quests.length;
+  const cta = course.daily.cta;
+  return (
+    <Card className="flex flex-col gap-4 border-brand/30 p-5 shadow-[0_4px_0_rgba(79,91,255,0.25)]">
+      <div className="flex items-start gap-3">
+        <div className="min-w-0 flex-1">
+          <p className="text-xs font-black uppercase tracking-widest text-brand">Up next</p>
+          <p className="text-2xl font-black leading-tight">{course.current?.title ?? "Keep your skills fresh"}</p>
+          {course.current?.skill && <p className="text-sm font-semibold text-muted">{course.current.skill}</p>}
+        </div>
+        <Pip mood={done === total && total > 0 ? "excited" : "happy"} size={54} />
+      </div>
+      <p className="text-sm font-bold text-ink-soft">
+        {done} of {total} daily quests done
+      </p>
+      <ButtonLink href={cta.href} variant={cta.style} size="lg" block>
+        {cta.style === "gold" ? <GraduationCap className="size-5" /> : <Play className="size-5 fill-current" />}
+        {cta.label}
+      </ButtonLink>
+    </Card>
   );
 }

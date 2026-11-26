@@ -87,17 +87,18 @@ struct ModelButtons: View {
     }
 
     private func button(_ icon: String, _ title: String, slow: Bool) -> some View {
-        Button {
+        let playing = session.voice.playing == text
+        return Button {
             Task { await session.voice.play(text, slow: slow, backend: session.backend) }
         } label: {
-            Label(title, systemImage: icon)
-                .font(.subheadline.bold())
-                .padding(.horizontal, 14)
-                .padding(.vertical, 9)
-                .background(Theme.brand.opacity(session.voice.playing == text ? 0.25 : 0.1), in: Capsule())
+            Label(title.uppercased(), systemImage: icon)
+                .font(.system(.subheadline, design: .rounded).weight(.heavy))
+                .symbolEffect(.variableColor.iterative, isActive: playing && !slow)
+                .padding(.horizontal, 16)
+                .padding(.vertical, 11)
+                .overlay(Capsule().strokeBorder(playing ? Theme.brand.opacity(0.5) : Theme.line, lineWidth: 2))
         }
-        .buttonStyle(.plain)
-        .foregroundStyle(Theme.brand)
+        .buttonStyle(ChunkyButtonStyle(color: playing ? Theme.brandSoft : Theme.surface, shade: playing ? Theme.brand.opacity(0.5) : Theme.line, foreground: Theme.brand, radius: 22, depth: 4))
     }
 }
 
@@ -111,29 +112,40 @@ struct MicButton: View {
         let recorder = session.recorder
         let listening = recorder.status == .listening
         let busy = recorder.status == .starting || recorder.status == .processing
-        VStack(spacing: 10) {
+        VStack(spacing: 12) {
             Button {
                 if listening { recorder.stop() } else { start() }
             } label: {
                 ZStack {
-                    if listening {
-                        Circle().fill(Theme.bad.opacity(0.25)).scaleEffect(1 + CGFloat(recorder.level) * 0.5)
-                    }
-                    Circle().fill(listening ? Theme.bad : busy || disabled ? Color.gray.opacity(0.4) : Theme.brand).padding(8)
                     if busy {
-                        ProgressView().tint(.white)
+                        ProgressView().controlSize(.large).tint(Theme.muted)
                     } else {
-                        Image(systemName: listening ? "stop.fill" : "mic.fill").font(.system(size: 34, weight: .bold)).foregroundStyle(.white)
+                        Image(systemName: listening ? "stop.fill" : "mic.fill")
+                            .font(.system(size: 40, weight: .heavy))
+                            .contentTransition(.symbolEffect(.replace))
                     }
                 }
-                .frame(width: 104, height: 104)
-                .animation(.easeOut(duration: 0.08), value: recorder.level)
+                .frame(width: 108, height: 108)
+                .overlay(alignment: .top) {
+                    Capsule().fill(.white.opacity(busy || disabled ? 0 : 0.25)).frame(width: 46, height: 11).padding(.top, 12)
+                }
+            }
+            .buttonStyle(ChunkyButtonStyle(color: listening ? Theme.bad : Theme.brand, radius: 54, depth: 7))
+            .background {
+                if listening {
+                    Circle()
+                        .fill(Theme.bad.opacity(0.2))
+                        .frame(width: 108, height: 108)
+                        .scaleEffect(1.08 + CGFloat(recorder.level) * 0.6)
+                        .offset(y: -3.5)
+                        .animation(.easeOut(duration: 0.08), value: recorder.level)
+                }
             }
             .disabled(busy || disabled)
             .accessibilityLabel(listening ? "Stop recording" : "Start recording")
-            Text(listening ? (recorder.interim.isEmpty ? "Listening… tap to stop" : recorder.interim) : recorder.status == .processing ? "Scoring…" : "Tap to speak")
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(.secondary)
+            Text(listening ? (recorder.interim.isEmpty ? "Listening… tap to stop" : recorder.interim) : recorder.status == .processing ? "Scoring…" : "TAP TO SPEAK")
+                .font(.system(.subheadline, design: .rounded).weight(.heavy))
+                .foregroundStyle(listening ? Theme.bad : Theme.muted)
                 .multilineTextAlignment(.center)
                 .lineLimit(3)
         }
@@ -173,7 +185,8 @@ struct WordMarksView: View {
                     .strikethrough(mark.status.rawValue == "missed")
             }
         }
-        let notes = words.compactMap { mark in mark.note.map { "“\(mark.word)”: \($0)" } }
+        // Skipped words are already crossed out; explain only the ones that were said wrong.
+        let notes = words.filter { $0.status.rawValue != "missed" }.compactMap { mark in mark.note.map { "“\(mark.word)”: \($0)" } }
         ForEach(notes, id: \.self) { Text($0).font(.caption).foregroundStyle(.secondary) }
     }
 

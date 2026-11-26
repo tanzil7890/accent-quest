@@ -1,3 +1,4 @@
+import type { CallsSummary } from "./tutor-views";
 import type { AppState, PlanEvent, SpeechProfile, TeachingMethod, Track } from "./types";
 import { CHECKUP_EVERY_DAYS, CHECKUP_MINUTES, speakingCheckDue } from "./checkups";
 import { CONFIDENT_AREAS } from "./confident";
@@ -54,6 +55,8 @@ export interface WeeklyReport {
   changes: PlanEvent[];
   next: string[];
   due: CheckupDue;
+  /** Calls with the tutor this week, and the speaking level now (null without calls). */
+  calls: { count: number; minutes: number; level: { id: string; name: string; overall: number } | null; change: number | null } | null;
 }
 
 export type CheckupDue = { kind: "full" | "weekly"; reason: string } | null;
@@ -81,7 +84,7 @@ export function checkupDue(state: AppState, now: Date): CheckupDue {
   return null;
 }
 
-export function buildWeeklyReport(state: AppState, now = new Date()): WeeklyReport {
+export function buildWeeklyReport(state: AppState, now = new Date(), callsSeen?: CallsSummary | null): WeeklyReport {
   const from = new Date(now.getTime() - 7 * DAY);
   const inWeek = (at: string) => Date.parse(at) >= from.getTime();
   const fromDay = from.toISOString().slice(0, 10);
@@ -155,6 +158,11 @@ export function buildWeeklyReport(state: AppState, now = new Date()): WeeklyRepo
   for (const g of graduated) wins.push(`You graduated “${g}”.`);
   if (practice.days >= 5) wins.push(`You practised on ${practice.days} days this week.`);
 
+  // Calls with the tutor: how many, and how the speaking level moved over the week.
+  const calls = callsSeen ? weekOfCalls(callsSeen, now) : null;
+  if (calls && calls.count) wins.push(`You had ${calls.count} call${calls.count === 1 ? "" : "s"} with ${callsSeen!.tutor} (${calls.minutes} min).`);
+  if (calls?.change && calls.change >= 3) wins.push(`Your speaking level went up ${calls.change} points in your calls.`);
+
   const next: string[] = [];
   for (const t of focusTargets(state)) {
     const fs = state.focus[t.id];
@@ -184,6 +192,21 @@ export function buildWeeklyReport(state: AppState, now = new Date()): WeeklyRepo
     changes: weekEvents.filter((e) => e.kind !== "stage" && e.kind !== "maintenance"),
     next,
     due,
+    calls,
+  };
+}
+
+/** This week's calls, the speaking level now, and its change since the last call before this week. */
+function weekOfCalls(c: CallsSummary, now: Date): NonNullable<WeeklyReport["calls"]> {
+  const weekAgo = new Date(now.getTime() - 7 * DAY).toISOString().slice(0, 10);
+  const before = [...c.history].reverse().find((h) => h.day <= weekAgo) ?? null;
+  const latest = c.history.at(-1) ?? null;
+  const level = c.speaking.level;
+  return {
+    count: c.week.calls,
+    minutes: c.week.minutes,
+    level: level ? { id: level.id, name: level.name, overall: level.overall } : null,
+    change: latest && before && latest.day > weekAgo ? latest.overall - before.overall : null,
   };
 }
 

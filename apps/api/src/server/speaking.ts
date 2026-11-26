@@ -22,6 +22,14 @@ import { config } from "./config";
 /** A disfluent prompt makes Whisper write fillers down instead of cleaning them up. */
 const VERBATIM_PROMPT = "Umm, so, uh, let me think, like, hmm... Okay, um, here's what I'm, uh, thinking.";
 export const TRANSCRIBE_MODEL = "whisper-1";
+/**
+ * Whisper keeps the "um"s but quietly corrects grammar ("we launch" comes out "we launched"), so
+ * corrections come from this model, which writes the words as said (and leaves out most fillers).
+ * Tested on learner answers with and without mistakes: it kept "we launch" and "it work" where
+ * they were said, and didn't invent mistakes in correct speech. Priming Whisper with mistakes in
+ * its prompt did the opposite: it dropped real "-ed" endings.
+ */
+export const EXACT_MODEL = "gpt-4o-transcribe";
 export async function transcribeVerbatim(audio: Blob): Promise<string> {
   const apiKey = config.openaiKey();
   if (!apiKey) throw new Error("OPENAI_API_KEY is not set");
@@ -34,6 +42,15 @@ export async function transcribeVerbatim(audio: Blob): Promise<string> {
     language: "en",
     prompt: VERBATIM_PROMPT,
   });
+  return out.text.trim();
+}
+
+/** The words as said, mistakes included (see EXACT_MODEL). */
+export async function transcribeExact(audio: Blob): Promise<string> {
+  const apiKey = config.openaiKey();
+  if (!apiKey) throw new Error("OPENAI_API_KEY is not set");
+  const file = await toFile(Buffer.from(await audio.arrayBuffer()), "answer.wav", { type: audio.type || "audio/wav" });
+  const out = await new OpenAI({ apiKey }).audio.transcriptions.create({ file, model: EXACT_MODEL, language: "en", prompt: VERBATIM_PROMPT });
   return out.text.trim();
 }
 

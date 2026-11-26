@@ -28,7 +28,79 @@
   "intro": null,
   "items": [
     {
-      "key": "tense-lax-5-0",
+      "key": "tense-lax-4-0",
+      "ex": {
+        "kind": "listen",
+        "pair": [
+          "full",
+          "fool"
+        ],
+        "ipa": [
+          "/fʊl/",
+          "/ful/"
+        ],
+        "id": "tense-lax-4"
+      },
+      "target": 0,
+      "speech": null,
+      "attempts": {
+        "max": 1,
+        "showModel": true,
+        "autoPlay": null
+      },
+      "label": null
+    },
+    {
+      "key": "tense-lax-3-1",
+      "ex": {
+        "kind": "listen",
+        "pair": [
+          "fill",
+          "feel"
+        ],
+        "ipa": [
+          "/fɪl/",
+          "/fil/"
+        ],
+        "id": "tense-lax-3"
+      },
+      "target": 0,
+      "speech": null,
+      "attempts": {
+        "max": 1,
+        "showModel": true,
+        "autoPlay": null
+      },
+      "label": null
+    },
+    {
+      "key": "th-sounds-16-2",
+      "ex": {
+        "kind": "phrase",
+        "text": "My mother and father are together.",
+        "hint": "ð in mother, father, together",
+        "id": "th-sounds-16"
+      },
+      "role": "focus",
+      "area": "th-sounds",
+      "packNote": "For Hindi & Urdu speakers: Hindi T and D (त, द) are already made with the tongue on the teeth — you're close! For English TH, push the tongue tip a little further out, between the teeth, and let the air flow instead of tapping.",
+      "speech": {
+        "kind": "phrase",
+        "text": "My mother and father are together."
+      },
+      "attempts": {
+        "max": 3,
+        "showModel": true,
+        "autoPlay": null
+      },
+      "label": {
+        "kind": "focus",
+        "text": "Your focus: TH sounds",
+        "note": "For Hindi & Urdu speakers: Hindi T and D (त, द) are already made with the tongue on the teeth — you're close! For English TH, push the tongue tip a little further out, between the teeth, and let the air flow instead of tapping."
+      }
+    },
+    {
+      "key": "tense-lax-5-3",
       "ex": {
         "kind": "listen",
         "pair": [
@@ -51,128 +123,7 @@
       "label": null
     },
     {
-      "key": "tense-lax-0-1",
-      "ex": {
-        "kind": "listen",
-        "pair": [
-          "ship",
-          "sheep"
-        ],
-        "ipa": [
-          "/ʃɪp/",
-          "/ʃip/"
-        ],
-        "id": "tense-lax-0"
-      },
-      "target": 0,
-      "speech": null,
-      "attempts": {
-        "max": 1,
-        "showModel": true,
-        "autoPlay": null
-      },
-      "label": null
-    },
-    {
-      "key": "th-sounds-17-2",
-      "ex": {
-        "kind": "phrase",
-        "text": "Breathe in through your mouth.",
-        "hint": "ð: breathe · θ: through, mouth",
-        "id": "th-sounds-17"
-      },
-      "role": "focus",
-      "area": "th-sounds",
-      "packNote": "For Hindi & Urdu speakers: Hindi T and D (त, द) are already made with the tongue on the teeth — you're close! For English TH, push the tongue tip a little further out, between the teeth, and let the air flow instead of tapping.",
-      "speech": {
-        "kind": "phrase",
-        "text": "Breathe in through your mouth."
-      },
-      "attempts": {
-        "max": 3,
-        "showModel": true,
-        "autoPlay": null
-      },
-      "label": {
-        "kind": "focus",
-        "text": "Your focus: TH sounds",
-        "note": "For Hindi & Urdu speakers: Hindi T and D (त, द) are already made with the tongue on the teeth — you're close! For English TH, push the tongue tip a little further out, between the teeth, and let the air flow instead of tapping."
-      }
-    },
-    {
-      "key": "tense-lax-4-3",
-      "ex": {
-        "kind": "listen",
-        "pair": [
-          "full",
-          "fool"
-        ],
-        "ipa": [
-          "/fʊl/",
-          "/ful/"
-        ],
-        "id": "tense-lax-4"
-      },
-      "target": 1,
-      "speech": null,
-      "attempts": {
-        "max": 1,
-        "showModel": true,
-        "autoPlay": null
-      },
-      "label": null
-    },
-    {
-      "key": "tense-lax-9-4",
-      "ex": {
-        "kind": "word",
-        "word": "live",
-        "contrast": "leave",
-        "ipa": "/lɪv/",
-        "hint": "short i",
-        "id": "tense-lax-9"
-      },
-      "speech": {
-        "kind": "word",
-        "text": "live",
-        "contrast": "leave"
-      },
-      "attempts": {
-        "max": 3,
-        "showModel": true,
-        "autoPlay": null
-      },
-      "label": null
-    },
-    {
-      "key": "wb-intonation-could-you-close-the-window-please-5",
-      "ex": {
-        "id": "wb-intonation-could-you-close-the-window-please",
-        "kind": "intonation",
-        "text": "Could you close the window, please?",
-        "pattern": "rise"
-      },
-      "role": "focus",
-      "area": "intonation",
-      "packNote": "For Hindi & Urdu speakers: Yes/no questions go up at the end (“Are you coming? ↗”). Indian English often keeps them level — let your voice clearly rise.",
-      "speech": {
-        "kind": "intonation",
-        "text": "Could you close the window, please?",
-        "pattern": "rise"
-      },
-      "attempts": {
-        "max": 3,
-        "showModel": true,
-        "autoPlay": null
-      },
-      "label": {
-        "kind": "focus",
-        "text": "Your focus: Melody",
-        "note": "For Hindi & Urdu speakers: Yes/no questions go up at the end (“Are you coming? ↗”). Indian English often keeps them level — let your voice clearly rise."
-      }
-    },
-    {
-      "key": "tense-lax-11-6",
+      "key": "tense-lax-11-4",
       "ex": {
         "kind": "word",
         "word": "feel",
@@ -194,17 +145,62 @@
       "label": null
     },
     {
-      "key": "wb-word-stress-character-7",
+      "key": "wb-intonation-where-did-you-buy-those-shoes-5",
       "ex": {
-        "id": "wb-word-stress-character",
+        "id": "wb-intonation-where-did-you-buy-those-shoes",
+        "kind": "intonation",
+        "text": "Where did you buy those shoes?",
+        "pattern": "fall"
+      },
+      "role": "focus",
+      "area": "intonation",
+      "packNote": "For Hindi & Urdu speakers: Yes/no questions go up at the end (“Are you coming? ↗”). Indian English often keeps them level — let your voice clearly rise.",
+      "speech": {
+        "kind": "intonation",
+        "text": "Where did you buy those shoes?",
+        "pattern": "fall"
+      },
+      "attempts": {
+        "max": 3,
+        "showModel": true,
+        "autoPlay": null
+      },
+      "label": {
+        "kind": "focus",
+        "text": "Your focus: Melody",
+        "note": "For Hindi & Urdu speakers: Yes/no questions go up at the end (“Are you coming? ↗”). Indian English often keeps them level — let your voice clearly rise."
+      }
+    },
+    {
+      "key": "tense-lax-19-6",
+      "ex": {
+        "kind": "phrase",
+        "text": "Could you put the food in the cooler?",
+        "hint": "could, put /ʊ/ · food, cooler /u/",
+        "id": "tense-lax-19"
+      },
+      "speech": {
+        "kind": "phrase",
+        "text": "Could you put the food in the cooler?"
+      },
+      "attempts": {
+        "max": 3,
+        "showModel": true,
+        "autoPlay": null
+      },
+      "label": null
+    },
+    {
+      "key": "wb-word-stress-guitar-7",
+      "ex": {
+        "id": "wb-word-stress-guitar",
         "kind": "stress",
-        "word": "character",
+        "word": "guitar",
         "syllables": [
-          "char",
-          "ac",
-          "ter"
+          "gui",
+          "tar"
         ],
-        "stressed": 0
+        "stressed": 1
       },
       "role": "review",
       "area": "word-stress",
@@ -220,19 +216,17 @@
       }
     },
     {
-      "key": "wb-th-sounds-thread-8",
+      "key": "dx-pulse-th-sounds-1-8",
       "ex": {
-        "id": "wb-th-sounds-thread",
         "kind": "word",
-        "word": "thread",
-        "contrast": "dread"
+        "word": "weather",
+        "id": "dx-pulse-th-sounds-1"
       },
       "role": "check",
       "area": "th-sounds",
       "speech": {
         "kind": "word",
-        "text": "thread",
-        "contrast": "dread"
+        "text": "weather"
       },
       "attempts": {
         "max": 1,

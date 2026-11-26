@@ -1,16 +1,18 @@
-import { Check, Flame, GraduationCap, Mic, Repeat2, Zap } from "lucide-react";
+import { Check, Flame, GraduationCap, Mic, Phone, Repeat2, Zap } from "lucide-react";
 import type { AppState, Track } from "@accent-quest/core/types";
-import { dailyPlan } from "@accent-quest/core/views";
+import { dailyPlan, type DailyPlan } from "@accent-quest/core/views";
 import { liveStreak } from "@/lib/store";
 import { dayKey, lastNDays, parseDay } from "@accent-quest/core/dates";
 import { ButtonLink, Card, cx, ProgressBar } from "./ui";
 
-const QUEST_ICONS = { practice: Mic, xp: Zap, review: Repeat2 } as const;
+const QUEST_ICONS = { practice: Mic, xp: Zap, review: Repeat2, talk: Phone } as const;
 
-/** Today's quests: the daily loop that keeps learners coming back. */
-export function DailyQuests({ state, track = "accent" }: { state: AppState; track?: Track }) {
-  // Same quests and next step as the iPhone app gets from the API (core/views.ts).
-  const { quests, cta } = dailyPlan(state, track, dayKey());
+/**
+ * Today's quests: the daily loop that keeps learners coming back. Pass the server's `plan`
+ * (GET /v1/home: it knows about calls with the tutor); without it they're worked out here.
+ */
+export function DailyQuests({ state, track = "accent", plan }: { state: AppState; track?: Track; plan?: DailyPlan }) {
+  const { quests, cta } = plan ?? dailyPlan(state, track, dayKey());
 
   return (
     <Card className="p-5">
@@ -28,7 +30,7 @@ export function DailyQuests({ state, track = "accent" }: { state: AppState; trac
               <span
                 className={cx(
                   "flex size-10 shrink-0 items-center justify-center rounded-xl",
-                  q.done ? "bg-good text-white" : "bg-canvas text-ink-soft",
+                  q.done ? (q.id === "talk" ? "bg-violet text-white" : "bg-good text-white") : "bg-canvas text-ink-soft",
                 )}
               >
                 {q.done ? <Check className="size-5" strokeWidth={3.5} /> : <Icon className="size-5" strokeWidth={2.4} />}

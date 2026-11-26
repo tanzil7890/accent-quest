@@ -29,7 +29,7 @@ export function LevelDetail({ id }: { id: string }) {
 
         return (
           <div className="mx-auto flex max-w-3xl flex-col gap-6 px-4 py-6">
-            <BackLink href="/learn">All levels</BackLink>
+            <BackLink href={level.track === "confident" ? "/tutor/confident" : "/learn"}>All levels</BackLink>
 
             <section className={cx("btn3d relative overflow-hidden rounded-[2rem] p-6 text-white sm:p-8", style.solid, style.shade)}>
               <div className="absolute -top-10 -right-10 size-48 rounded-full bg-white/10" />

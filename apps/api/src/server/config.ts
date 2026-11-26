@@ -12,6 +12,12 @@ export const config = {
   azureKey: () => read("AZURE_SPEECH_KEY"),
   azureRegion: () => read("AZURE_SPEECH_REGION"),
   anthropicKey: () => read("ANTHROPIC_API_KEY"),
+  /** ElevenLabs: the tutor's voice on calls (OpenAI reads it without this key, and as backup). */
+  elevenlabsKey: () => read("ELEVENLABS_API_KEY"),
+  /** A voice ID from ElevenLabs' Voice Library or Voice Design. Default: Sarah, a stock American voice. */
+  elevenlabsVoice: () => read("ELEVENLABS_TUTOR_VOICE_ID") ?? "EXAVITQu4vr4xnSDxMaL",
+  /** Flash v2.5: ~100 ms to start, half the credits. eleven_v4_turbo is as fast and more expressive. */
+  elevenlabsModel: () => read("ELEVENLABS_TUTOR_MODEL") ?? "eleven_flash_v2_5",
 };
 
 export type { Features } from "@accent-quest/core/contract";

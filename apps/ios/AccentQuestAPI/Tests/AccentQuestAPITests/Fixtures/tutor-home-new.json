@@ -1,0 +1,849 @@
+{
+  "tutor": {
+    "name": "Pip"
+  },
+  "available": false,
+  "minutes": {
+    "limit": 20,
+    "left": 20
+  },
+  "streak": {
+    "days": 8,
+    "best": 8,
+    "practicedToday": false,
+    "message": "Practice today to keep your streak alive.",
+    "week": [
+      {
+        "day": "2026-09-03",
+        "weekday": "T",
+        "active": true,
+        "today": false
+      },
+      {
+        "day": "2026-09-04",
+        "weekday": "F",
+        "active": true,
+        "today": false
+      },
+      {
+        "day": "2026-09-05",
+        "weekday": "S",
+        "active": true,
+        "today": false
+      },
+      {
+        "day": "2026-09-06",
+        "weekday": "S",
+        "active": true,
+        "today": false
+      },
+      {
+        "day": "2026-09-07",
+        "weekday": "M",
+        "active": true,
+        "today": false
+      },
+      {
+        "day": "2026-09-08",
+        "weekday": "T",
+        "active": true,
+        "today": false
+      },
+      {
+        "day": "2026-09-09",
+        "weekday": "W",
+        "active": false,
+        "today": true
+      }
+    ]
+  },
+  "plan": {
+    "topic": {
+      "id": "daily",
+      "title": "Today's call",
+      "blurb": "A chat planned from your last calls.",
+      "kind": "daily",
+      "icon": "sparkles",
+      "ask": null,
+      "confident": false,
+      "category": "everyday"
+    },
+    "course": null,
+    "focus": {
+      "label": "Fluency",
+      "why": "Today's call is a good place to practise fluency.",
+      "tip": "Keep going in longer answers: pause silently instead of saying “um”."
+    },
+    "reason": "Our first call: a relaxed chat so I can hear how you speak.",
+    "fix": null
+  },
+  "level": null,
+  "skills": [
+    {
+      "id": "pronunciation",
+      "name": "Pronunciation",
+      "what": "How clearly each sound comes out, measured sound by sound.",
+      "score": null,
+      "change": null
+    },
+    {
+      "id": "fluency",
+      "name": "Fluency",
+      "what": "Steady pace, natural pauses, few filler words.",
+      "score": null,
+      "change": null
+    },
+    {
+      "id": "grammar",
+      "name": "Grammar",
+      "what": "Correct sentences: mistakes per 100 words.",
+      "score": null,
+      "change": null
+    },
+    {
+      "id": "vocabulary",
+      "name": "Vocabulary",
+      "what": "The range and precision of your words.",
+      "score": null,
+      "change": null
+    },
+    {
+      "id": "confidence",
+      "name": "Confidence",
+      "what": "Point first, confident words, strong endings (Clear & Confident).",
+      "score": null,
+      "change": null
+    }
+  ],
+  "goal": null,
+  "courses": [
+    {
+      "id": "present",
+      "title": "Present with confidence",
+      "blurb": "Pitches, updates and tough questions.",
+      "icon": "present",
+      "done": 0,
+      "total": 5,
+      "active": false,
+      "next": "Talking to the whole team",
+      "steps": [
+        {
+          "title": "Talking to the whole team",
+          "aim": "One message, said with energy.",
+          "topic": "all-hands",
+          "done": false
+        },
+        {
+          "title": "The numbers update",
+          "aim": "Say the number, then what it means.",
+          "topic": "board-update",
+          "done": false
+        },
+        {
+          "title": "Questions after a talk",
+          "aim": "Answer first, then explain.",
+          "topic": "presentation-qa",
+          "done": false
+        },
+        {
+          "title": "The pitch",
+          "aim": "What, why now, why you — clearly.",
+          "topic": "investor-pitch",
+          "done": false
+        },
+        {
+          "title": "The tough question",
+          "aim": "Stay calm and answer directly.",
+          "topic": "investor-tough",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "meetings",
+      "title": "Speak up in meetings",
+      "blurb": "Updates, opinions and hard news — said clearly.",
+      "icon": "people",
+      "done": 0,
+      "total": 5,
+      "active": false,
+      "next": "A tight update",
+      "steps": [
+        {
+          "title": "A tight update",
+          "aim": "Yesterday, today, blockers — under a minute.",
+          "topic": "standup",
+          "done": false
+        },
+        {
+          "title": "Your week, clearly",
+          "aim": "Lead with what matters most.",
+          "topic": "team-meeting",
+          "done": false
+        },
+        {
+          "title": "A client update",
+          "aim": "Explain progress and risks simply.",
+          "topic": "client-call",
+          "done": false
+        },
+        {
+          "title": "Saying no",
+          "aim": "Say no without over-apologizing.",
+          "topic": "say-no-client",
+          "done": false
+        },
+        {
+          "title": "Delivering bad news",
+          "aim": "Be direct, calm and kind.",
+          "topic": "bad-news-team",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "small-talk",
+      "title": "Small talk pro",
+      "blurb": "Start conversations and keep them going.",
+      "icon": "coffee",
+      "done": 0,
+      "total": 4,
+      "active": false,
+      "next": "Breaking the ice",
+      "steps": [
+        {
+          "title": "Breaking the ice",
+          "aim": "Ask good questions and share a little.",
+          "topic": "small-talk",
+          "done": false
+        },
+        {
+          "title": "Getting to know someone",
+          "aim": "Keep the conversation flowing.",
+          "topic": "coffee-chat",
+          "done": false
+        },
+        {
+          "title": "What do you do?",
+          "aim": "Explain your work in plain words.",
+          "topic": "explain-your-job",
+          "done": false
+        },
+        {
+          "title": "Making a connection",
+          "aim": "Introduce yourself with confidence.",
+          "topic": "networking",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "interview-ready",
+      "title": "Ace your interview",
+      "blurb": "From “tell me about yourself” to a full mock interview.",
+      "icon": "briefcase",
+      "done": 0,
+      "total": 5,
+      "active": false,
+      "next": "Your 60-second story",
+      "steps": [
+        {
+          "title": "Your 60-second story",
+          "aim": "Say who you are and what you do in under a minute.",
+          "topic": "explain-your-job",
+          "done": false
+        },
+        {
+          "title": "Questions about your experience",
+          "aim": "Answer with a clear example, then stop.",
+          "topic": "job-interview",
+          "done": false
+        },
+        {
+          "title": "A time you solved a problem",
+          "aim": "Tell it in order: situation, action, result.",
+          "topic": "tell-a-story",
+          "done": false
+        },
+        {
+          "title": "Sell yourself in a conversation",
+          "aim": "Talk about your strengths without hedging.",
+          "topic": "networking",
+          "done": false
+        },
+        {
+          "title": "Full mock interview",
+          "aim": "Put it all together in a realistic interview.",
+          "topic": "interview",
+          "done": false
+        }
+      ]
+    },
+    {
+      "id": "everyday",
+      "title": "Everyday English",
+      "blurb": "Restaurants, appointments, travel and fixing problems.",
+      "icon": "plane",
+      "done": 0,
+      "total": 5,
+      "active": false,
+      "next": "Ordering food",
+      "steps": [
+        {
+          "title": "Ordering food",
+          "aim": "Order and ask questions politely.",
+          "topic": "restaurant",
+          "done": false
+        },
+        {
+          "title": "Booking by phone",
+          "aim": "Dates, times and names, said clearly.",
+          "topic": "phone-appointment",
+          "done": false
+        },
+        {
+          "title": "Checking in",
+          "aim": "Sort out a problem calmly.",
+          "topic": "hotel-checkin",
+          "done": false
+        },
+        {
+          "title": "At the doctor",
+          "aim": "Describe how you feel.",
+          "topic": "doctor-visit",
+          "done": false
+        },
+        {
+          "title": "Fixing a problem",
+          "aim": "Explain what went wrong and what you need.",
+          "topic": "customer-complaint",
+          "done": false
+        }
+      ]
+    }
+  ],
+  "quick": [
+    {
+      "id": "daily",
+      "title": "Today's call",
+      "blurb": "A chat planned from your last calls.",
+      "kind": "daily",
+      "icon": "sparkles",
+      "ask": null,
+      "confident": false,
+      "category": "everyday"
+    },
+    {
+      "id": "free",
+      "title": "Free talk",
+      "blurb": "Talk about anything you like.",
+      "kind": "free",
+      "icon": "chat",
+      "ask": null,
+      "confident": false,
+      "category": "everyday"
+    },
+    {
+      "id": "interview",
+      "title": "Mock interview",
+      "blurb": "A realistic interview for your job.",
+      "kind": "interview",
+      "icon": "briefcase",
+      "ask": {
+        "label": "Which job is the interview for?",
+        "placeholder": "e.g. Product manager at a fintech startup — or paste the job description"
+      },
+      "confident": false,
+      "category": "interviews"
+    }
+  ],
+  "topics": [
+    {
+      "id": "investor-pitch",
+      "title": "Investor pitch",
+      "blurb": "Pitch your company to an investor.",
+      "kind": "situation",
+      "icon": "chart",
+      "ask": null,
+      "confident": true,
+      "category": "leadership"
+    },
+    {
+      "id": "investor-tough",
+      "title": "The investor's tough question",
+      "blurb": "Answer an investor's toughest question.",
+      "kind": "situation",
+      "icon": "shield",
+      "ask": null,
+      "confident": true,
+      "category": "leadership"
+    },
+    {
+      "id": "board-update",
+      "title": "Board update",
+      "blurb": "Give the board your numbers.",
+      "kind": "situation",
+      "icon": "chart",
+      "ask": null,
+      "confident": true,
+      "category": "leadership"
+    },
+    {
+      "id": "say-no-client",
+      "title": "Saying no to a client",
+      "blurb": "Say no to a client — politely.",
+      "kind": "situation",
+      "icon": "shield",
+      "ask": null,
+      "confident": true,
+      "category": "leadership"
+    },
+    {
+      "id": "bad-news-team",
+      "title": "Bad news to your team",
+      "blurb": "Answer your team after bad news.",
+      "kind": "situation",
+      "icon": "people",
+      "ask": null,
+      "confident": true,
+      "category": "leadership"
+    },
+    {
+      "id": "price-negotiation",
+      "title": "Defending your price",
+      "blurb": "Hold your price in a negotiation.",
+      "kind": "situation",
+      "icon": "handshake",
+      "ask": null,
+      "confident": true,
+      "category": "leadership"
+    },
+    {
+      "id": "all-hands",
+      "title": "Company all-hands",
+      "blurb": "Take questions from the whole company.",
+      "kind": "situation",
+      "icon": "mic",
+      "ask": null,
+      "confident": true,
+      "category": "leadership"
+    },
+    {
+      "id": "give-feedback",
+      "title": "Give feedback",
+      "blurb": "Tell a colleague something they need to hear.",
+      "kind": "situation",
+      "icon": "people",
+      "ask": null,
+      "confident": true,
+      "category": "leadership"
+    },
+    {
+      "id": "customer-complaint",
+      "title": "Handle a complaint",
+      "blurb": "An unhappy customer — stay calm and fix it.",
+      "kind": "situation",
+      "icon": "shield",
+      "ask": null,
+      "confident": false,
+      "category": "work"
+    },
+    {
+      "id": "ask-for-raise",
+      "title": "Asking for a raise",
+      "blurb": "Ask your manager for a raise.",
+      "kind": "situation",
+      "icon": "star",
+      "ask": null,
+      "confident": true,
+      "category": "leadership"
+    },
+    {
+      "id": "client-call",
+      "title": "Client call",
+      "blurb": "Update a busy client on your project.",
+      "kind": "situation",
+      "icon": "briefcase",
+      "ask": null,
+      "confident": false,
+      "category": "work"
+    },
+    {
+      "id": "team-meeting",
+      "title": "Team meeting",
+      "blurb": "Share your week in the team meeting.",
+      "kind": "situation",
+      "icon": "people",
+      "ask": null,
+      "confident": false,
+      "category": "work"
+    },
+    {
+      "id": "job-interview",
+      "title": "Job interview",
+      "blurb": "Answer common interview questions.",
+      "kind": "situation",
+      "icon": "briefcase",
+      "ask": null,
+      "confident": false,
+      "category": "interviews"
+    },
+    {
+      "id": "presentation-qa",
+      "title": "Questions after a talk",
+      "blurb": "Handle questions after your talk.",
+      "kind": "situation",
+      "icon": "present",
+      "ask": null,
+      "confident": false,
+      "category": "work"
+    },
+    {
+      "id": "small-talk",
+      "title": "Small talk",
+      "blurb": "Chat with someone new at an event.",
+      "kind": "situation",
+      "icon": "coffee",
+      "ask": null,
+      "confident": false,
+      "category": "work"
+    },
+    {
+      "id": "explain-your-job",
+      "title": "Explain what you do",
+      "blurb": "Describe your work so anyone gets it.",
+      "kind": "situation",
+      "icon": "briefcase",
+      "ask": null,
+      "confident": false,
+      "category": "work"
+    },
+    {
+      "id": "share-opinion",
+      "title": "Share your opinion",
+      "blurb": "Take a side and defend it.",
+      "kind": "situation",
+      "icon": "bolt",
+      "ask": null,
+      "confident": false,
+      "category": "work"
+    },
+    {
+      "id": "standup",
+      "title": "Daily standup",
+      "blurb": "Yesterday, today, blockers — in under a minute.",
+      "kind": "situation",
+      "icon": "people",
+      "ask": null,
+      "confident": false,
+      "category": "work"
+    },
+    {
+      "id": "networking",
+      "title": "Networking",
+      "blurb": "Introduce yourself and make a connection.",
+      "kind": "situation",
+      "icon": "handshake",
+      "ask": null,
+      "confident": false,
+      "category": "interviews"
+    },
+    {
+      "id": "office-hours",
+      "title": "Professor's office hours",
+      "blurb": "Ask your professor for help.",
+      "kind": "situation",
+      "icon": "book",
+      "ask": null,
+      "confident": false,
+      "category": "everyday"
+    },
+    {
+      "id": "coffee-chat",
+      "title": "Coffee with a neighbor",
+      "blurb": "Chat with a neighbor over coffee.",
+      "kind": "situation",
+      "icon": "coffee",
+      "ask": null,
+      "confident": false,
+      "category": "everyday"
+    },
+    {
+      "id": "hotel-checkin",
+      "title": "Hotel check-in",
+      "blurb": "Check in and sort out a problem.",
+      "kind": "situation",
+      "icon": "plane",
+      "ask": null,
+      "confident": false,
+      "category": "everyday"
+    },
+    {
+      "id": "doctor-visit",
+      "title": "Doctor's visit",
+      "blurb": "Explain how you feel to a doctor.",
+      "kind": "situation",
+      "icon": "heart",
+      "ask": null,
+      "confident": false,
+      "category": "everyday"
+    },
+    {
+      "id": "tell-a-story",
+      "title": "Tell a story",
+      "blurb": "Share something that happened to you.",
+      "kind": "situation",
+      "icon": "book",
+      "ask": null,
+      "confident": false,
+      "category": "everyday"
+    },
+    {
+      "id": "restaurant",
+      "title": "At a restaurant",
+      "blurb": "Order, ask questions, sort out the bill.",
+      "kind": "situation",
+      "icon": "heart",
+      "ask": null,
+      "confident": false,
+      "category": "everyday"
+    },
+    {
+      "id": "phone-appointment",
+      "title": "Book by phone",
+      "blurb": "Make an appointment on the phone.",
+      "kind": "situation",
+      "icon": "chat",
+      "ask": null,
+      "confident": false,
+      "category": "everyday"
+    }
+  ],
+  "categories": [
+    {
+      "id": "work",
+      "title": "Work"
+    },
+    {
+      "id": "interviews",
+      "title": "Interviews"
+    },
+    {
+      "id": "leadership",
+      "title": "Leadership"
+    },
+    {
+      "id": "everyday",
+      "title": "Everyday"
+    }
+  ],
+  "recent": [],
+  "review": {
+    "mistakes": [],
+    "sounds": []
+  },
+  "settings": {
+    "corrections": "gentle",
+    "pace": "normal",
+    "liveFeedback": true,
+    "accent": false
+  },
+  "accent": {
+    "on": false,
+    "sounds": [
+      {
+        "id": "th-sounds",
+        "name": "TH sounds",
+        "example": "think · this",
+        "tip": "Let your tongue tip peek out between your teeth and blow air past it.",
+        "course": 65,
+        "reason": "measured"
+      },
+      {
+        "id": "tense-lax",
+        "name": "Long vs. short vowels",
+        "example": "sheep · ship · pool · pull",
+        "tip": "Long EE and OO are tight and held a little longer; short I and OO are relaxed and quick.",
+        "course": 76,
+        "reason": "measured"
+      }
+    ]
+  },
+  "phrases": {
+    "due": 0,
+    "total": 0
+  },
+  "notes": 0,
+  "confident": {
+    "graduated": 0,
+    "total": 10,
+    "path": [
+      {
+        "id": "cc-clarity",
+        "number": 1,
+        "title": "Say it clearly",
+        "description": "Lead with the point, cut the clutter, drop the softeners and the ums.",
+        "color": "sky",
+        "graduated": 0,
+        "total": 4,
+        "stillWorking": [],
+        "levels": [
+          {
+            "id": "cc-point",
+            "step": 1,
+            "title": "Point First",
+            "skill": "Leading with the answer",
+            "status": "active",
+            "examUnlocked": false,
+            "testOut": false,
+            "practiceCount": 1,
+            "progress": 0,
+            "focus": false,
+            "badge": "Continue"
+          },
+          {
+            "id": "cc-concise",
+            "step": 2,
+            "title": "Cut the Clutter",
+            "skill": "Being concise",
+            "status": "locked",
+            "examUnlocked": false,
+            "testOut": false,
+            "practiceCount": 0,
+            "progress": 0,
+            "focus": false,
+            "badge": null
+          },
+          {
+            "id": "cc-hedges",
+            "step": 3,
+            "title": "Confident Words",
+            "skill": "Confident wording",
+            "status": "locked",
+            "examUnlocked": false,
+            "testOut": false,
+            "practiceCount": 0,
+            "progress": 0,
+            "focus": false,
+            "badge": null
+          },
+          {
+            "id": "cc-fillers",
+            "step": 4,
+            "title": "Lose the Ums",
+            "skill": "Fewer filler words",
+            "status": "locked",
+            "examUnlocked": false,
+            "testOut": false,
+            "practiceCount": 0,
+            "progress": 0,
+            "focus": false,
+            "badge": null
+          }
+        ]
+      },
+      {
+        "id": "cc-voice",
+        "number": 2,
+        "title": "Sound like you mean it",
+        "description": "Steady pace, strong endings and a voice people want to follow.",
+        "color": "violet",
+        "graduated": 0,
+        "total": 3,
+        "stillWorking": [],
+        "levels": [
+          {
+            "id": "cc-pace",
+            "step": 5,
+            "title": "Pace & Pause",
+            "skill": "Pace and pauses",
+            "status": "locked",
+            "examUnlocked": false,
+            "testOut": false,
+            "practiceCount": 0,
+            "progress": 0,
+            "focus": false,
+            "badge": null
+          },
+          {
+            "id": "cc-endings",
+            "step": 6,
+            "title": "Strong Endings",
+            "skill": "Strong endings",
+            "status": "locked",
+            "examUnlocked": false,
+            "testOut": false,
+            "practiceCount": 0,
+            "progress": 0,
+            "focus": false,
+            "badge": null
+          },
+          {
+            "id": "cc-variety",
+            "step": 7,
+            "title": "Vocal Variety",
+            "skill": "Vocal variety",
+            "status": "locked",
+            "examUnlocked": false,
+            "testOut": false,
+            "practiceCount": 0,
+            "progress": 0,
+            "focus": false,
+            "badge": null
+          }
+        ]
+      },
+      {
+        "id": "cc-moments",
+        "number": 3,
+        "title": "Leadership moments",
+        "description": "Pitches, tough questions, updates and hard news.",
+        "color": "amber",
+        "graduated": 0,
+        "total": 3,
+        "stillWorking": [],
+        "levels": [
+          {
+            "id": "cc-pitch",
+            "step": 8,
+            "title": "Pitch It",
+            "skill": "Short pitches",
+            "status": "locked",
+            "examUnlocked": false,
+            "testOut": false,
+            "practiceCount": 0,
+            "progress": 0,
+            "focus": false,
+            "badge": null
+          },
+          {
+            "id": "cc-tough",
+            "step": 9,
+            "title": "Tough Questions",
+            "skill": "Hard questions",
+            "status": "locked",
+            "examUnlocked": false,
+            "testOut": false,
+            "practiceCount": 0,
+            "progress": 0,
+            "focus": false,
+            "badge": null
+          },
+          {
+            "id": "cc-lead",
+            "step": 10,
+            "title": "Lead the Room",
+            "skill": "Leading conversations",
+            "status": "locked",
+            "examUnlocked": false,
+            "testOut": false,
+            "practiceCount": 0,
+            "progress": 0,
+            "focus": false,
+            "badge": null
+          }
+        ]
+      }
+    ]
+  }
+}

@@ -15,6 +15,7 @@
     "schemas": "tsx scripts/build-schemas.ts",
     "swift:export": "tsx scripts/export-swift.ts",
     "audio:generate": "tsx scripts/generate-audio.ts",
+    "voice:try": "tsx scripts/voice-try.ts",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "tsx scripts/db-migrate.ts",
     "wordbank:build": "tsx scripts/build-word-bank.ts",

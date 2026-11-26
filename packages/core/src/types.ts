@@ -170,7 +170,7 @@ export interface Level {
  * "checkup" measures progress (quick, full or weekly); "booster" is a short extra session for
  * one focus area that has stopped improving.
  */
-export type SessionMode = "practice" | "exam" | "review" | "checkup" | "booster" | "story" | "roleplay";
+export type SessionMode = "practice" | "exam" | "review" | "checkup" | "booster" | "story" | "roleplay" | "call";
 
 /** "speaking" is the Clear & Confident track's speaking check. */
 export type CheckupKind = "quick" | "full" | "weekly" | "speaking";

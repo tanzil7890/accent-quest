@@ -1,244 +1,178 @@
 "use client";
 
-import {
-  Award,
-  Crown,
-  Flame,
-  GraduationCap,
-  Medal,
-  Megaphone,
-  MessageCircle,
-  Mic,
-  Music,
-  Rocket,
-  Sparkles,
-  Target,
-  Zap,
-} from "lucide-react";
-import type { AppState, Track } from "@accent-quest/core/types";
+import { useState } from "react";
+import Link from "next/link";
+import { FileText, Flag, Map as MapIcon, Phone } from "lucide-react";
+import type { AppState } from "@accent-quest/core/types";
+import type { ProgressView } from "@accent-quest/core/views";
 import { AppPage } from "@/components/AppShell";
-import { ScoreChart } from "@/components/ScoreChart";
-import { SkillBars, skillStats } from "@/components/SkillBars";
-import { ButtonLink, Card, cx, ProgressBar } from "@/components/ui";
-import { levelsOf } from "@accent-quest/core/curriculum";
-import { currentLevel, enabledTracks, graduatedLevels } from "@accent-quest/core/mastery";
-import { TRACK_NAME } from "@accent-quest/core/confident";
-import { liveStreak } from "@/lib/store";
-import { dayKey } from "@accent-quest/core/dates";
-import { badges, heatmap, improvement } from "@accent-quest/core/views";
+import { LevelCard, Page, PageHeader, RowLink, Section, SuggestionCard, tone } from "@/components/kit";
+import { LineChart } from "@/components/LineChart";
+import { Card, cx, ProgressBar, Skeleton } from "@/components/ui";
+import { useScreen } from "@/lib/screens";
+import { callHref } from "@/components/tutor/parts";
+
+/*
+ * Progress: am I improving? (GET /v1/progress, the same screen as the iPhone app's Progress tab.)
+ * The speaking level and skills from calls with Pip, every sound and speaking area measured from
+ * all practice (lessons, check-ups, boosters and calls), each course's levels and lesson scores,
+ * then the weekly report, the plan and every call. Totals and badges are in Profile.
+ */
 
 export default function ProgressPage() {
+  return <AppPage>{(state) => <Progress state={state} />}</AppPage>;
+}
+
+const dayLabel = (day: string) => new Date(`${day}T12:00:00`).toLocaleDateString(undefined, { month: "short", day: "numeric" });
+
+function Progress({ state }: { state: AppState }) {
+  const { data: p, error } = useScreen<ProgressView>("/progress");
+  const hasAccent = (state.profile?.tracks ?? ["accent"]).includes("accent");
+  if (!p) return error ? <Page><p className="rounded-2xl bg-bad-soft p-3 text-sm font-bold text-bad">{error}</p></Page> : <Skeleton />;
+  const speaking = p.speaking;
+
   return (
-    <AppPage>
-      {(state) => {
-        // Every course the learner takes, counted separately and together.
-        const tracks = enabledTracks(state);
-        const levels = tracks.flatMap(levelsOf);
-        const all = Object.values(state.levels)
-          .flatMap((lp) => lp.sessions)
-          .concat(state.reviews)
-          .sort((a, b) => a.at.localeCompare(b.at));
-        const practice = all.filter((s) => s.mode !== "exam").slice(-30);
-        const graduated = tracks.reduce((a, t) => a + graduatedLevels(state, t).length, 0);
-
-        return (
-          <div className="mx-auto flex max-w-4xl flex-col gap-6 px-4 py-8">
-            <h1 className="text-3xl font-black">Your progress</h1>
-
-            <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-              <Stat icon={<Flame className="size-5" />} color="text-flame" label="Day streak" value={liveStreak(state)} />
-              <Stat icon={<Zap className="size-5" />} color="text-gold-dark" label="Total XP" value={state.xp} />
-              <Stat icon={<Crown className="size-5" />} color="text-gold-dark" label="Levels graduated" value={`${graduated}/${levels.length}`} />
-              <Stat icon={<Mic className="size-5" />} color="text-brand" label="Sessions" value={all.length} />
-            </div>
-
-            {tracks.length > 1 && (
-              <div className="grid gap-3 sm:grid-cols-2">
-                {tracks.map((t) => (
-                  <CourseCard key={t} state={state} track={t} />
-                ))}
-              </div>
-            )}
-
-            {tracks.map((t) => (
-              <Improvement key={t} state={state} track={t} named={tracks.length > 1} />
+    <Page wide>
+      <PageHeader title="Progress" sub="Am I improving? Everything you practise, in one place." />
+      <div className="grid gap-6 lg:grid-cols-2 lg:items-start">
+        <div className="flex flex-col gap-6">
+          {speaking &&
+            (speaking.level ? (
+              <Section title="Speaking level" sub={`From your calls with ${speaking.tutor}.`}>
+                <LevelCard level={speaking.level} skills={speaking.skills} />
+                {speaking.history.length > 1 && (
+                  <Card className="p-5">
+                    <p className="font-black">Your level over time</p>
+                    <p className="mb-3 text-xs font-semibold text-muted">After each of your last {speaking.history.length} calls.</p>
+                    <LineChart
+                      values={speaking.history.map((h) => h.overall)}
+                      labels={[dayLabel(speaking.history[0].day), dayLabel(speaking.history.at(-1)!.day)]}
+                      color="var(--color-violet)"
+                      label="Speaking level after each call"
+                    />
+                  </Card>
+                )}
+              </Section>
+            ) : (
+              <SuggestionCard
+                title="Get your speaking level"
+                text={`A 5-minute call with ${speaking.tutor} gives you a level and scores five skills: pronunciation, fluency, grammar, vocabulary and confidence.`}
+                icon={Phone}
+                tint="violet"
+                href={callHref("daily", `Chat with ${speaking.tutor}`)}
+              />
             ))}
+          <Sounds sounds={p.sounds} hasPlan={hasAccent} />
+        </div>
 
-            <div className="grid gap-6 lg:grid-cols-[1.4fr_1fr]">
-              <Card className="p-5">
-                <h2 className="mb-3 text-lg font-black">Recent scores</h2>
-                <ScoreChart sessions={practice} />
-              </Card>
-              <Card className="p-5">
-                <h2 className="mb-3 text-lg font-black">Activity</h2>
-                <Heatmap state={state} />
-              </Card>
+        <div className="flex flex-col gap-6">
+          <Section title="Your courses">
+            {p.courses.map((c) => (
+              <CourseSummary key={c.track} course={c} />
+            ))}
+          </Section>
+          <Section title="More">
+            <div className="divide-y-2 divide-line overflow-hidden rounded-3xl border-2 border-line bg-white">
+              <RowLink href="/report" icon={FileText} tint="brand" title="Weekly report" detail="Your wins, this week vs. last, and what's next" />
+              {hasAccent && <RowLink href="/plan" icon={MapIcon} tint="violet" title="My plan" detail="Focus sounds, every sound area, and why your course is in this order" />}
+              {speaking && <RowLink href="/tutor/calls" icon={Phone} tint="good" title={`Calls with ${speaking.tutor}`} detail="Every call and its report" />}
             </div>
-
-            <Card className="p-5">
-              <h2 className="mb-1 text-lg font-black">Skills</h2>
-              <p className="mb-4 text-sm font-semibold text-muted">Average of your last 10 attempts per skill, with trend.</p>
-              <div className="flex flex-col gap-6">
-                {tracks.map((t) => (
-                  <div key={t}>
-                    {tracks.length > 1 && <h3 className="mb-3 text-sm font-black uppercase tracking-wide text-muted">{TRACK_NAME[t]}</h3>}
-                    <SkillBars stats={skillStats(state, levelsOf(t))} />
-                  </div>
-                ))}
-              </div>
-            </Card>
-
-            <Card className="p-5">
-              <h2 className="mb-4 text-lg font-black">Badges</h2>
-              <Badges state={state} tracks={tracks} />
-            </Card>
-          </div>
-        );
-      }}
-    </AppPage>
+          </Section>
+        </div>
+      </div>
+    </Page>
   );
 }
 
-/** One course: levels graduated, and the level to work on next. */
-function CourseCard({ state, track }: { state: AppState; track: Track }) {
-  const total = levelsOf(track).length;
-  const done = graduatedLevels(state, track).length;
-  const next = currentLevel(state, track);
+/** Every sound and speaking area measured so far: focus first, then weakest first. */
+function Sounds({ sounds, hasPlan }: { sounds: ProgressView["sounds"]; hasPlan: boolean }) {
+  const [all, setAll] = useState(false);
+  const measured = sounds.filter((s) => s.score !== null);
+  const waiting = sounds.length - measured.length;
+  const shown = all ? measured : measured.slice(0, 6);
   return (
-    <Card className="p-5">
-      <p className="text-sm font-black uppercase tracking-wide text-muted">{TRACK_NAME[track]}</p>
-      <div className="mt-2 flex items-center gap-3">
-        <ProgressBar value={done / total} className="h-3 flex-1" barClassName="bg-gold" />
-        <span className="text-sm font-black">
-          {done}/{total}
-        </span>
+    <Section title="Your sounds and speaking" sub="From everything you do: lessons, check-ups, boosters and calls.">
+      <Card className="flex flex-col gap-4 p-5">
+        {!measured.length && <p className="text-sm font-semibold text-muted">Your sounds show up after a check-up, a few lessons or a couple of calls.</p>}
+        {shown.map((s) => (
+          <div key={s.id} className="flex flex-col gap-1.5">
+            <div className="flex items-center gap-2">
+              <span className="font-black">{s.name}</span>
+              {s.focus && <span className="rounded-full bg-violet-soft px-2 py-0.5 text-[10px] font-black tracking-wide text-violet">FOCUS</span>}
+              {s.track === "confident" && <span className="rounded-full bg-flame-soft px-2 py-0.5 text-[10px] font-black tracking-wide text-flame-dark">C&amp;C</span>}
+              <span className="flex-1" />
+              <span className="text-xs font-bold text-muted">{s.status.label}</span>
+              <span className={cx("w-8 text-right font-black tabular-nums", tone(s.score).text)}>{s.score}</span>
+            </div>
+            <ProgressBar value={(s.score ?? 0) / 100} className="h-2" barClassName={tone(s.score).bar} />
+            <p className="text-xs font-semibold text-muted">like {s.example}</p>
+          </div>
+        ))}
+        <div className="flex flex-wrap items-center gap-3 text-sm font-black">
+          {measured.length > 6 && (
+            <button type="button" onClick={() => setAll(!all)} className="text-brand">
+              {all ? "Show fewer" : `Show all ${measured.length}`}
+            </button>
+          )}
+          <span className="flex-1" />
+          {hasPlan && (
+            <Link href="/plan" className="text-violet">
+              Why these? See my plan
+            </Link>
+          )}
+        </div>
+        {waiting > 0 && <p className="text-xs font-semibold text-muted">{waiting} more not measured yet.</p>}
+      </Card>
+    </Section>
+  );
+}
+
+/** One course: levels graduated, what's next, first lessons vs. the latest, and recent scores. */
+function CourseSummary({ course }: { course: ProgressView["courses"][number] }) {
+  const accent = course.track === "accent";
+  const color = accent ? "var(--color-brand)" : "var(--color-flame)";
+  const share = course.total ? course.graduated / course.total : 0;
+  return (
+    <Card className="flex flex-col gap-4 p-5">
+      <div className="flex items-center gap-4">
+        <div
+          className="relative flex size-20 shrink-0 items-center justify-center rounded-full"
+          style={{ background: `conic-gradient(${share >= 1 ? "var(--color-gold)" : color} ${share * 360}deg, var(--color-line) 0)` }}
+        >
+          <div className="flex size-[66px] flex-col items-center justify-center rounded-full bg-white">
+            <span className="text-2xl font-black leading-none">{course.graduated}</span>
+            <span className="text-[10px] font-black text-muted">of {course.total}</span>
+          </div>
+        </div>
+        <div className="min-w-0 flex-1">
+          <p className="text-lg font-black">{course.name}</p>
+          <p className="text-xs font-bold text-muted">levels graduated</p>
+          {course.next && (
+            <Link href={`/level/${course.next.id}`} className={cx("mt-1 flex items-center gap-1 text-sm font-bold hover:underline", accent ? "text-brand" : "text-flame-dark")}>
+              <Flag className="size-3.5" /> Next: {course.next.title}
+            </Link>
+          )}
+        </div>
       </div>
-      {next && (
-        <ButtonLink href={`/learn?track=${track}`} variant="ghost" size="sm" className="mt-3 -ml-2">
-          Next: {next.title}
-        </ButtonLink>
+      {course.improvement && (
+        <div className="flex items-center justify-between gap-3 rounded-2xl bg-canvas px-4 py-3">
+          <p className="text-sm font-semibold">
+            First 5 lessons {course.improvement.first}% → last 5 {course.improvement.last}%
+          </p>
+          <span className={cx("text-lg font-black", course.improvement.change >= 0 ? "text-good-dark" : "text-bad")}>
+            {course.improvement.change >= 0 ? "+" : ""}
+            {course.improvement.change}
+          </span>
+        </div>
+      )}
+      {course.recent.length > 1 ? (
+        <div>
+          <LineChart values={course.recent} color={color} height={120} label={`${course.name}: your last ${course.recent.length} lesson scores`} />
+          <p className="text-xs font-semibold text-muted">Your last {course.recent.length} lesson scores.</p>
+        </div>
+      ) : (
+        course.graduated === 0 && !course.recent.length && <p className="text-xs font-semibold text-muted">Your lesson scores appear here after your first lesson.</p>
       )}
     </Card>
-  );
-}
-
-/** First 5 sessions vs. last 5 in one course (each course on its own scale). */
-function Improvement({ state, track, named }: { state: AppState; track: Track; named: boolean }) {
-  const change = improvement(state, track);
-  if (!change) return null;
-  const { first: start, last: now } = change;
-  return (
-    <Card className="flex flex-wrap items-center justify-between gap-4 p-5">
-      <div>
-        <p className="text-sm font-black uppercase tracking-wide text-muted">
-          {named ? `${TRACK_NAME[track]}: improvement` : "Overall improvement"}
-        </p>
-        <p className="mt-1 text-lg font-black">
-          First 5 sessions: {start}% → last 5: {now}%
-        </p>
-      </div>
-      <span className={cx("rounded-2xl px-4 py-2 text-2xl font-black", now - start >= 0 ? "bg-good-soft text-good-dark" : "bg-bad-soft text-bad-dark")}>
-        {now - start >= 0 ? "+" : ""}
-        {now - start}
-      </span>
-    </Card>
-  );
-}
-
-function Stat({ icon, color, label, value }: { icon: React.ReactNode; color: string; label: string; value: string | number }) {
-  return (
-    <Card className="p-4">
-      <div className={cx("flex items-center gap-2", color)}>
-        {icon}
-        <span className="text-2xl font-black text-ink">{value}</span>
-      </div>
-      <p className="mt-1 text-xs font-black uppercase tracking-wide text-muted">{label}</p>
-    </Card>
-  );
-}
-
-function Heatmap({ state }: { state: AppState }) {
-  const today = dayKey();
-  const { days, activeDays } = heatmap(state, today);
-
-  return (
-    <div>
-      <div className="grid w-fit grid-flow-col grid-rows-7 gap-1">
-        {days.map(({ day: d, xp, future, level }) => {
-          return (
-            <span
-              key={d}
-              title={future ? undefined : `${d}: ${xp} XP`}
-              className={cx(
-                "size-4 rounded-[4px] sm:size-[18px]",
-                future && "opacity-0",
-                level === 0 && "bg-line/70",
-                level === 1 && "bg-good/35",
-                level === 2 && "bg-good/65",
-                level === 3 && "bg-good",
-                d === today && "ring-2 ring-ink/30",
-              )}
-            />
-          );
-        })}
-      </div>
-      <div className="mt-3 flex items-center justify-between text-xs font-bold text-muted">
-        <span>{activeDays} active days</span>
-        <span className="flex items-center gap-1">
-          Less
-          <span className="size-3 rounded-[3px] bg-line/70" />
-          <span className="size-3 rounded-[3px] bg-good/35" />
-          <span className="size-3 rounded-[3px] bg-good/65" />
-          <span className="size-3 rounded-[3px] bg-good" />
-          Goal
-        </span>
-      </div>
-    </div>
-  );
-}
-
-const BADGE_ICONS: Record<string, typeof Mic> = {
-  "first-words": Rocket,
-  "on-fire": Flame,
-  "week-warrior": Medal,
-  unstoppable: Award,
-  sharpshooter: Target,
-  graduate: GraduationCap,
-  "xp-1000": Zap,
-  "phase-sounds": Mic,
-  "phase-signature": Sparkles,
-  "phase-rhythm": Music,
-  "phase-conversation": MessageCircle,
-  "phase-cc-clarity": Target,
-  "phase-cc-voice": Megaphone,
-  "phase-cc-moments": Crown,
-};
-
-function Badges({ state, tracks }: { state: AppState; tracks: Track[] }) {
-  // Same badges as the iPhone app gets (core/views.ts); the website adds the icons.
-  const list = badges(state, tracks).map((b) => ({ ...b, icon: BADGE_ICONS[b.id] ?? Crown }));
-  return (
-    <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-      {list.map((b) => (
-        <li
-          key={b.name}
-          className={cx(
-            "flex flex-col items-center gap-2 rounded-2xl border-2 p-4 text-center",
-            b.got ? "border-gold bg-gold-soft" : "border-line bg-canvas opacity-60",
-          )}
-        >
-          <span
-            className={cx(
-              "flex size-12 items-center justify-center rounded-2xl",
-              b.got ? "bg-gold text-ink" : "bg-line text-muted",
-            )}
-          >
-            <b.icon className="size-6" strokeWidth={2.4} />
-          </span>
-          <span className="text-sm font-black leading-tight">{b.name}</span>
-          <span className="text-xs font-bold text-muted">{b.desc}</span>
-        </li>
-      ))}
-    </ul>
   );
 }

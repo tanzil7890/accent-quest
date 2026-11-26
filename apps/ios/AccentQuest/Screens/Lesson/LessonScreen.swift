@@ -26,6 +26,11 @@ final class LessonRun {
     private(set) var results: [ItemResult] = []
     /// Interview and role-play so far (text only, for the AI's next line).
     var turns: [Turn] = []
+    /// The answer bar under the current item (set by the item).
+    var footer: LessonFooter?
+    /// Good answers in a row (80+), and the best run this lesson.
+    private(set) var combo = 0
+    private(set) var bestCombo = 0
 
     init(request: LessonRequest) { self.request = request }
 
@@ -48,6 +53,9 @@ final class LessonRun {
                 index = 0
                 results = []
                 turns = []
+                footer = nil
+                combo = 0
+                bestCombo = 0
                 if items.isEmpty {
                     phase = .failed("This lesson has no items.")
                 } else if let intro = lesson.intro {
@@ -67,11 +75,14 @@ final class LessonRun {
     func complete(_ result: ItemResult, backend: Backend) async {
         guard let item = current else { return }
         results.append(result)
+        footer = nil
+        combo = result.score >= 80 ? combo + 1 : 0
+        bestCombo = max(bestCombo, combo)
         if item.adaptAfter == true, lesson?.adaptive == true, let more = try? await backend.adapt(results), !more.isEmpty {
             items.insert(contentsOf: more, at: index + 1)
         }
         if index + 1 < items.count {
-            index += 1
+            withAnimation(.spring(response: 0.45, dampingFraction: 0.85)) { index += 1 }
         } else {
             await save(backend)
         }
@@ -100,58 +111,70 @@ struct LessonScreen: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            header
+            if !isSaved { header }
             switch run.phase {
             case .loading:
-                Spacer()
-                ProgressView("Building your lesson…")
-                Spacer()
+                BuddyMessage(mood: .thinking, text: "Building your lesson…", spinner: true)
             case .intro(let intro):
                 CheckupIntroView(intro: intro) { run.phase = .playing }
             case .blocked(let blocked):
                 BlockedView(blocked: blocked) { dismiss() }
             case .failed(let message):
-                Spacer()
                 VStack(spacing: 16) {
+                    Spacer()
+                    Mascot(mood: .sad, size: 100)
                     ErrorBanner(message: message) { Task { await run.load(session.backend) } }
-                    Button("Close") { dismiss() }
+                    BigButton(title: "Close", secondary: true) { dismiss() }
+                    Spacer()
                 }
                 .padding()
-                Spacer()
             case .playing:
                 if let item = run.current {
                     ScrollView {
                         ItemView(item: item, run: run) { result in
                             Task { await run.complete(result, backend: session.backend) }
                         }
-                        .id("\(run.index)-\(item.key)")
-                        .padding()
+                        .padding(.horizontal, 20)
+                        .padding(.top, 8)
+                        .padding(.bottom, 24)
                     }
                     .scrollDismissesKeyboard(.interactively)
+                    .id("\(run.index)-\(item.key)")
+                    .transition(.asymmetric(
+                        insertion: .move(edge: .trailing).combined(with: .opacity),
+                        removal: .move(edge: .leading).combined(with: .opacity)
+                    ))
+                    .safeAreaInset(edge: .bottom, spacing: 0) {
+                        if let footer = run.footer {
+                            FeedbackFooterView(footer: footer)
+                                .transition(.move(edge: .bottom).combined(with: .opacity))
+                        }
+                    }
+                    .animation(.spring(response: 0.35, dampingFraction: 0.85), value: run.footer)
                 }
             case .saving:
-                Spacer()
-                ProgressView("Saving your progress…")
-                Spacer()
+                BuddyMessage(mood: .excited, text: "Saving your progress…", spinner: true)
             case .saved(let saved):
-                ResultView(title: run.lesson?.title ?? "", saved: saved) {
+                ResultView(mode: run.mode, title: run.lesson?.title ?? "", saved: saved, bestCombo: run.bestCombo) {
                     session.state = saved.state
                     session.revision += 1
                     dismiss()
                 }
             case .saveFailed(let message):
-                Spacer()
                 VStack(spacing: 16) {
-                    Text("Couldn't save your answers").font(.title2.bold())
+                    Spacer()
+                    Mascot(mood: .sad, size: 100)
+                    Text("Couldn't save your answers").font(.system(.title2, design: .rounded).weight(.heavy))
                     ErrorBanner(message: "\(message) Your answers are still here, so nothing is lost.") {
                         Task { await run.save(session.backend) }
                     }
+                    Spacer()
                 }
                 .padding()
-                Spacer()
             }
         }
-        .background(Color(.systemBackground))
+        .background(Theme.surface)
+        .environment(run)
         .task { await run.load(session.backend) }
         .onDisappear {
             session.recorder.cancel()
@@ -164,23 +187,38 @@ struct LessonScreen: View {
         }
     }
 
+    private var isSaved: Bool {
+        if case .saved = run.phase { return true }
+        return false
+    }
+
     private var header: some View {
-        HStack(spacing: 14) {
+        HStack(spacing: 12) {
             Button {
                 if case .playing = run.phase, run.index > 0 { confirmQuit = true } else { dismiss() }
             } label: {
-                Image(systemName: "xmark").font(.title3.bold()).foregroundStyle(.secondary)
+                Image(systemName: "xmark")
+                    .font(.system(size: 20, weight: .heavy))
+                    .foregroundStyle(Theme.muted)
+                    .frame(width: 36, height: 36)
             }
             .accessibilityLabel("Quit lesson")
-            ProgressView(value: run.progress).tint(Theme.good)
-            if run.mode == "exam" {
-                Label("Exam", systemImage: "graduationcap.fill").font(.caption.bold()).foregroundStyle(.orange)
+            ChunkyBar(value: run.progress, color: Theme.good, height: 16)
+            if run.combo >= 2 {
+                Label("\(run.combo)", systemImage: "flame.fill")
+                    .font(.system(.subheadline, design: .rounded).weight(.black))
+                    .foregroundStyle(Theme.flame)
+                    .id(run.combo)
+                    .popIn()
+                    .accessibilityLabel("\(run.combo) in a row")
+            } else if run.mode == "exam" {
+                Label("EXAM", systemImage: "graduationcap.fill").font(.caption.weight(.heavy)).foregroundStyle(Theme.goldDark)
             } else if run.mode != "practice" {
-                Text(modeLabel).font(.caption.bold()).foregroundStyle(Theme.violet)
+                Text(modeLabel.uppercased()).font(.caption.weight(.heavy)).foregroundStyle(Theme.violet)
             }
         }
         .padding(.horizontal)
-        .padding(.vertical, 12)
+        .padding(.vertical, 10)
     }
 
     private var modeLabel: String {
@@ -189,6 +227,24 @@ struct LessonScreen: View {
         case "roleplay": return "Role-play"
         default: return run.mode.capitalized
         }
+    }
+}
+
+/// The buddy with a short message (loading, saving).
+private struct BuddyMessage: View {
+    let mood: Mascot.Mood
+    let text: String
+    var spinner = false
+
+    var body: some View {
+        VStack(spacing: 18) {
+            Spacer()
+            Mascot(mood: mood, size: 110)
+            Text(text).font(.system(.title3, design: .rounded).weight(.heavy)).foregroundStyle(Theme.muted)
+            if spinner { ProgressView() }
+            Spacer()
+        }
+        .frame(maxWidth: .infinity)
     }
 }
 
@@ -227,39 +283,35 @@ private struct CheckupIntroView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 16) {
-                Image(systemName: intro.kind.rawValue == "speaking" ? "person.wave.2.fill" : "stethoscope")
-                    .font(.title.bold())
-                    .foregroundStyle(.white)
-                    .frame(width: 60, height: 60)
-                    .background(Theme.violet, in: RoundedRectangle(cornerRadius: 16))
-                Text(intro.title).font(.largeTitle.bold())
-                Label("About \(Int(intro.minutes)) minutes", systemImage: "clock.fill")
-                    .font(.subheadline.bold())
-                    .foregroundStyle(Theme.violet)
-                Text(intro.summary).font(.body).foregroundStyle(.secondary)
-                VStack(spacing: 10) {
-                    ForEach(Array(intro.parts.enumerated()), id: \.offset) { _, part in
+                MascotSays(text: "About \(Int(intro.minutes)) minutes. Let's see how you sound!", mood: .excited, size: 72)
+                    .riseIn()
+                Text(intro.title).font(.system(.largeTitle, design: .rounded).weight(.black))
+                Text(intro.summary).font(.body.weight(.medium)).foregroundStyle(Theme.muted)
+                VStack(spacing: 12) {
+                    ForEach(Array(intro.parts.enumerated()), id: \.offset) { i, part in
                         HStack(alignment: .top, spacing: 12) {
                             Image(systemName: Self.partIcon(part.icon))
-                                .font(.headline)
-                                .foregroundStyle(Theme.violet)
-                                .frame(width: 40, height: 40)
-                                .background(Theme.violet.opacity(0.12), in: RoundedRectangle(cornerRadius: 11))
+                                .font(.system(size: 18, weight: .heavy))
+                                .foregroundStyle(.white)
+                                .frame(width: 44, height: 44)
+                                .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Self.colors[i % Self.colors.count]))
+                                .background(RoundedRectangle(cornerRadius: 12, style: .continuous).fill(Self.colors[i % Self.colors.count].shade()).offset(y: 3))
                             VStack(alignment: .leading, spacing: 3) {
-                                Text(part.title).font(.headline)
-                                Text(part.body).font(.subheadline).foregroundStyle(.secondary)
+                                Text(part.title).font(.system(.headline, design: .rounded).weight(.heavy))
+                                Text(part.body).font(.subheadline).foregroundStyle(Theme.muted)
                             }
                             Spacer(minLength: 0)
                         }
                         .padding(12)
-                        .background(Color(.secondarySystemBackground), in: RoundedRectangle(cornerRadius: 16))
+                        .background(RoundedRectangle(cornerRadius: 18, style: .continuous).fill(Theme.canvas))
+                        .riseIn(delay: 0.08 * Double(i + 1))
                     }
                 }
                 VStack(alignment: .leading, spacing: 10) {
                     ForEach(Array(intro.notes.enumerated()), id: \.offset) { _, note in
                         Label(note.text, systemImage: Self.noteIcon(note.icon))
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
+                            .font(.footnote.weight(.medium))
+                            .foregroundStyle(Theme.muted)
                     }
                 }
                 .padding(.top, 4)
@@ -267,11 +319,13 @@ private struct CheckupIntroView: View {
             .padding()
         }
         .safeAreaInset(edge: .bottom) {
-            BigButton(title: "Start", color: Theme.violet, systemImage: "mic.fill", action: start)
+            BigButton(title: "Let's go", color: Theme.violet, systemImage: "mic.fill", action: start)
                 .padding()
                 .background(.bar)
         }
     }
+
+    private static let colors = [Theme.violet, Theme.brand, Theme.sky, Theme.flame, Theme.good]
 
     static func partIcon(_ id: String) -> String {
         switch id {
@@ -309,17 +363,16 @@ private struct BlockedView: View {
     var body: some View {
         ScrollView {
             VStack(spacing: 18) {
-                Image(systemName: blocked.reason.rawValue == "graduated" ? "graduationcap.fill" : blocked.reason.rawValue == "story-tomorrow" ? "calendar" : "lock.fill")
-                    .font(.system(size: 44))
-                    .foregroundStyle(.secondary)
-                    .padding(.top, 40)
-                Text(blocked.title).font(.title2.bold())
-                Text(blocked.message).multilineTextAlignment(.center).foregroundStyle(.secondary)
+                Mascot(mood: blocked.reason.rawValue == "graduated" ? .excited : .thinking, size: 110)
+                    .padding(.top, 30)
+                Text(blocked.title).font(.system(.title2, design: .rounded).weight(.heavy)).multilineTextAlignment(.center)
+                Text(blocked.message).multilineTextAlignment(.center).foregroundStyle(Theme.muted)
                 if let mastery = blocked.mastery {
                     Card {
                         ForEach(mastery.checks, id: \.label) { check in
                             Label(check.label, systemImage: check.met ? "checkmark.circle.fill" : "circle")
-                                .foregroundStyle(check.met ? Theme.good : .primary)
+                                .font(.subheadline.weight(.semibold))
+                                .foregroundStyle(check.met ? Theme.good : Theme.ink)
                         }
                     }
                 }
@@ -330,53 +383,123 @@ private struct BlockedView: View {
     }
 }
 
-/// The lesson is saved: score, XP, streak, graduation and plan changes.
+/// The lesson is saved: a celebration, score, XP, streak, graduation and plan changes.
 private struct ResultView: View {
+    let mode: String
     let title: String
     let saved: S.SessionSaved
+    let bestCombo: Int
     let close: () -> Void
+    @State private var shownScore = 0.0
+    @State private var shownXP = 0.0
 
     var body: some View {
         let outcome = saved.outcome
-        ScrollView {
-            VStack(spacing: 18) {
-                if outcome.graduated {
-                    Label("Level graduated!", systemImage: "crown.fill")
-                        .font(.title2.bold())
-                        .foregroundStyle(.orange)
-                        .padding(.top, 24)
-                } else {
-                    Text("Lesson complete").font(.title2.bold()).padding(.top, 24)
-                }
-                ScoreBadge(score: outcome.record.score, size: 120)
-                Text(title).font(.headline).foregroundStyle(.secondary)
-                HStack(spacing: 12) {
-                    pill("bolt.fill", "+\(Int(outcome.xpGained)) XP", Theme.gold)
-                    pill("flame.fill", "\(Int(outcome.streakAfter))-day streak", Theme.flame)
-                }
-                if outcome.goalJustReached {
-                    Label("Daily goal reached!", systemImage: "target").font(.headline).foregroundStyle(Theme.good)
-                }
-                if !outcome.events.isEmpty {
-                    Card {
-                        Text("Your plan changed").font(.headline)
-                        ForEach(outcome.events, id: \.id) { event in
-                            Text(event.reason).font(.subheadline)
+        let score = outcome.record.score
+        let failedExam = mode == "exam" && outcome.record.passed == false
+        let celebrate = outcome.graduated || outcome.goalJustReached || score >= 85
+        ZStack {
+            ScrollView {
+                VStack(spacing: 18) {
+                    Mascot(mood: failedExam ? .thinking : celebrate || score >= 65 ? .excited : .happy, size: 120)
+                        .padding(.top, 36)
+                        .popIn()
+                    VStack(spacing: 6) {
+                        Text(headline(score: score, graduated: outcome.graduated, failedExam: failedExam))
+                            .font(.system(.largeTitle, design: .rounded).weight(.black))
+                            .foregroundStyle(outcome.graduated ? Theme.goldDark : Theme.ink)
+                            .multilineTextAlignment(.center)
+                        if !title.isEmpty { Text(title).font(.headline).foregroundStyle(Theme.muted) }
+                    }
+                    .riseIn(delay: 0.1)
+                    HStack(spacing: 10) {
+                        tile("SCORE", "target", Theme.brand, value: "\(Int(shownScore))%", number: shownScore)
+                        tile("XP", "bolt.fill", Theme.gold, value: "+\(Int(shownXP))", number: shownXP)
+                        tile(outcome.streakAfter > outcome.streakBefore ? "STREAK UP" : "STREAK", "flame.fill", Theme.flame, value: "\(Int(outcome.streakAfter))", number: outcome.streakAfter)
+                    }
+                    .riseIn(delay: 0.2)
+                    if outcome.goalJustReached {
+                        banner("Daily goal reached!", icon: "star.fill", color: Theme.good).riseIn(delay: 0.3)
+                    }
+                    if bestCombo >= 3 {
+                        banner("\(bestCombo) in a row: on fire!", icon: "flame.fill", color: Theme.flame).riseIn(delay: 0.35)
+                    }
+                    if !outcome.events.isEmpty {
+                        Card {
+                            Label("Your plan changed", systemImage: "map.fill").font(.system(.headline, design: .rounded).weight(.heavy)).foregroundStyle(Theme.violet)
+                            ForEach(outcome.events, id: \.id) { event in
+                                Text(event.reason).font(.subheadline)
+                            }
                         }
+                        .riseIn(delay: 0.4)
                     }
                 }
-                BigButton(title: "Continue", action: close).padding(.top, 8)
+                .padding(.horizontal, 20)
+                .padding(.bottom, 20)
             }
-            .padding()
+            if celebrate {
+                ConfettiBurst(trigger: 0).ignoresSafeArea()
+            }
+        }
+        .safeAreaInset(edge: .bottom) {
+            BigButton(title: "Continue", color: Theme.good, action: close)
+                .padding(.horizontal, 20)
+                .padding(.vertical, 12)
+        }
+        .sensoryFeedback(.success, trigger: celebrate) { _, now in now }
+        .onAppear {
+            withAnimation(.easeOut(duration: 1.1).delay(0.35)) {
+                shownScore = score
+                shownXP = outcome.xpGained
+            }
         }
     }
 
-    private func pill(_ icon: String, _ text: String, _ color: Color) -> some View {
-        Label(text, systemImage: icon)
-            .font(.subheadline.bold())
-            .padding(.horizontal, 12)
-            .padding(.vertical, 8)
-            .background(color.opacity(0.15), in: Capsule())
+    /// The same titles as the website.
+    private func headline(score: Double, graduated: Bool, failedExam: Bool) -> String {
+        if graduated { return "Level graduated!" }
+        if failedExam { return "Not quite yet" }
+        switch mode {
+        case "review": return "Review complete!"
+        case "booster": return "Boosted!"
+        case "story": return "Chapter done!"
+        case "roleplay": return "Great conversation!"
+        case "checkup": return "Check-up done!"
+        default: return score >= 85 ? "Great session!" : score >= 65 ? "Lesson complete!" : "Good effort, keep going!"
+        }
+    }
+
+    private func tile(_ label: String, _ icon: String, _ color: Color, value: String, number: Double) -> some View {
+        VStack(spacing: 0) {
+            Text(label)
+                .font(.system(size: 11, weight: .heavy))
+                .tracking(0.8)
+                .foregroundStyle(.white)
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, 5)
+                .background(color)
+            HStack(spacing: 4) {
+                Image(systemName: icon).font(.system(size: 15, weight: .heavy))
+                Text(value)
+                    .font(.system(.title2, design: .rounded).weight(.black))
+                    .monospacedDigit()
+                    .contentTransition(.numericText(value: number))
+            }
             .foregroundStyle(color)
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 14)
+            .background(Theme.surface)
+        }
+        .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(RoundedRectangle(cornerRadius: 16, style: .continuous).strokeBorder(color, lineWidth: 2))
+    }
+
+    private func banner(_ text: String, icon: String, color: Color) -> some View {
+        Label(text, systemImage: icon)
+            .font(.system(.headline, design: .rounded).weight(.heavy))
+            .foregroundStyle(color.shade(0.15))
+            .frame(maxWidth: .infinity)
+            .padding(.vertical, 12)
+            .background(RoundedRectangle(cornerRadius: 16, style: .continuous).fill(color.opacity(0.14)))
     }
 }

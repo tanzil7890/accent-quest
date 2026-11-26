@@ -14,12 +14,19 @@ import {
   LessonRequestSchema,
   RoleplayRequestSchema,
   SPEECH_STREAM_PATH,
+  PhraseReviewSchema,
+  TUTOR_CALL_PATH,
+  TutorCourseSchema,
+  TutorGoalSchema,
+  TutorSettingsSchema,
 } from "@accent-quest/core/contract";
+import { COURSE_BY_ID } from "@accent-quest/core/tutor";
+import { callListItem, callReport, callsSummary, memoryView, phraseView, tutorHome, type CallsSummary } from "@accent-quest/core/tutor-views";
 import { allClips, SLOW_RATE } from "@accent-quest/core/audio";
 import { adaptLesson, buildLesson } from "@accent-quest/core/lessons";
 import { buildWeeklyReport } from "@accent-quest/core/report";
 import type { AppState } from "@accent-quest/core/types";
-import { homeView, levelView, options, planView, progressView, roleplayList } from "@accent-quest/core/views";
+import { homeView, levelView, options, planView, practiceView, progressView, roleplayList } from "@accent-quest/core/views";
 import { upgradeWebSocket } from "@hono/node-server";
 import type { AuthInfo, Authenticate } from "./auth";
 import { clerk } from "./auth";
@@ -28,7 +35,7 @@ import { COACH_MODEL, CoachError, coachSession } from "@/server/coach";
 import { features } from "@/server/config";
 import { getDb, schema } from "@/server/db";
 import { followUp } from "@/server/followups";
-import { errorResponse, hasDatabase, noDatabase, readBody, requestTimezone } from "@/server/http";
+import { errorResponse, hasDatabase, HttpError, noDatabase, readBody, requestTimezone } from "@/server/http";
 import { nextQuestion } from "@/server/interviewer";
 import {
   completeOnboarding,
@@ -42,18 +49,37 @@ import {
 } from "@/server/progress-repo";
 import { allow, notConfigured, tooMany } from "@/server/rate-limit";
 import { nextLine } from "@/server/roleplay";
-import { judgeAnswer, transcribeVerbatim } from "@/server/speaking";
-import { startAzureRecognition } from "@/speech/azure";
+import { judgeAnswer, transcribeExact, transcribeVerbatim } from "@/server/speaking";
+import { scoreAgainst, startAzureRecognition } from "@/speech/azure";
 import { SpeechSession, type SpeechDeps } from "@/speech/session";
 import { teamSummary } from "@/server/team";
 import { synthesizeChecked } from "@/server/voice";
+import { hintsFor, reviewAnswer, streamReply } from "@/server/tutor-ai";
+import {
+  allPhrases,
+  callBefore,
+  countPhrases,
+  deleteCall,
+  deletePhrase,
+  duePhrases,
+  getCall,
+  getMemory,
+  recentCalls,
+  reviewPhraseRow,
+  saveMemory,
+  usedSeconds,
+} from "@/server/tutor-repo";
+import { speakStream } from "@/server/tutor-voice";
+import { startAzureConversation } from "@/speech/conversation";
+import { TutorCall, type TutorDeps } from "@/tutor/call";
+import { dailyMinutes, finishCall, prepareCall, saveCallSettings } from "@/tutor/service";
 
 /*
  * The Accent Quest API: one backend for the website and the iPhone app. Every route lives
  * under /v1; all except /v1/health and /v1/openapi.json need a signed-in learner (a Clerk
  * session token in `Authorization: Bearer …`, or in the first message on the speech
- * stream). Request shapes are the contract in @accent-quest/core/contract. Recordings and
- * transcripts are never stored.
+ * stream). Request shapes are the contract in @accent-quest/core/contract. Recordings are
+ * never stored; tutor calls are saved as text so the learner can review (and delete) them.
  */
 
 type Env = { Variables: { auth: AuthInfo } };
@@ -68,6 +94,8 @@ export interface AppOptions {
   audioBase?: string;
   /** Deletes the learner's sign-in (default: their Clerk user). Replaced in tests. */
   deleteSignIn?: (userId: string) => Promise<void>;
+  /** Replace parts of tutor calls (tests). */
+  tutor?: Partial<TutorDeps>;
 }
 
 /** Delete the Clerk user; one that's already gone is fine. */
@@ -81,7 +109,7 @@ async function deleteClerkUser(userId: string) {
 
 const noStore = { "Cache-Control": "no-store" } as const;
 
-export function createApp({ authenticate, origins, speech, audioBase, deleteSignIn = deleteClerkUser }: AppOptions) {
+export function createApp({ authenticate, origins, speech, audioBase, deleteSignIn = deleteClerkUser, tutor }: AppOptions) {
   const app = new Hono<Env>();
 
   app.use(
@@ -156,6 +184,60 @@ export function createApp({ authenticate, origins, speech, audioBase, deleteSign
         },
         onError() {
           session?.disconnected();
+        },
+      };
+    }),
+    (c) => c.json({ error: "Open this address as a WebSocket." }, 426),
+  );
+
+  /**
+   * A live call with the AI tutor: one WebSocket for the whole call (protocol in
+   * core/contract.ts and docs/TUTOR_CALL.md). Signed in on the first message, like the speech stream.
+   */
+  const tutorDeps: TutorDeps = {
+    authenticate,
+    features,
+    allow,
+    converse: startAzureConversation,
+    reply: streamReply,
+    speak: speakStream,
+    review: reviewAnswer,
+    hints: hintsFor,
+    transcribe: transcribeVerbatim,
+    transcribeExact,
+    score: scoreAgainst,
+    prepare: prepareCall,
+    finish: finishCall,
+    saveSettings: saveCallSettings,
+    ...tutor,
+  };
+  app.get(
+    TUTOR_CALL_PATH,
+    async (c, next) => {
+      const origin = c.req.header("origin");
+      if (origin && !origins.includes(origin)) return c.json({ error: "Origin not allowed." }, 403);
+      await next();
+    },
+    upgradeWebSocket(() => {
+      let call: TutorCall | null = null;
+      return {
+        onOpen(_event, ws) {
+          call = new TutorCall(
+            (msg) => ws.readyState === 1 && ws.send(JSON.stringify(msg)),
+            (frame) => ws.readyState === 1 && ws.send(frame as Uint8Array<ArrayBuffer>),
+            () => ws.close(1000),
+            tutorDeps,
+          );
+        },
+        onMessage(event) {
+          if (typeof event.data === "string") call?.text(event.data);
+          else if (event.data instanceof ArrayBuffer) call?.binary(event.data);
+        },
+        onClose() {
+          call?.disconnected();
+        },
+        onError() {
+          call?.disconnected();
         },
       };
     }),
@@ -270,7 +352,7 @@ export function createApp({ authenticate, origins, speech, audioBase, deleteSign
   type At = { today: string; now: Date };
   /** Load the learner, work out their local day, and build one screen. */
   const screen =
-    (build: (state: AppState, at: At, c: Context<Env>) => unknown) =>
+    (build: (state: AppState, at: At, c: Context<Env>) => unknown | Promise<unknown>) =>
     async (c: Context<Env>) => {
       if (!hasDatabase()) return noDatabase();
       try {
@@ -278,19 +360,37 @@ export function createApp({ authenticate, origins, speech, audioBase, deleteSign
         if (!loaded?.state.profile) return c.json({ error: "Finish setting up your profile first." }, 409);
         const now = new Date();
         const today = localDay(requestTimezone(c.req.raw) ?? loaded.user.timezone, now);
-        const body = build(loaded.state, { today, now }, c);
+        const body = await build(loaded.state, { today, now }, c);
         return body === null ? c.json({ error: "Not found." }, 404) : c.json(body as object, 200, noStore);
       } catch (err) {
         return errorResponse(err, "screen");
       }
     };
 
-  v1.get("/home", screen((state, at) => homeView(state, at)));
+  /**
+   * What the learner's calls with the tutor add to a screen (the talk quest, phrases and mistakes
+   * to practise, the speaking level, the week's calls). Null if the tutor's data can't be read: the
+   * screen still works without it.
+   */
+  const callsOf = async (c: Context<Env>, at: At): Promise<CallsSummary | null> => {
+    const userId = c.get("auth").userId;
+    try {
+      const [calls, due, total] = await Promise.all([recentCalls(userId, 20), duePhrases(userId, at.today, 50), countPhrases(userId)]);
+      const f = features();
+      return callsSummary({ calls, duePhrases: due.length, totalPhrases: total, available: f.scoring && f.voice && f.coach }, at);
+    } catch (err) {
+      console.warn("[screens] calls:", (err as Error).message);
+      return null;
+    }
+  };
+
+  v1.get("/home", screen(async (state, at, c) => homeView(state, at, await callsOf(c, at))));
   v1.get("/levels/:id", screen((state, _at, c) => levelView(state, c.req.param("id") ?? "")));
-  v1.get("/progress", screen((state, at) => progressView(state, at.today)));
+  v1.get("/progress", screen(async (state, at, c) => progressView(state, at.today, await callsOf(c, at))));
   v1.get("/plan", screen((state, at) => planView(state, at.now)));
-  v1.get("/report/weekly", screen((state, at) => buildWeeklyReport(state, at.now)));
+  v1.get("/report/weekly", screen(async (state, at, c) => buildWeeklyReport(state, at.now, await callsOf(c, at))));
   v1.get("/roleplays", screen((state) => roleplayList(state)));
+  v1.get("/practice", screen(async (state, at, c) => practiceView(state, at, { canScore: features().scoring }, await callsOf(c, at))));
 
   /**
    * Build a lesson (practice, exam, review, booster, story, role-play or check-up). 409 with
@@ -387,6 +487,154 @@ export function createApp({ authenticate, origins, speech, audioBase, deleteSign
       return c.json({ error: "The role-play partner is unavailable." }, 502);
     }
   });
+
+  /* ---------- the AI tutor ---------- */
+
+  /** Load the learner and their local day, then build a tutor screen (async: it reads the tutor's tables). */
+  const tutorScreen =
+    (build: (ctx: { userId: string; state: AppState; today: string }, c: Context<Env>) => Promise<unknown>) =>
+    async (c: Context<Env>) => {
+      if (!hasDatabase()) return noDatabase();
+      const { userId } = c.get("auth");
+      try {
+        const loaded = await loadState(userId);
+        if (!loaded?.state.profile) return c.json({ error: "Finish setting up your profile first." }, 409);
+        const today = localDay(requestTimezone(c.req.raw) ?? loaded.user.timezone, new Date());
+        const body = await build({ userId, state: loaded.state, today }, c);
+        return body === null ? c.json({ error: "Not found." }, 404) : c.json(body as object, 200, noStore);
+      } catch (err) {
+        return errorResponse(err, "tutor");
+      }
+    };
+  const tutorReady = () => {
+    const f = features();
+    return f.scoring && f.voice && f.coach;
+  };
+  /** Calls worth listing: ones the learner said something in. */
+  const listed = <T extends { turns: { who: string }[] }>(calls: T[]) => calls.filter((c) => c.turns.some((t) => t.who === "you"));
+
+  v1.get(
+    "/tutor",
+    tutorScreen(async ({ userId, state, today }) => {
+      const [calls, memory, due, total, used] = await Promise.all([
+        recentCalls(userId, 20),
+        getMemory(userId),
+        duePhrases(userId, today, 20),
+        countPhrases(userId),
+        usedSeconds(userId, today),
+      ]);
+      return tutorHome(
+        state,
+        { today },
+        {
+          calls: listed(calls),
+          memory,
+          duePhrases: due.map((p) => p.text),
+          totalPhrases: total,
+          usedSeconds: used,
+          limitMinutes: dailyMinutes(),
+          available: tutorReady(),
+        },
+      );
+    }),
+  );
+  v1.get(
+    "/tutor/calls",
+    tutorScreen(async ({ userId }) => ({ calls: listed(await recentCalls(userId, 100)).map(callListItem) })),
+  );
+  v1.get(
+    "/tutor/calls/:id",
+    tutorScreen(async ({ userId }, c) => {
+      const call = await getCall(userId, c.req.param("id") ?? "");
+      if (!call) return null;
+      return callReport(call, await callBefore(userId, call));
+    }),
+  );
+  v1.delete("/tutor/calls/:id", async (c) => {
+    if (!hasDatabase()) return noDatabase();
+    const { userId } = c.get("auth");
+    try {
+      return (await deleteCall(userId, c.req.param("id"))) ? c.json({ deleted: true }, 200, noStore) : c.json({ error: "Not found." }, 404);
+    } catch (err) {
+      return errorResponse(err, "tutor:delete-call");
+    }
+  });
+  v1.get(
+    "/tutor/phrases",
+    tutorScreen(async ({ userId, today }) => {
+      const all = (await allPhrases(userId)).map((p) => phraseView(p, today));
+      return { due: all.filter((p) => p.due), all };
+    }),
+  );
+  v1.post(
+    "/tutor/phrases/:id/review",
+    tutorScreen(async ({ userId, today }, c) => {
+      if (!allow(`phrases:${userId}`, 60)) throw new HttpError(429, "Too many requests. Please slow down.");
+      const body = await readBody(c.req.raw, PhraseReviewSchema, 500);
+      if (!body.ok) throw new HttpError(400, "Send a score from 0 to 100.");
+      const p = await reviewPhraseRow(userId, c.req.param("id") ?? "", body.data.score, today);
+      return p ? phraseView(p, today) : null;
+    }),
+  );
+  v1.delete("/tutor/phrases/:id", async (c) => {
+    if (!hasDatabase()) return noDatabase();
+    const { userId } = c.get("auth");
+    try {
+      return (await deletePhrase(userId, c.req.param("id"))) ? c.json({ deleted: true }, 200, noStore) : c.json({ error: "Not found." }, 404);
+    } catch (err) {
+      return errorResponse(err, "tutor:delete-phrase");
+    }
+  });
+  v1.get(
+    "/tutor/memory",
+    tutorScreen(async ({ userId }) => memoryView(await getMemory(userId))),
+  );
+  v1.put(
+    "/tutor/goal",
+    tutorScreen(async ({ userId }, c) => {
+      const body = await readBody(c.req.raw, TutorGoalSchema, 1_000);
+      if (!body.ok) throw new HttpError(400, "Send a goal (up to 200 characters) and an optional date (YYYY-MM-DD).");
+      const memory = await getMemory(userId);
+      const next = body.data.text ? { ...memory, goal: body.data.text, goalDate: body.data.date } : { ...memory, goal: null, goalDate: null };
+      await saveMemory(userId, next);
+      return memoryView(next);
+    }),
+  );
+  /** Forget one note ("all" forgets every note). */
+  v1.delete(
+    "/tutor/memory/notes/:id",
+    tutorScreen(async ({ userId }, c) => {
+      const memory = await getMemory(userId);
+      const id = c.req.param("id");
+      const next = { ...memory, notes: id === "all" ? [] : memory.notes.filter((n) => n.id !== id) };
+      await saveMemory(userId, next);
+      return memoryView(next);
+    }),
+  );
+  /** How calls go: corrections style, tutor pace, live feedback. Returns the Tutor tab. */
+  v1.put(
+    "/tutor/settings",
+    tutorScreen(async ({ userId }, c) => {
+      const body = await readBody(c.req.raw, TutorSettingsSchema, 500);
+      if (!body.ok) throw new HttpError(400, "Unknown setting.");
+      const memory = await getMemory(userId);
+      const settings = { ...memory.settings, ...Object.fromEntries(Object.entries(body.data).filter(([, v]) => v !== undefined)) };
+      await saveMemory(userId, { ...memory, settings });
+      return settings;
+    }),
+  );
+  /** Follow a course ("" stops following one); progress in every course is kept. */
+  v1.post(
+    "/tutor/course",
+    tutorScreen(async ({ userId }, c) => {
+      const body = await readBody(c.req.raw, TutorCourseSchema, 500);
+      if (!body.ok || (body.data.course && !COURSE_BY_ID[body.data.course])) throw new HttpError(400, "Unknown course.");
+      const memory = await getMemory(userId);
+      const next = { ...memory, courseId: body.data.course || null };
+      await saveMemory(userId, next);
+      return memoryView(next);
+    }),
+  );
 
   /** Natural-voice audio for text that isn't pre-generated (lesson audio is static files on the website). */
   const ttsCache = new Map<string, Uint8Array>();

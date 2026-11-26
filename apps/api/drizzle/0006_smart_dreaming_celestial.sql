@@ -1,0 +1,1 @@
+ALTER TABLE "tutor_memory" ADD COLUMN "settings" jsonb DEFAULT '{}'::jsonb NOT NULL;

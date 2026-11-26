@@ -119,11 +119,7 @@ function SessionGate({
   const [run, setRun] = useState(0);
   const backHref = level
     ? `/level/${level.id}`
-    : mode === "booster" || mode === "story"
-      ? "/learn"
-      : mode === "roleplay"
-        ? "/roleplay"
-        : "/review";
+    : "/practice";
 
   if (block) return <BlockedScreen block={block} backHref={backHref} />;
   return (
@@ -756,7 +752,7 @@ function SessionResult({
               Again
             </Button>
           )}
-          <ButtonLink href={passedExam ? "/learn" : backHref} size="lg" variant={passedExam ? "gold" : "primary"}>
+          <ButtonLink href={passedExam ? (level?.track === "confident" ? "/tutor/confident" : "/learn") : backHref} size="lg" variant={passedExam ? "gold" : "primary"}>
             {passedExam ? "Next level" : "Continue"}
           </ButtonLink>
         </div>

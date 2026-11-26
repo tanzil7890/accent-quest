@@ -17,12 +17,13 @@ import {
 /*
  * Accent Quest's per-learner record. Everything a learner does is kept so we can show
  * real progress over time (and, in aggregate, learn which sounds learners struggle with).
- * Voice recordings are never stored.
+ * Voice recordings are never stored. Tutor calls are kept as text (what was said, the
+ * feedback and the report) so the learner can review them; they can delete any call.
  */
 
 const tz = { withTimezone: true } as const;
 
-export const sessionMode = pgEnum("session_mode", ["practice", "exam", "review", "checkup", "booster", "story", "roleplay"]);
+export const sessionMode = pgEnum("session_mode", ["practice", "exam", "review", "checkup", "booster", "story", "roleplay", "call"]);
 export const scoringEngine = pgEnum("scoring_engine", ["azure", "browser", "none"]);
 export const issueKind = pgEnum("issue_kind", ["sound", "skipped", "unclear"]);
 
@@ -379,4 +380,85 @@ export const coachNotes = pgTable(
     createdAt: timestamp("created_at", tz).notNull().defaultNow(),
   },
   (t) => [index("coach_notes_user_idx").on(t.userId, t.createdAt)],
+);
+
+/* ---------------- the AI tutor ---------------- */
+
+/**
+ * Every tutor call: the plan it followed, what was said (text only, never audio), the
+ * feedback on each answer, the scores and the report. `status`: live → processing (the
+ * report is being written) → ready, or failed.
+ */
+export const tutorCalls = pgTable(
+  "tutor_calls",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    topic: text("topic").notNull(),
+    /** What the learner typed before the call (the job for a mock interview). */
+    details: text("details"),
+    /** A course step: the course id and step index. */
+    courseId: text("course_id"),
+    courseStep: smallint("course_step"),
+    status: text("status").notNull().default("live"),
+    /** The learner's calendar day when the call started (daily minutes, streaks). */
+    localDay: date("local_day", { mode: "string" }).notNull(),
+    seconds: integer("seconds").notNull().default(0),
+    plan: jsonb("plan").notNull(),
+    /** Tutor lines and the learner's answers with their feedback and measures. */
+    turns: jsonb("turns").notNull().default([]),
+    skills: jsonb("skills"),
+    overall: smallint("overall"),
+    areas: jsonb("areas"),
+    /** The written report (summary, mistakes, phrases…); null until ready or if it failed. */
+    report: jsonb("report"),
+    model: text("model"),
+    startedAt: timestamp("started_at", tz).notNull().defaultNow(),
+    endedAt: timestamp("ended_at", tz),
+  },
+  (t) => [index("tutor_calls_user_idx").on(t.userId, t.startedAt), index("tutor_calls_user_day_idx").on(t.userId, t.localDay)],
+);
+
+/**
+ * What the tutor remembers about the learner: short notes it picked up in calls ("works in
+ * sales", "has an interview on Friday"), their goal, and their course progress. The learner
+ * can read and delete every note.
+ */
+export const tutorMemory = pgTable("tutor_memory", {
+  userId: text("user_id")
+    .primaryKey()
+    .references(() => users.id, { onDelete: "cascade" }),
+  /** [{ id, text, at }] */
+  notes: jsonb("notes").notNull().default([]),
+  goal: text("goal"),
+  goalDate: date("goal_date", { mode: "string" }),
+  /** The course they're following, and steps done per course ({ courseId: n }). */
+  courseId: text("course_id"),
+  courses: jsonb("courses").notNull().default({}),
+  /** How calls go: corrections style, tutor pace, live feedback (core/tutor.ts TutorSettings). */
+  settings: jsonb("settings").notNull().default({}),
+  updatedAt: timestamp("updated_at", tz).notNull().defaultNow(),
+});
+
+/** Phrases saved from calls (better ways to say things), reviewed out loud on a spaced schedule. */
+export const tutorPhrases = pgTable(
+  "tutor_phrases",
+  {
+    id: uuid("id").primaryKey().defaultRandom(),
+    userId: text("user_id")
+      .notNull()
+      .references(() => users.id, { onDelete: "cascade" }),
+    callId: uuid("call_id").references(() => tutorCalls.id, { onDelete: "set null" }),
+    text: text("text").notNull(),
+    /** What the learner said instead, if this came from a correction. */
+    said: text("said"),
+    note: text("note").notNull().default(""),
+    box: smallint("box").notNull().default(0),
+    dueDay: date("due_day", { mode: "string" }).notNull(),
+    lastScore: smallint("last_score"),
+    createdAt: timestamp("created_at", tz).notNull().defaultNow(),
+  },
+  (t) => [index("tutor_phrases_user_due_idx").on(t.userId, t.dueDay)],
 );

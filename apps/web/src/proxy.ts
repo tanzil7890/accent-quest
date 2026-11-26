@@ -20,6 +20,9 @@ export default clerkMiddleware(async (auth, req) => {
   // API routes answer 401 themselves; Clerk's own routes must pass through.
   if (pathname.startsWith("/api/") || pathname.startsWith("/__clerk") || isPublicPage(pathname)) return;
 
+  // Development test mode (see lib/api.ts): the local test API stands in for sign-in.
+  if (process.env.NODE_ENV === "development" && process.env.NEXT_PUBLIC_TEST_TOKEN) return;
+
   const { userId } = await auth();
   if (!userId) {
     const signIn = new URL("/sign-in", req.url);

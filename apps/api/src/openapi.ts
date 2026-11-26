@@ -1,4 +1,5 @@
 import { API_VERSION, MAX_TTS_CHARS, SPEECH_MAX_SECONDS, SPEECH_SAMPLE_RATE } from "@accent-quest/core/contract";
+import { TUTOR } from "@accent-quest/core/tutor";
 import schemas from "./generated/api-schemas.json";
 
 /*
@@ -106,6 +107,7 @@ export function openapiDocument(): Json {
     responses: { ...errors, ...more, "200": ok },
   });
   const pub = (operationId: string, summary: string, ok: Json): Json => ({ operationId, summary, responses: { "200": ok } });
+  const idParam = { name: "id", in: "path", required: true, schema: { type: "string" } };
 
   return {
     openapi: "3.1.0",
@@ -152,6 +154,7 @@ export function openapiDocument(): Json {
       "/plan": { get: op("getPlan", "Accent plan: focus sounds, every sound area, course order, plan changes", json(ref("PlanView")), {}, needsProfile) },
       "/report/weekly": { get: op("getWeeklyReport", "The weekly report", json(ref("WeeklyReport")), {}, needsProfile) },
       "/roleplays": { get: op("getRoleplays", "Role-plays for each course, best fit first", json(ref("RoleplayList")), {}, needsProfile) },
+      "/practice": { get: op("getPractice", "Every way to practise besides the level path: recommended now, then by course", json(ref("PracticeView")), {}, needsProfile) },
 
       "/lessons": {
         post: op(
@@ -192,6 +195,52 @@ export function openapiDocument(): Json {
             "`SpeechServerMessage`s: `ready`, `interim`, `processing`, then one `result` or `error`, and closes. " +
             `It listens at most ${SPEECH_MAX_SECONDS.scripted} s for a word or sentence and ${SPEECH_MAX_SECONDS.free} s for free speech. ` +
             "Full protocol: docs/SPEECH_STREAM.md.",
+          responses: {
+            "101": { description: "Switching to the WebSocket protocol" },
+            "403": json(ERROR, "A web page from another site"),
+            "426": json(ERROR, "Not a WebSocket request"),
+          },
+        },
+      },
+      "/tutor": { get: op("getTutor", "Tutor tab: today's planned call, level, skills, courses, topics, recent calls", json(ref("TutorHomeView")), {}, needsProfile) },
+      "/tutor/calls": { get: op("getTutorCalls", "Every tutor call, newest first", json(ref("CallList")), {}, needsProfile) },
+      "/tutor/calls/{id}": {
+        get: op("getTutorCall", "One call's report (status `processing` while it's being written)", json(ref("CallReport")), { parameters: [idParam] }, {
+          ...needsProfile,
+          "404": json(ERROR, "No such call"),
+        }),
+        delete: op("deleteTutorCall", "Delete a call and its report", json(ref("Deleted")), { parameters: [idParam] }, { "404": json(ERROR, "No such call") }),
+      },
+      "/tutor/phrases": { get: op("getTutorPhrases", "Saved phrases: due for review, and all", json(ref("PhraseList")), {}, needsProfile) },
+      "/tutor/phrases/{id}/review": {
+        post: op("reviewTutorPhrase", "Record how clearly a saved phrase was said; schedules the next review", json(ref("PhraseView")), {
+          parameters: [idParam],
+          requestBody: body("PhraseReview"),
+        }, { ...needsProfile, "404": json(ERROR, "No such phrase") }),
+      },
+      "/tutor/phrases/{id}": {
+        delete: op("deleteTutorPhrase", "Delete a saved phrase", json(ref("Deleted")), { parameters: [idParam] }, { "404": json(ERROR, "No such phrase") }),
+      },
+      "/tutor/memory": { get: op("getTutorMemory", "What the tutor remembers, and the goal", json(ref("TutorMemoryView")), {}, needsProfile) },
+      "/tutor/memory/notes/{id}": {
+        delete: op("forgetTutorNote", "Forget one note (`all`: every note)", json(ref("TutorMemoryView")), { parameters: [idParam] }, needsProfile),
+      },
+      "/tutor/goal": { put: op("setTutorGoal", "Set what the learner is practising for (empty text clears it)", json(ref("TutorMemoryView")), { requestBody: body("TutorGoal") }, needsProfile) },
+      "/tutor/settings": {
+        put: op("setTutorSettings", "How calls go: corrections style, tutor pace, live feedback (fields left out stay as they are)", json(ref("TutorSettings")), {
+          requestBody: body("TutorSettingsUpdate"),
+        }, needsProfile),
+      },
+      "/tutor/course": { post: op("setTutorCourse", "Follow a tutor course (empty: stop following)", json(ref("TutorMemoryView")), { requestBody: body("TutorCourse") }, needsProfile) },
+      "/tutor/call": {
+        get: {
+          operationId: "openTutorCall",
+          summary: "A live call with the AI tutor (WebSocket)",
+          description:
+            "Open as a WebSocket, one per call. Send `TutorStart` (JSON, with the session token and topic), then stream the microphone the whole call as binary " +
+            `messages (${SPEECH_SAMPLE_RATE / 1000} kHz, 16-bit signed little-endian, mono PCM). Other client messages: \`TutorClientMessage\` (hint, played, interrupt, end). ` +
+            "The server sends `TutorServerMessage`s, and the tutor's voice as binary messages: a 4-byte little-endian line id, then " +
+            `${TUTOR.voiceSampleRate / 1000} kHz 16-bit mono PCM. Full protocol: docs/TUTOR_CALL.md.`,
           responses: {
             "101": { description: "Switching to the WebSocket protocol" },
             "403": json(ERROR, "A web page from another site"),

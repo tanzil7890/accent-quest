@@ -36,6 +36,20 @@
       "when": 1794208184387,
       "tag": "0004_first_shen",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1794363231809,
+      "tag": "0005_panoramic_the_liberteens",
+      "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1794630846289,
+      "tag": "0006_smart_dreaming_celestial",
+      "breakpoints": true
     }
   ]
 }

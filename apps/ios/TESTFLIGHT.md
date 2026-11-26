@@ -61,7 +61,7 @@ The build shows up in App Store Connect → TestFlight once Apple has processed 
 | Name, email address | Yes | App functionality (the account) |
 | User ID | Yes | App functionality |
 | Audio data | No: scored and discarded | App functionality |
-| Other user content (what was said, as text, for conversations) | No: not stored | App functionality |
+| Other user content (what was said, as text: conversations, and tutor calls saved with their reports, memory notes and phrases) | Yes: tutor calls are saved to the account (the learner can delete them) | App functionality |
 | Other data (scores, levels, check-ups, streaks) | Yes | App functionality |
 
 Tracking: none. A **privacy policy URL** is required; it can be a page on the website.

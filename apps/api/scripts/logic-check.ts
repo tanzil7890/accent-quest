@@ -55,7 +55,7 @@ import type { RecognitionOutcome, RecognizeOptions } from "../src/speech/azure";
 import { wavFile } from "../src/speech/wav";
 import { readFileSync } from "node:fs";
 import { adaptLesson, buildLesson, type Lesson } from "@accent-quest/core/lessons";
-import { actionFor, homeView, levelView, options, planView, progressView, roleplayList } from "@accent-quest/core/views";
+import { actionFor, homeView, levelView, options, planView, practiceView, progressView, roleplayList } from "@accent-quest/core/views";
 import { currentLevel as currentLevelOf } from "@accent-quest/core/mastery";
 import { CONFIDENT_LEVELS as CC_LEVELS } from "@accent-quest/core/confident";
 import { buildWeeklyReport as weeklyReportOf } from "@accent-quest/core/report";
@@ -63,9 +63,12 @@ import { LessonRequestSchema, type LessonRequest } from "@accent-quest/core/cont
 import { schemaErrors } from "./schema-check";
 import { buildSchemas, SCHEMAS_FILE } from "./build-schemas";
 import { at, day, lessonOf, resultsFor, sampleLearners } from "./sample-learner";
+import { sampleTutor } from "./sample-tutor";
 import { SWIFT_OPENAPI, swiftOpenapiText } from "./export-swift";
 import { openapiDocument } from "../src/openapi";
 import { clerkAuthenticator, partyAllowed } from "../src/auth";
+import { tutorChecks } from "./tutor-check";
+import { voiceChecks } from "./voice-check";
 
 let fails = 0;
 const ok = (cond: boolean, msg: string, extra?: unknown) => {
@@ -1487,6 +1490,46 @@ await (async () => {
     acts,
   );
 
+  // The Practice tab: every mode, recommended first, nothing startable that the server would refuse.
+  {
+    const now = at(9);
+    const fresh9 = practiceView(fresh, now, { canScore: false });
+    const ids = (v: typeof fresh9) => v.courses.flatMap((c) => c.sections.flatMap((s) => s.items.map((i) => i.id)));
+    ok(
+      fresh9.recommended[0]?.id === "checkup:auto" && fresh9.everyday[0].locked !== null && !fresh9.recommended.some((i) => i.locked),
+      "practice (new learner): the first check-up is recommended; review stays locked until a level graduates",
+      fresh9.recommended.map((i) => i.id),
+    );
+    ok(
+      fresh9.courses.flatMap((c) => c.sections).filter((s) => s.id.endsWith("roleplays")).every((s) => s.items.every((i) => i.locked)),
+      "practice: role-plays are locked when the server can't score speech",
+    );
+    const learner9 = practiceView(st, now, { canScore: true });
+    ok(
+      learner9.courses.map((c) => c.track).join() === "accent,confident" &&
+        ids(learner9).includes("checkup:weekly") &&
+        ids(learner9).includes("checkup:speaking") &&
+        ids(learner9).some((i) => i.startsWith("roleplay:")) &&
+        learner9.recommended.length <= 4 &&
+        learner9.recommended.every((i) => i.due && !i.locked),
+      "practice (learner): both courses, check-ups, speaking check and role-plays; recommended items are due and ready",
+      learner9.recommended.map((i) => i.id),
+    );
+    const accentOnly: AppState = { ...st, profile: { ...st.profile!, tracks: ["accent"], mainTrack: "accent" } };
+    ok(
+      practiceView(accentOnly, now, { canScore: true }).courses.length === 1 &&
+        homeView(accentOnly, now).addable.map((a) => a.track).join() === "confident" &&
+        homeView(st, now).addable.length === 0,
+      "Learn offers the course the learner doesn't take yet; Practice shows only taken courses",
+    );
+    const pv = progressView(st, now.today);
+    ok(
+      pv.courses.every((c) => c.recent.length > 0 && c.recent.length <= 20),
+      "progress: each course has its own recent scores",
+      pv.courses.map((c) => `${c.track}:${c.recent.length}`),
+    );
+  }
+
   // Every screen, for a real learner and a brand-new one, matches the API description exactly.
   const shapes: [string, () => string[]][] = [];
   for (const [who, state] of [["learner", st], ["new", fresh]] as const) {
@@ -1497,7 +1540,20 @@ await (async () => {
       [`${who} ProgressView`, () => schemaErrors("ProgressView", progressView(state, now.today))],
       [`${who} PlanView`, () => schemaErrors("PlanView", planView(state, now.now))],
       [`${who} RoleplayList`, () => schemaErrors("RoleplayList", roleplayList(state))],
+      [`${who} PracticeView`, () => [true, false].flatMap((canScore) => schemaErrors("PracticeView", practiceView(state, now, { canScore })))],
       [`${who} WeeklyReport`, () => schemaErrors("WeeklyReport", weeklyReportOf(state, now.now))],
+      [
+        `${who} screens with calls`,
+        () => {
+          const calls = sampleTutor(state).summary;
+          return [
+            ...schemaErrors("HomeView", homeView(state, now, calls)),
+            ...schemaErrors("ProgressView", progressView(state, now.today, calls)),
+            ...schemaErrors("PracticeView", practiceView(state, now, { canScore: true }, calls)),
+            ...schemaErrors("WeeklyReport", weeklyReportOf(state, now.now, calls)),
+          ];
+        },
+      ],
       [`${who} LevelView ×${LEVELS.length + CC_LEVELS.length}`, () => [...LEVELS, ...CC_LEVELS].flatMap((l) => schemaErrors("LevelView", levelView(state, l.id)))],
     );
   }
@@ -1565,6 +1621,12 @@ await (async () => {
   const signedOut = await clerkAuthenticator(web, fake(null, false))(req);
   ok(app?.userId === "user_1" && site?.userId === "user_1" && other === null && signedOut === null, "iPhone tokens (no azp) are accepted; other sites' tokens are not");
 })();
+
+/* ---------------- the AI tutor ---------------- */
+await tutorChecks(ok, sampleLearners().learner);
+
+/* ---------------- the tutor's voice ---------------- */
+await voiceChecks(ok);
 
 console.log(fails ? `\n${fails} FAILED` : "\nALL PASSED");
 process.exit(fails ? 1 : 0);

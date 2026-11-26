@@ -51,6 +51,7 @@ final class Backend {
     func progress() async throws -> S.ProgressView { try await client.getProgress().ok.body.json }
     func plan() async throws -> S.PlanView { try await client.getPlan().ok.body.json }
     func weeklyReport() async throws -> S.WeeklyReport { try await client.getWeeklyReport().ok.body.json }
+    func practice() async throws -> S.PracticeView { try await client.getPractice().ok.body.json }
 
     // MARK: lessons
 
@@ -133,7 +134,7 @@ extension S.Action {
         case .story: return LessonRequest(mode: "story")
         case .roleplay(let a): return LessonRequest(mode: "roleplay", scenario: a.scenario)
         case .checkup(let a): return LessonRequest(mode: "checkup", kind: jsonString(a.kind) ?? "auto")
-        case .level, .screen: return nil
+        case .level, .screen, .call: return nil
         }
     }
 }

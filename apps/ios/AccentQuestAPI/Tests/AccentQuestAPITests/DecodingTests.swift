@@ -71,6 +71,33 @@ final class DecodingTests: XCTestCase {
         XCTAssertEqual(messages.count, 7)
     }
 
+    func testTutor() throws {
+        let home = try decode(Components.Schemas.TutorHomeView.self, "tutor-home")
+        XCTAssertNotNil(home.level, "a scored call gives an estimated level")
+        XCTAssertEqual(home.skills.count, 5)
+        XCTAssertNotNil(home.confident, "the Clear & Confident path lives in the Tutor tab")
+        XCTAssertFalse(home.topics.isEmpty)
+        let fresh = try decode(Components.Schemas.TutorHomeView.self, "tutor-home-new")
+        XCTAssertNil(fresh.level)
+        let report = try decode(Components.Schemas.CallReport.self, "tutor-report")
+        XCTAssertEqual(report.status, .ready)
+        XCTAssertFalse(report.mistakes.isEmpty)
+        XCTAssertTrue(report.transcript.contains { $0.feedback?.better != nil })
+        let processing = try decode(Components.Schemas.CallReport.self, "tutor-report-processing")
+        XCTAssertNil(processing.summary)
+        _ = try decode(Components.Schemas.CallList.self, "tutor-calls")
+        _ = try decode(Components.Schemas.PhraseList.self, "tutor-phrases")
+        _ = try decode(Components.Schemas.TutorMemoryView.self, "tutor-memory")
+        let messages = try decode([Components.Schemas.TutorServerMessage].self, "tutor-messages")
+        XCTAssertEqual(messages.count, 10)
+        guard case .feedback(let f) = messages[4] else { return XCTFail("the fifth message is feedback") }
+        XCTAssertFalse(f.feedback.fixes.isEmpty)
+        XCTAssertEqual(
+            AccentQuestAPI.tutorCallURL(baseURL: URL(string: "https://api.example.com")!).absoluteString,
+            "wss://api.example.com/v1/tutor/call"
+        )
+    }
+
     /// Swift leaves nil values out when encoding; the server treats a missing nullable field as null.
     func testOptionalFieldsAreLeftOut() throws {
         let json = #"{"mode":"review","levelId":null,"results":[{"exerciseId":"x","score":50}]}"#

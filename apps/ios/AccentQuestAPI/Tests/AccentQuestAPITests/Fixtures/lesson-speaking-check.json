@@ -49,12 +49,12 @@
   },
   "items": [
     {
-      "key": "dx-speaking-all-11-0",
+      "key": "dx-speaking-all-9-0",
       "ex": {
         "kind": "reframe",
-        "weak": "I guess the numbers are sort of better than last month, hopefully.",
-        "model": "The numbers are better than last month.",
-        "id": "dx-speaking-all-11"
+        "weak": "I think maybe we could kind of try a different approach?",
+        "model": "Let's try a different approach.",
+        "id": "dx-speaking-all-9"
       },
       "section": "Say it with confidence",
       "role": "check",
@@ -62,8 +62,8 @@
         "kind": "speaking",
         "exercise": "reframe",
         "focus": null,
-        "weak": "I guess the numbers are sort of better than last month, hopefully.",
-        "model": "The numbers are better than last month."
+        "weak": "I think maybe we could kind of try a different approach?",
+        "model": "Let's try a different approach."
       },
       "attempts": {
         "max": 1,
@@ -76,11 +76,11 @@
       }
     },
     {
-      "key": "dx-speaking-all-8-1",
+      "key": "dx-speaking-all-7-1",
       "ex": {
         "kind": "deliver",
-        "text": "The problem is clear. Our customers wait too long. We're going to fix that this month.",
-        "id": "dx-speaking-all-8"
+        "text": "Thank you for your time today. I'll be brief. We need a decision on the budget by Friday.",
+        "id": "dx-speaking-all-7"
       },
       "section": "Read it with authority",
       "role": "check",
@@ -88,7 +88,7 @@
         "kind": "speaking",
         "exercise": "deliver",
         "focus": null,
-        "script": "The problem is clear. Our customers wait too long. We're going to fix that this month."
+        "script": "Thank you for your time today. I'll be brief. We need a decision on the budget by Friday."
       },
       "attempts": {
         "max": 1,
@@ -101,12 +101,12 @@
       }
     },
     {
-      "key": "dx-speaking-all-1-2",
+      "key": "dx-speaking-all-2-2",
       "ex": {
         "kind": "answer",
-        "prompt": "Your project is two weeks late. Tell your manager.",
-        "seconds": 30,
-        "id": "dx-speaking-all-1"
+        "prompt": "Why should someone choose your team or company?",
+        "seconds": 40,
+        "id": "dx-speaking-all-2"
       },
       "section": "Answer the question",
       "role": "check",
@@ -114,8 +114,8 @@
         "kind": "speaking",
         "exercise": "answer",
         "focus": null,
-        "prompt": "Your project is two weeks late. Tell your manager.",
-        "limit": 30
+        "prompt": "Why should someone choose your team or company?",
+        "limit": 40
       },
       "attempts": {
         "max": 1,

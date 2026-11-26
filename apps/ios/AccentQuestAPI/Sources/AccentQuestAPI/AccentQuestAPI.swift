@@ -12,8 +12,8 @@ import OpenAPIURLSession
 ///     let home = try await api.getHome().ok.body.json
 ///     let lesson = try await api.buildLesson(body: .json(.practice(.init(mode: .practice, levelId: "tense-lax"))))
 ///
-/// Speech scoring is a WebSocket (not in the generated client): see docs/SPEECH_STREAM.md;
-/// its messages are `Components.Schemas.SpeechClientMessage` and `SpeechServerMessage`.
+/// Speech scoring and tutor calls are WebSockets (not in the generated client): see
+/// docs/SPEECH_STREAM.md and docs/TUTOR_CALL.md.
 public enum AccentQuestAPI {
     /// A client that signs every request with the learner's Clerk session token and sends
     /// their time zone (so streaks and "today" follow their midnight).
@@ -30,8 +30,13 @@ public enum AccentQuestAPI {
     }
 
     /// The speech stream's address for a backend URL (http → ws, https → wss).
-    public static func speechStreamURL(baseURL: URL) -> URL {
-        var parts = URLComponents(url: baseURL.appendingPathComponent("v1/speech/stream"), resolvingAgainstBaseURL: false)!
+    public static func speechStreamURL(baseURL: URL) -> URL { socketURL(baseURL, "v1/speech/stream") }
+
+    /// A tutor call's address (docs/TUTOR_CALL.md): messages are `TutorClientMessage` and `TutorServerMessage`.
+    public static func tutorCallURL(baseURL: URL) -> URL { socketURL(baseURL, "v1/tutor/call") }
+
+    private static func socketURL(_ baseURL: URL, _ path: String) -> URL {
+        var parts = URLComponents(url: baseURL.appendingPathComponent(path), resolvingAgainstBaseURL: false)!
         parts.scheme = parts.scheme == "https" ? "wss" : "ws"
         return parts.url!
     }

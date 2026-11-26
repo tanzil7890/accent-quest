@@ -21,7 +21,8 @@ import { LEVELS } from "@accent-quest/core/curriculum";
 import type { Lesson, LessonBlocked, LessonItem } from "@accent-quest/core/lessons";
 import type { AppState } from "@accent-quest/core/types";
 import type { HomeView } from "@accent-quest/core/views";
-import { SPEECH_STREAM_PATH, type SpeechServerMessage, type SpeechTask } from "@accent-quest/core/contract";
+import { SPEECH_STREAM_PATH, TUTOR_CALL_PATH, type SpeechServerMessage, type SpeechTask, type TutorServerMessage } from "@accent-quest/core/contract";
+import type { CallReport, PhraseList, TutorHomeView, TutorMemoryView } from "@accent-quest/core/tutor-views";
 import { createPcm16Resampler } from "@accent-quest/core/resample";
 import { createApp } from "../src/app";
 import { getDb, schema } from "../src/server/db";
@@ -48,6 +49,7 @@ const app = createApp({
 const server = serve({ fetch: app.fetch, port: 0, websocket: { server: new WebSocketServer({ noServer: true }) } });
 await new Promise((r) => server.once("listening", r));
 const streamUrl = `ws://localhost:${(server.address() as AddressInfo).port}${SPEECH_STREAM_PATH}`;
+const tutorUrl = `ws://localhost:${(server.address() as AddressInfo).port}${TUTOR_CALL_PATH}`;
 
 /** Speech from the voice model as 16 kHz PCM (it returns 24 kHz). */
 async function speech(text: string): Promise<Int16Array> {
@@ -106,6 +108,100 @@ function stream(task: SpeechTask | null, audio: Int16Array, opts: { token?: stri
     ws.on("error", () => resolve({ messages, wait }));
   });
 }
+interface CallRun {
+  msgs: TutorServerMessage[];
+  /** ms from the end of each answer to the first audio of the tutor's reply. */
+  replyWaits: number[];
+  /** ms from start to the first audio of the opener. */
+  firstAudio: number;
+  audioSeconds: number;
+}
+
+/**
+ * A whole tutor call, the way the phone does it: the microphone streams the whole time
+ * (silence while listening), each tutor line "plays" for as long as its audio lasts, then
+ * the next answer is spoken. Ends after `minSeconds` with `end`.
+ */
+function tutorCall(answers: Int16Array[], opts: { topic: string; details?: string; minSeconds: number; hint?: boolean }) {
+  return new Promise<CallRun>((resolve) => {
+    const ws = new WebSocket(tutorUrl, { origin: ORIGIN });
+    const run: CallRun = { msgs: [], replyWaits: [], firstAudio: 0, audioSeconds: 0 };
+    const started = Date.now();
+    const audioOf = new Map<number, { first: number; seconds: number }>();
+    const done = new Set<number>();
+    let queue: Int16Array = new Int16Array(0);
+    let answerEnd = 0;
+    let open = true;
+    const mic = setInterval(() => {
+      if (!open || ws.readyState !== WebSocket.OPEN) return;
+      const speaking = queue.length > 0;
+      const chunk = speaking ? queue.slice(0, 1600) : new Int16Array(1600);
+      queue = queue.slice(1600);
+      if (speaking && !queue.length) answerEnd = Date.now();
+      ws.send(chunk.buffer);
+    }, 100);
+    const waitFor = async (cond: () => boolean, ms: number) => {
+      const until = Date.now() + ms;
+      while (!cond() && Date.now() < until) await new Promise((r) => setTimeout(r, 50));
+      return cond();
+    };
+    const playLine = async (id: number) => {
+      await waitFor(() => done.has(id), 30_000);
+      const a = audioOf.get(id);
+      // "Play" it: wait until its audio would have finished on the phone.
+      if (a) await new Promise((r) => setTimeout(r, Math.max(0, a.first + a.seconds * 1000 + 300 - Date.now())));
+      if (ws.readyState === WebSocket.OPEN) ws.send(JSON.stringify({ type: "played", id }));
+    };
+    ws.on("open", async () => {
+      ws.send(JSON.stringify({ type: "start", token: TOKEN, topic: opts.topic, details: opts.details ?? null }));
+      let line = 1;
+      await playLine(line);
+      for (const [i, answer] of answers.entries()) {
+        if (opts.hint && i === 1) {
+          ws.send(JSON.stringify({ type: "hint" }));
+          await waitFor(() => run.msgs.some((m) => m.type === "hints"), 15_000);
+        }
+        answerEnd = 0;
+        // The voice model pads its audio with silence: the answer ends at its last sound.
+        let end = answer.length;
+        while (end > 0 && Math.abs(answer[end - 1]) < 300) end--;
+        queue = answer.slice(0, end);
+        await waitFor(() => answerEnd > 0, 60_000);
+        const replyId = line + 1;
+        await waitFor(() => audioOf.has(replyId), 30_000);
+        if (audioOf.has(replyId)) run.replyWaits.push(audioOf.get(replyId)!.first - answerEnd);
+        line = replyId;
+        await playLine(line);
+      }
+      await waitFor(() => Date.now() - started > opts.minSeconds * 1000, opts.minSeconds * 1000);
+      ws.send(JSON.stringify({ type: "end" }));
+    });
+    ws.on("message", (data, isBinary) => {
+      if (isBinary) {
+        const buf = data as Buffer;
+        const id = buf.readUInt32LE(0);
+        const seconds = (buf.length - 4) / 48_000;
+        run.audioSeconds += seconds;
+        const a = audioOf.get(id) ?? { first: Date.now(), seconds: 0 };
+        a.seconds += seconds;
+        audioOf.set(id, a);
+        if (!run.firstAudio) run.firstAudio = Date.now() - started;
+        return;
+      }
+      const msg = JSON.parse(String(data)) as TutorServerMessage;
+      run.msgs.push(msg);
+      if (msg.type === "tutor" && msg.done) done.add(msg.id);
+    });
+    const finish = () => {
+      open = false;
+      clearInterval(mic);
+      resolve(run);
+    };
+    ws.on("close", finish);
+    ws.on("error", finish);
+  });
+}
+
 /** Every message the speech stream sent, checked against the description at the end. */
 const streamed: SpeechServerMessage[] = [];
 const final = (run: StreamRun) => run.messages.find((m) => m.type === "result" || m.type === "error");
@@ -196,7 +292,7 @@ try {
   const home = await call("GET", "/home");
   const hv = home.data as HomeView;
   ok(home.status === 200 && shape("HomeView", hv) && hv.courses.length === 2 && hv.courses.every((c) => c.path.length > 0), "GET /home", { courses: hv.courses?.map((c) => `${c.track}: ${c.graduated}/${c.total}, next ${c.daily.cta.label}`) });
-  for (const [path, name] of [["/progress", "ProgressView"], ["/plan", "PlanView"], ["/report/weekly", "WeeklyReport"], ["/roleplays", "RoleplayList"], [`/levels/${LEVELS[0].id}`, "LevelView"]] as const) {
+  for (const [path, name] of [["/progress", "ProgressView"], ["/plan", "PlanView"], ["/report/weekly", "WeeklyReport"], ["/roleplays", "RoleplayList"], ["/practice", "PracticeView"], [`/levels/${LEVELS[0].id}`, "LevelView"]] as const) {
     const r = await call("GET", path);
     ok(r.status === 200 && shape(name, r.data), `GET ${path}`);
   }
@@ -296,6 +392,82 @@ try {
 
   const badMessages = streamed.filter((m) => schemaErrors("SpeechServerMessage", m).length);
   ok(streamed.length > 20 && badMessages.length === 0, "every speech-stream message matches the description", { messages: streamed.length, bad: badMessages.slice(0, 2) });
+
+  /* ---- the AI tutor: a real call (Azure listening, Claude, the voice, Whisper) ---- */
+  const tutorHomeRes = await call("GET", "/tutor");
+  const th = tutorHomeRes.data as TutorHomeView;
+  ok(tutorHomeRes.status === 200 && shape("TutorHomeView", th) && th.available && th.minutes.left > 0 && th.level === null, "GET /tutor (before any call)", { plan: th.plan?.reason, left: th.minutes?.left });
+  const goalRes = await call("PUT", "/tutor/goal", { text: "Investor pitch", date: "2026-12-01" });
+  ok(goalRes.status === 200 && shape("TutorMemoryView", goalRes.data) && (goalRes.data as TutorMemoryView).goal?.text === "Investor pitch", "PUT /tutor/goal");
+  const courseRes = await call("POST", "/tutor/course", { course: "present" });
+  ok(courseRes.status === 200 && shape("TutorMemoryView", courseRes.data), "POST /tutor/course");
+  const badCourse = await call("POST", "/tutor/course", { course: "nope" });
+  ok(badCourse.status === 400, "POST /tutor/course refuses an unknown course");
+
+  const answers = await Promise.all([
+    speech("Yesterday I go to the office and I meet with my team about the new product launch. We discuss about the timeline and it was very good meeting."),
+    speech("I think the biggest challenge is hiring good engineers, because there is not enough people with experience in our city."),
+  ]);
+  const t0 = Date.now();
+  const callRun = await tutorCall(answers, { topic: "free", minSeconds: 50, hint: true });
+  const cm = callRun.msgs;
+  const ready = cm.find((m) => m.type === "ready");
+  const lines = cm.filter((m) => m.type === "tutor" && m.done);
+  // Feedback can come in two stages per answer (measured first, then the corrections): the last one counts.
+  const allFeedback = cm.filter((m): m is Extract<TutorServerMessage, { type: "feedback" }> => m.type === "feedback");
+  const feedback = [...new Map(allFeedback.map((f) => [f.feedback.turn, f])).values()];
+  const ended = cm.find((m) => m.type === "ended");
+  const badCallMsgs = cm.filter((m) => schemaErrors("TutorServerMessage", m).length);
+  ok(!!ready && lines.length >= 3 && callRun.audioSeconds > 5, "tutor call: connects; the tutor opens and replies out loud", {
+    firstAudioMs: callRun.firstAudio,
+    lines: lines.map((l) => (l.type === "tutor" ? l.text : "")),
+  });
+  ok(callRun.replyWaits.length === 2 && callRun.replyWaits.every((w) => w > 0 && w < 6000), "tutor call: replies start within a few seconds of the learner stopping", callRun.replyWaits);
+  ok(
+    feedback.length === 2 && feedback.some((f) => f.feedback.fixes.length > 0) && feedback.every((f) => f.feedback.pronunciation !== null && !!f.feedback.better),
+    "tutor call: each answer gets measured feedback with corrections and a better version",
+    feedback.map((f) => ({ better: f.feedback.better, fixes: f.feedback.fixes.map((x) => `${x.wrong} → ${x.right}`), pron: f.feedback.pronunciation, tip: f.feedback.tip })),
+  );
+  ok(cm.some((m) => m.type === "hints" && m.hints.length > 0), "tutor call: Help gives ideas for what to say", cm.find((m) => m.type === "hints"));
+  ok(ended?.type === "ended" && ended.report && badCallMsgs.length === 0, "tutor call: ends with a report on the way; every message matches the description", { ms: Date.now() - t0, bad: badCallMsgs.slice(0, 1) });
+
+  if (ended?.type === "ended") {
+    let report: CallReport | null = null;
+    for (let i = 0; i < 60; i++) {
+      const r = await call("GET", `/tutor/calls/${ended.callId}`);
+      report = r.data as CallReport;
+      if (r.status !== 200 || report.status !== "processing") break;
+      await new Promise((res) => setTimeout(res, 2000));
+    }
+    ok(
+      !!report && report.status === "ready" && shape("CallReport", report) && !!report.summary && report.overall !== null && report.skills.every((s) => s.id === "vocabulary" || s.score !== null || s.id === "confidence"),
+      "GET /tutor/calls/{id}: the report (summary, skills, level, mistakes, phrases)",
+      report && { overall: report.overall, level: report.level, skills: report.skills.map((s) => `${s.id}:${s.score}`), summary: report.summary, mistakes: report.mistakes.map((m) => m.pattern) },
+    );
+    const list = await call("GET", "/tutor/calls");
+    ok(list.status === 200 && shape("CallList", list.data) && (list.data as { calls: unknown[] }).calls.length === 1, "GET /tutor/calls");
+    const phrases = await call("GET", "/tutor/phrases");
+    const pls = phrases.data as PhraseList;
+    ok(phrases.status === 200 && shape("PhraseList", pls) && pls.all.length > 0, "GET /tutor/phrases (saved from the report)", pls.all?.map((p) => p.text));
+    if (pls.all?.[0]) {
+      const reviewed = await call("POST", `/tutor/phrases/${pls.all[0].id}/review`, { score: 90 });
+      ok(reviewed.status === 200 && shape("PhraseView", reviewed.data) && (reviewed.data as { box: number }).box === 1, "POST /tutor/phrases/{id}/review (said clearly: next box)");
+      const del = await call("DELETE", `/tutor/phrases/${pls.all[0].id}`);
+      ok(del.status === 200 && shape("Deleted", del.data), "DELETE /tutor/phrases/{id}");
+    }
+    const memory = await call("GET", "/tutor/memory");
+    const mv = memory.data as TutorMemoryView;
+    ok(memory.status === 200 && shape("TutorMemoryView", mv), "GET /tutor/memory", mv.notes?.map((n) => n.text));
+    const forget = await call("DELETE", "/tutor/memory/notes/all");
+    ok(forget.status === 200 && (forget.data as TutorMemoryView).notes.length === 0, "DELETE /tutor/memory/notes/all forgets every note");
+    const afterHome = await call("GET", "/tutor");
+    const ah = afterHome.data as TutorHomeView;
+    ok(afterHome.status === 200 && shape("TutorHomeView", ah) && ah.level !== null && ah.recent.length === 1 && ah.minutes.left < th.minutes.left, "GET /tutor after a call: level, recent call, less time left today", { level: ah.level, plan: ah.plan.reason, focus: ah.plan.focus });
+    const meAfter = (await call("GET", "/me")).data as AppState;
+    ok(Object.values(meAfter.days).some((d) => d.sessions > 0), "a call counts as a session (streak, XP)");
+    const delCall = await call("DELETE", `/tutor/calls/${ended.callId}`);
+    ok(delCall.status === 200 && (await call("GET", `/tutor/calls/${ended.callId}`)).status === 404, "DELETE /tutor/calls/{id}");
+  }
 
   const team = await call("GET", "/team");
   ok(team.status === 400 && shape("ApiError", team.data), "GET /team needs a company workspace", team.data);

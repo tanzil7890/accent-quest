@@ -16,11 +16,15 @@ import {
 } from "./mastery";
 import { liveStreak, xpToday } from "./progress";
 import { MIC_CHECK_PHRASE, VOICE_PREVIEW_PHRASE } from "./phrases";
-import { nextSteps } from "./report";
+import { checkupDue, nextSteps } from "./report";
+import { CHECKUP_MINUTES, speakingCheckDue } from "./checkups";
+import { nextStoryChapter } from "./session";
 import { ROLEPLAY_TURNS, scenariosFor } from "./roleplay";
-import { checkSeries, METHOD_LABEL, REVIEW_DAYS, stageOf, STAGE_LABEL, trendPerWeek, type Stage } from "./rules";
+import { boostersDue, checkSeries, METHOD_LABEL, REVIEW_DAYS, stageOf, STAGE_LABEL, trendPerWeek, type Stage } from "./rules";
 import { confidentFocusTargets, focusTargets, isMeasured, soundStage, TARGET_BY_ID, TARGETS, type StageTone } from "./targets";
 import type { AppState, CheckupKind, Level, LearningPlan, PlanEvent, SessionRecord, SpeechProfile, Track } from "./types";
+import type { CallsSummary } from "./tutor-views";
+import { CONFIDENT_AREAS } from "./confident";
 
 /*
  * Ready-made screens: everything a client shows that is computed from the learner's state.
@@ -40,7 +44,9 @@ export type Action =
   | { type: "roleplay"; scenario: string }
   | { type: "checkup"; kind: CheckupKind | "auto" }
   | { type: "level"; levelId: string }
-  | { type: "screen"; screen: "learn" | "plan" | "progress" | "report" | "roleplays" | "settings" };
+  /** Call the tutor about a topic (a situation, or today's call: "daily"). */
+  | { type: "call"; topic: string }
+  | { type: "screen"; screen: "learn" | "plan" | "progress" | "report" | "roleplays" | "settings" | "tutor" | "phrases" | "calls" };
 
 /** The action for a website link (every link the views produce has one). */
 export function actionFor(href: string): Action {
@@ -56,8 +62,11 @@ export function actionFor(href: string): Action {
   if (parts[0] === "roleplay") return parts[1] ? { type: "roleplay", scenario: parts[1] } : { type: "screen", screen: "roleplays" };
   if (parts[0] === "speaking-check") return { type: "checkup", kind: "speaking" };
   if (parts[0] === "checkup") return { type: "checkup", kind: parts[1] === "full" || parts[1] === "weekly" ? parts[1] : "auto" };
+  if (parts[0] === "call" && parts[1]) return { type: "call", topic: parts[1] };
   const screen = parts[0];
-  if (screen === "plan" || screen === "progress" || screen === "report" || screen === "settings") return { type: "screen", screen };
+  if (screen === "tutor" && parts[1] === "phrases") return { type: "screen", screen: "phrases" };
+  if (screen === "tutor" && parts[1] === "calls") return { type: "screen", screen: "calls" };
+  if (screen === "plan" || screen === "progress" || screen === "report" || screen === "settings" || screen === "tutor") return { type: "screen", screen };
   return { type: "screen", screen: "learn" };
 }
 
@@ -72,7 +81,7 @@ export interface Step {
 /* ---------------- daily ---------------- */
 
 export interface Quest {
-  id: "practice" | "xp" | "review";
+  id: "practice" | "xp" | "review" | "talk";
   label: string;
   done: boolean;
   /** 0–1. */
@@ -87,8 +96,11 @@ export interface DailyPlan {
   cta: { label: string; style: "primary" | "gold" | "good"; href: string; action: Action };
 }
 
-/** Today's quests in one course, and what to do next. */
-export function dailyPlan(state: AppState, track: Track, today: string): DailyPlan {
+/**
+ * Today's quests in one course, and what to do next. With calls available, talking with the
+ * tutor is one of the day's quests: lessons, review and conversation make one day.
+ */
+export function dailyPlan(state: AppState, track: Track, today: string, calls?: CallsSummary | null): DailyPlan {
   const level = currentLevel(state, track);
   const report = level ? evaluateLevel(state, level) : null;
   const goal = state.profile?.dailyGoal ?? 50;
@@ -101,6 +113,8 @@ export function dailyPlan(state: AppState, track: Track, today: string): DailyPl
   if (level) quests.push({ id: "practice", label: `Practice “${level.title}”`, done: practicedLevelToday, progress: practicedLevelToday ? 1 : 0 });
   quests.push({ id: "xp", label: `Earn ${goal} XP`, done: xp >= goal, progress: Math.min(1, xp / goal), meta: `${Math.min(xp, goal)}/${goal}` });
   if (hasReview) quests.push({ id: "review", label: "Daily review of past levels", done: reviewedToday, progress: reviewedToday ? 1 : 0 });
+  const talk = !!calls?.available;
+  if (talk) quests.push({ id: "talk", label: `Talk with ${calls!.tutor}`, done: calls!.calledToday, progress: calls!.calledToday ? 1 : 0 });
 
   const cta = (label: string, style: DailyPlan["cta"]["style"], href: string) => ({ label, style, href, action: actionFor(href) });
   return {
@@ -113,7 +127,9 @@ export function dailyPlan(state: AppState, track: Track, today: string): DailyPl
           ? cta("Start today's lesson", "primary", `/level/${level.id}/practice`)
           : hasReview && !reviewedToday
             ? cta("Do daily review", "primary", "/review/session")
-            : cta("Practice more", "good", `/level/${level.id}/practice`),
+            : talk && !calls!.calledToday
+              ? cta(`Talk with ${calls!.tutor}`, "good", "/tutor")
+              : cta("Practice more", "good", `/level/${level.id}/practice`),
   };
 }
 
@@ -158,6 +174,8 @@ export interface PathLevel {
   examUnlocked: boolean;
   testOut: boolean;
   practiceCount: number;
+  /** Share of the exam checks met (0–1): the ring around the active level. */
+  progress: number;
   /** One of the learner's focus areas right now. */
   focus: boolean;
   /** The bubble over the active level. */
@@ -204,6 +222,7 @@ export function levelPath(state: AppState, track: Track): PathPhase[] {
           examUnlocked: report.examUnlocked,
           testOut: report.testOut,
           practiceCount: report.practiceCount,
+          progress: report.checks.length ? report.checksMet / report.checks.length : 0,
           focus: focus.has(level.id) && report.status !== "locked",
           badge:
             report.status !== "active" ? null : report.testOut ? "Test out?" : report.examUnlocked ? "Exam ready!" : report.practiceCount ? "Continue" : "Start",
@@ -236,13 +255,17 @@ export interface HomeView {
   streak: StreakView;
   mainTrack: Track;
   courses: CourseView[];
+  /** Courses the learner doesn't take yet (to offer on Learn). */
+  addable: { track: Track; name: string; emoji: string; tagline: string }[];
   /** Accent learners who haven't taken the first check-up yet. */
   suggestCheckup: boolean;
   /** Clear & Confident: a speaking check has been taken. */
   speakingMeasured: boolean;
+  /** Calls with the tutor (null where they aren't available). */
+  tutor: { name: string; calledToday: boolean } | null;
 }
 
-export function homeView(state: AppState, at: { today: string; now: Date }): HomeView {
+export function homeView(state: AppState, at: { today: string; now: Date }, calls?: CallsSummary | null): HomeView {
   const tracks = enabledTracks(state);
   const goal = state.profile?.dailyGoal ?? 50;
   return {
@@ -262,14 +285,16 @@ export function homeView(state: AppState, at: { today: string; now: Date }): Hom
         graduated: graduatedLevels(state, track).length,
         total: levelsOf(track).length,
         current: current ? levelSummary(state, current) : null,
-        daily: dailyPlan(state, track, at.today),
+        daily: dailyPlan(state, track, at.today, calls),
         steps: nextSteps(state, at.now, track).map((s) => ({ ...s, action: actionFor(s.href) })),
         path: levelPath(state, track),
         personalOrder: track === "accent" && !!state.speech,
       };
     }),
+    addable: TRACKS.filter((t) => !tracks.includes(t.id)).map((t) => ({ track: t.id, name: t.name, emoji: t.emoji, tagline: t.tagline })),
     suggestCheckup: tracks.includes("accent") && !state.speech,
     speakingMeasured: state.checks.some((c) => c.kind === "speaking"),
+    tutor: calls?.available ? { name: calls.tutor, calledToday: calls.calledToday } : null,
   };
 }
 
@@ -403,14 +428,59 @@ export interface ProgressView {
     next: { id: string; title: string } | null;
     improvement: { first: number; last: number; change: number } | null;
     skills: { levelId: string; skill: string; avg: number; trend: number | null; samples: number }[];
+    /** This course's last practice scores, oldest first (up to 20). */
+    recent: number[];
   }[];
   /** The last 30 practice and review sessions, oldest first (exams left out). */
   scores: SessionRecord[];
   heatmap: Heatmap;
   badges: Badge[];
+  /**
+   * Speaking level and skills from calls with the tutor, and the level after each call (null
+   * where calls aren't available and none were made).
+   */
+  speaking: (CallsSummary["speaking"] & { history: CallsSummary["history"]; tutor: string }) | null;
+  /**
+   * Every sound (accent) and speaking area (Clear & Confident) of the courses taken, measured from
+   * everything: lessons, check-ups, boosters and calls. Focus areas first, then weakest first;
+   * areas not measured yet last.
+   */
+  sounds: SoundProgress[];
 }
 
-export function progressView(state: AppState, today: string): ProgressView {
+export interface SoundProgress {
+  id: string;
+  name: string;
+  track: Track;
+  example: string;
+  /** 0–100 (null: not measured yet). */
+  score: number | null;
+  status: { label: string; tone: StageTone };
+  /** One of the learner's focus areas now. */
+  focus: boolean;
+}
+
+export function soundProgress(state: AppState): SoundProgress[] {
+  const tracks = enabledTracks(state);
+  const focus = new Set([...focusTargets(state), ...confidentFocusTargets(state)].map((t) => t.id));
+  const areas = [...(tracks.includes("accent") ? TARGETS.map((t) => ({ t, track: "accent" as Track })) : []), ...(tracks.includes("confident") ? CONFIDENT_AREAS.map((t) => ({ t, track: "confident" as Track })) : [])];
+  return areas
+    .map(({ t, track }) => {
+      const m = state.sounds[t.id];
+      return {
+        id: t.id,
+        name: t.name,
+        track,
+        example: t.example,
+        score: isMeasured(m) ? Math.round(m.estimate) : null,
+        status: soundStage(m),
+        focus: focus.has(t.id),
+      };
+    })
+    .sort((a, b) => Number(a.score === null) - Number(b.score === null) || Number(b.focus) - Number(a.focus) || (a.score ?? 0) - (b.score ?? 0));
+}
+
+export function progressView(state: AppState, today: string, calls?: CallsSummary | null): ProgressView {
   const tracks = enabledTracks(state);
   const all = Object.values(state.levels)
     .flatMap((lp) => lp.sessions)
@@ -432,11 +502,17 @@ export function progressView(state: AppState, today: string): ProgressView {
         next: next ? { id: next.id, title: next.title } : null,
         improvement: improvement(state, track),
         skills: skillStats(state, levelsOf(track)).map((s) => ({ levelId: s.level.id, skill: s.level.skill, avg: s.avg, trend: s.trend, samples: s.samples })),
+        recent: all
+          .filter((s) => s.mode !== "exam" && s.levelId && (LEVEL_BY_ID[s.levelId]?.track ?? "accent") === track)
+          .slice(-20)
+          .map((s) => s.score),
       };
     }),
     scores: all.filter((s) => s.mode !== "exam").slice(-30),
     heatmap: heatmap(state, today),
     badges: badges(state, tracks),
+    speaking: calls && (calls.available || calls.history.length) ? { ...calls.speaking, history: calls.history, tutor: calls.tutor } : null,
+    sounds: soundProgress(state),
   };
 }
 
@@ -599,4 +675,288 @@ export function roleplayList(state: AppState): RoleplayList {
       })),
     })),
   };
+}
+
+/* ---------------- practice ---------------- */
+
+/** One way to practise: what it is, whether it's due, and what starts it. */
+export interface PracticeItem {
+  id: string;
+  /** The course it belongs to (null: both, like daily review). */
+  track: Track | null;
+  icon: "review" | "booster" | "story" | "roleplay" | "checkup" | "speaking" | "phrases" | "call";
+  title: string;
+  /** One line: how long, and why. */
+  detail: string;
+  /** A line to show under it (a role-play's first line). */
+  quote: string | null;
+  /** Current score (boosters). */
+  score: number | null;
+  /** Recommended now. */
+  due: boolean;
+  /** Why it can't start yet (null: ready). */
+  locked: string | null;
+  action: Action;
+  /** The same situation as a live call with the tutor (role-plays), when calls are available. */
+  call: string | null;
+}
+
+export interface PracticeSection {
+  id: string;
+  title: string;
+  sub: string | null;
+  items: PracticeItem[];
+}
+
+/** Everything to practise besides the level path: recommended first, then by course. */
+export interface PracticeView {
+  /** Due now, most important first (up to 4; these also appear in their sections). */
+  recommended: PracticeItem[];
+  /** For every course: daily review, and the phrases saved from calls. */
+  everyday: PracticeItem[];
+  /** What calls with the tutor turned up to work on (null without calls). */
+  fromCalls: PracticeSection | null;
+  courses: { track: Track; name: string; emoji: string; sections: PracticeSection[] }[];
+}
+
+const NEEDS_SCORING = "Needs speech scoring, which isn't set up on this server.";
+
+function boosterItems(state: AppState, track: Track, targets: { id: string; name: string }[]): PracticeItem[] {
+  const due = new Set(boostersDue(state, track));
+  return targets.slice(0, 3).map((t) => {
+    const fs = state.focus[t.id];
+    const m = state.sounds[t.id];
+    return {
+      id: `booster:${t.id}`,
+      track,
+      icon: "booster",
+      title: t.name,
+      detail: fs ? `3-minute booster · ${METHOD_LABEL[fs.method]}` : "3-minute booster",
+      quote: null,
+      score: isMeasured(m) ? Math.round(m.estimate) : null,
+      due: due.has(t.id),
+      locked: null,
+      action: { type: "booster", target: t.id },
+      call: null,
+    };
+  });
+}
+
+function roleplayItems(state: AppState, track: Track, canScore: boolean, calls: CallsSummary | null): PracticeItem[] {
+  const list = roleplayList(state).courses.find((c) => c.track === track);
+  return (list?.scenarios ?? []).map((s) => ({
+    id: `roleplay:${s.id}`,
+    track,
+    icon: "roleplay",
+    title: s.title,
+    detail: `${ROLEPLAY_TURNS} turns${s.fits ? (track === "confident" ? " · fits your role" : " · fits your goal") : ""}`,
+    quote: s.opener,
+    score: null,
+    due: false,
+    locked: canScore ? null : NEEDS_SCORING,
+    action: { type: "roleplay", scenario: s.id },
+    // Every role-play is also a live call situation (the same scenario).
+    call: calls?.available ? s.id : null,
+  }));
+}
+
+export function practiceView(state: AppState, at: { today: string; now: Date }, opts: { canScore: boolean }, calls?: CallsSummary | null): PracticeView {
+  const tracks = enabledTracks(state);
+  const reviewable = reviewableLevels(state).length;
+  const review: PracticeItem = {
+    id: "review",
+    track: null,
+    icon: "review",
+    title: "Daily review",
+    detail: reviewable
+      ? `A quick mix of your ${reviewable} graduated level${reviewable === 1 ? "" : "s"}`
+      : "A quick mix of everything you've graduated",
+    quote: null,
+    score: null,
+    due: reviewable > 0 && !state.reviews.some((r) => r.day === at.today),
+    locked: reviewable ? null : "Graduate your first level to unlock it.",
+    action: { type: "review" },
+    call: null,
+  };
+  // Phrases saved from calls come back for review on a schedule, like graduated levels.
+  const phrases: PracticeItem | null =
+    calls && calls.phrases.total > 0
+      ? {
+          id: "phrases",
+          track: null,
+          icon: "phrases",
+          title: "Phrase review",
+          detail: calls.phrases.due
+            ? `${calls.phrases.due} phrase${calls.phrases.due === 1 ? "" : "s"} from your calls due today`
+            : `${calls.phrases.total} phrase${calls.phrases.total === 1 ? "" : "s"} from your calls · nothing due today`,
+          quote: null,
+          score: null,
+          due: calls.phrases.due > 0,
+          locked: null,
+          action: { type: "screen", screen: "phrases" },
+          call: null,
+        }
+      : null;
+  // Mistakes that came up in calls: practised in the next call (the tutor plans chances to fix them).
+  const fromCalls: PracticeSection | null =
+    calls && calls.mistakes.length
+      ? {
+          id: "from-calls",
+          title: "From your calls",
+          sub: `Mistakes that came up with ${calls.tutor}. Your next call gives you chances to fix them.`,
+          items: calls.mistakes.slice(0, 3).map((m, i) => ({
+            id: `mistake:${i}`,
+            track: null,
+            icon: "call" as const,
+            title: m.pattern,
+            detail: m.calls > 1 ? `Came up in ${m.calls} calls · ${m.rule}` : m.rule,
+            quote: m.example ? `${m.example.wrong} → ${m.example.right}` : null,
+            score: null,
+            due: false,
+            locked: calls.available ? null : "Calls aren't available right now.",
+            action: { type: "call" as const, topic: "daily" },
+            call: null,
+          })),
+        }
+      : null;
+
+  const courses = tracks.map((track) => {
+    const meta = TRACKS.find((t) => t.id === track)!;
+    const sections: PracticeSection[] = [];
+    if (track === "accent") {
+      const boosters = boosterItems(state, track, focusTargets(state));
+      if (boosters.length) {
+        sections.push({ id: "accent-focus", title: "Your focus sounds", sub: "Short boosters for the sounds you're fixing.", items: boosters });
+      }
+      const due = checkupDue(state, at.now);
+      const checkups: PracticeItem[] = state.speech
+        ? [
+            {
+              id: "checkup:weekly",
+              track,
+              icon: "checkup",
+              title: "Weekly check-up",
+              detail: `${CHECKUP_MINUTES.weekly} min · adjusts your plan`,
+              quote: null,
+              score: null,
+              due: due?.kind === "weekly",
+              locked: null,
+              action: { type: "checkup", kind: "weekly" },
+              call: null,
+            },
+            {
+              id: "checkup:full",
+              track,
+              icon: "checkup",
+              title: "Full check-up",
+              detail: `${CHECKUP_MINUTES.full} min · rebuilds your plan`,
+              quote: null,
+              score: null,
+              due: due?.kind === "full",
+              locked: null,
+              action: { type: "checkup", kind: "full" },
+              call: null,
+            },
+          ]
+        : [
+            {
+              id: "checkup:auto",
+              track,
+              icon: "checkup",
+              title: "Your first check-up",
+              detail: `${CHECKUP_MINUTES.quick} min · orders your course around what you need`,
+              quote: null,
+              score: null,
+              due: true,
+              locked: null,
+              action: { type: "checkup", kind: "auto" },
+              call: null,
+            },
+          ];
+      sections.push({ id: "accent-checkups", title: "Check-ups", sub: "Measure your accent and keep your plan up to date.", items: checkups });
+      const story = nextStoryChapter(state, at.now.getTime());
+      sections.push({
+        id: "accent-story",
+        title: "Stories",
+        sub: "One short chapter a day, full of your focus sounds.",
+        items: [
+          story
+            ? {
+                id: "story",
+                track,
+                icon: "story",
+                title: story.title,
+                detail: `Chapter ${story.chapter} of ${story.chapters} · about a minute`,
+                quote: null,
+                score: null,
+                due: story.available,
+                locked: story.available ? null : "Next chapter tomorrow.",
+                action: { type: "story" },
+                call: null,
+              }
+            : {
+                id: "story",
+                track,
+                icon: "story",
+                title: "Your story",
+                detail: "Written for your focus sounds",
+                quote: null,
+                score: null,
+                due: false,
+                locked: "Unlocks after a few lessons.",
+                action: { type: "story" },
+                call: null,
+              },
+        ],
+      });
+    } else {
+      const boosters = boosterItems(state, track, confidentFocusTargets(state));
+      if (boosters.length) {
+        sections.push({ id: "confident-focus", title: "Your focus areas", sub: "Short boosters for the habits you're building.", items: boosters });
+      }
+      const due = speakingCheckDue(state, at.now.getTime());
+      sections.push({
+        id: "confident-check",
+        title: "Speaking check",
+        sub: "Measures all seven areas on fresh questions.",
+        items: [
+          {
+            id: "checkup:speaking",
+            track,
+            icon: "speaking",
+            title: due === "first" ? "Your first speaking check" : "Speaking check",
+            detail: `${CHECKUP_MINUTES.speaking} min · ${due === "first" ? "find your starting point" : "see what changed"}`,
+            quote: null,
+            score: null,
+            due: !!due && opts.canScore,
+            locked: opts.canScore ? null : NEEDS_SCORING,
+            action: { type: "checkup", kind: "speaking" },
+            call: null,
+          },
+        ],
+      });
+    }
+    const roleplays = roleplayItems(state, track, opts.canScore, calls ?? null);
+    if (roleplays.length) {
+      sections.push({
+        id: `${track}-roleplays`,
+        title: "Role-plays",
+        sub: calls?.available
+          ? `Five quick turns each, or the real thing: a live call with ${calls.tutor}.`
+          : track === "confident"
+            ? "Real work conversations, scored for clarity and confidence."
+            : "Real conversations, five turns each.",
+        items: roleplays,
+      });
+    }
+    return { track, name: meta.name, emoji: meta.emoji, sections };
+  });
+
+  const rank = (i: PracticeItem) => ({ booster: 0, checkup: 1, speaking: 1, review: 2, phrases: 2, story: 3, roleplay: 4, call: 5 })[i.icon];
+  const everyday = phrases ? [review, phrases] : [review];
+  const recommended = [...everyday, ...courses.flatMap((c) => c.sections.flatMap((s) => s.items))]
+    .filter((i) => i.due && !i.locked)
+    .sort((a, b) => rank(a) - rank(b))
+    .slice(0, 4);
+  return { recommended, everyday, fromCalls, courses };
 }

@@ -2,6 +2,7 @@ import { serve } from "@hono/node-server";
 import { WebSocketServer } from "ws";
 import { createApp } from "./app";
 import { clerkAuthenticator } from "./auth";
+import { warmUp } from "./server/tutor-ai";
 
 /*
  * Starts the API on Node. Locally it reads apps/api/.env.local; on Railway the same names
@@ -34,4 +35,5 @@ const websocket = { server: new WebSocketServer({ noServer: true, maxPayload: 25
 
 serve({ fetch: app.fetch, port, websocket }, (info) => {
   console.log(`Accent Quest API listening on http://localhost:${info.port}/v1 (web origins: ${origins.join(", ")})`);
+  void warmUp().catch(() => {});
 });

@@ -1,8 +1,8 @@
 import AccentQuestAPI
 import SwiftUI
 
-/// The weekly report: wins first, this week vs. last, plan changes and next week
-/// (GET /v1/report/weekly).
+/// The weekly report: wins first, this week vs. last, the week's calls, plan changes and next
+/// week (GET /v1/report/weekly).
 struct ReportScreen: View {
     @Environment(AppSession.self) private var session
     @State private var report: S.WeeklyReport?
@@ -21,7 +21,7 @@ struct ReportScreen: View {
             }
             .padding()
         }
-        .background(Color(.systemGroupedBackground))
+        .background(Theme.canvas)
         .navigationTitle("Your week")
         .refreshable { await load() }
         .task(id: session.revision) { await load() }
@@ -41,15 +41,33 @@ struct ReportScreen: View {
             stat("bolt.fill", "\(Int(r.practice.xp))", "XP")
         }
 
-        if !r.wins.isEmpty {
+        if r.wins.isEmpty {
+            MascotSays(text: r.practice.days > 0 ? "Every day you practise adds up. Keep going!" : "A new week! One lesson today starts your streak.", mood: .happy, size: 56)
+        } else {
             VStack(alignment: .leading, spacing: 8) {
-                Label("Wins this week", systemImage: "party.popper.fill").font(.headline)
+                HStack {
+                    Label("Wins this week", systemImage: "party.popper.fill").font(.system(.headline, design: .rounded).weight(.heavy))
+                    Spacer()
+                    Mascot(mood: .excited, size: 44, idle: false)
+                }
                 ForEach(r.wins, id: \.self) { Text($0).font(.subheadline) }
             }
             .foregroundStyle(Color(red: 0.08, green: 0.45, blue: 0.22))
             .padding(16)
             .frame(maxWidth: .infinity, alignment: .leading)
             .background(Theme.good.opacity(0.14), in: RoundedRectangle(cornerRadius: 18))
+        }
+
+        if let calls = r.calls, calls.count > 0 || calls.level != nil {
+            PlanSection("Your calls", sub: "Conversations with \(session.tutorName) this week.") {
+                HStack(spacing: 10) {
+                    stat("phone.fill", "\(Int(calls.count))", calls.count == 1 ? "Call" : "Calls")
+                    stat("clock.fill", "\(Int(calls.minutes))", "Minutes")
+                    if let level = calls.level {
+                        stat("chart.line.uptrend.xyaxis", level.id, calls.change.map { $0 >= 0 ? "Level · +\(Int($0))" : "Level · \(Int($0))" } ?? "Level")
+                    }
+                }
+            }
         }
 
         if !r.areas.isEmpty || r.confident.isEmpty {
@@ -77,7 +95,7 @@ struct ReportScreen: View {
                     .font(.subheadline)
                     .padding(14)
                     .frame(maxWidth: .infinity, alignment: .leading)
-                    .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 14))
+                    .panel(14)
             }
             if let due = r.due {
                 let full = jsonString(due.kind) == "full"
@@ -131,7 +149,7 @@ struct ReportScreen: View {
             }
         }
         .padding(.horizontal, 14)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 18))
+        .panel(18)
     }
 
     private func stat(_ icon: String, _ value: String, _ label: String) -> some View {
@@ -142,7 +160,7 @@ struct ReportScreen: View {
         }
         .frame(maxWidth: .infinity)
         .padding(.vertical, 14)
-        .background(Color(.secondarySystemGroupedBackground), in: RoundedRectangle(cornerRadius: 16))
+        .panel(16)
     }
 
     private func load() async {

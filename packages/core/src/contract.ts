@@ -5,6 +5,8 @@ import { ROLEPLAY_TURNS } from "./roleplay";
 import type { SpeechScore } from "./scoring";
 import type { Judge, SpeakingResult } from "./speaking";
 import type { SpeechMetrics } from "./types";
+import type { PracticeResult } from "./tutor";
+import type { CoachView, DrillPlan, SoundCheck } from "./accent-coach";
 
 /*
  * The API contract: every request body the backend accepts, and the shapes it returns.
@@ -320,3 +322,154 @@ export type SpeechServerMessage =
 
 /** Longest text the voice endpoint will read aloud. */
 export const MAX_TTS_CHARS = 300;
+
+/* ---------------- the AI tutor ---------------- */
+
+/*
+ * A tutor call is one WebSocket at /v1/tutor/call for the whole call (docs/TUTOR_CALL.md):
+ *
+ *   client → server   1. `start` (JSON): the session token, the topic and any details
+ *                     2. the microphone the whole time, as binary messages (16 kHz, 16-bit
+ *                        signed little-endian, mono PCM), including while the tutor talks:
+ *                        the learner can interrupt, like a real call
+ *                     3. `played` when a tutor line has finished playing, `hint` for ideas
+ *                        on what to say, `interrupt` to cut the tutor off, `simpler` to hear the
+ *                        last line again in simpler words, `retry` to practise a better version
+ *                        of an answer, `prefs` to change how the tutor corrects and how fast it
+ *                        talks, `end` to hang up
+ *   server → client   `ready`, then the conversation: `tutor` lines (text) with their voice
+ *                     as binary messages (4-byte little-endian line id, then 24 kHz 16-bit
+ *                     mono PCM), `you` (live captions of the learner), `feedback` on each
+ *                     answer, `hints`, `stop-audio` (the learner interrupted), and `ended`.
+ *
+ * Audio is never stored. The call is saved as text (what was said, feedback, report).
+ */
+
+export const TUTOR_CALL_PATH = `/${API_VERSION}/tutor/call`;
+
+export const TutorStartSchema = z.object({
+  type: z.literal("start"),
+  token: z.string().min(1).max(8000),
+  /** A topic id (tutor.ts TOPICS). */
+  topic: z.string().min(1).max(40),
+  /** What the learner typed before the call (the job for a mock interview). */
+  details: z.string().trim().max(3000).nullable().default(null),
+});
+
+export const TutorClientMessageSchema = z.discriminatedUnion("type", [
+  TutorStartSchema,
+  /** Ideas for what to say next. */
+  z.object({ type: z.literal("hint") }),
+  /** A tutor line finished playing on the device. */
+  z.object({ type: z.literal("played"), id: z.number().int().min(0) }),
+  /** Cut the tutor off (the learner tapped, or started talking). */
+  z.object({ type: z.literal("interrupt") }),
+  /** "I didn't get that": the tutor says its last line again, more simply. */
+  z.object({ type: z.literal("simpler") }),
+  /** Practise saying answer `turn` better: the next thing said is that attempt. */
+  z.object({ type: z.literal("retry"), turn: z.number().int().min(0) }),
+  /** Stop practising (go back to the conversation). */
+  z.object({ type: z.literal("retry-cancel") }),
+  /** Change how the tutor corrects, how fast it talks, and accent coaching, from now on. */
+  z.object({
+    type: z.literal("prefs"),
+    corrections: z.enum(["gentle", "direct", "screen"]).optional(),
+    pace: z.enum(["normal", "slow"]).optional(),
+    accent: z.boolean().optional(),
+  }),
+  /** Practise a sound now (accent coaching): `target` is a sound area, `word` the word that slipped. */
+  z.object({ type: z.literal("drill"), target: z.string().max(40), word: z.string().max(40).nullable().default(null) }),
+  /** Hang up. */
+  z.object({ type: z.literal("end") }),
+]);
+export type TutorClientMessage = z.infer<typeof TutorClientMessageSchema>;
+
+export type TutorErrorCode = "bad-request" | "unauthorized" | "too-many" | "not-configured" | "limit" | "no-profile" | "timeout" | "unavailable";
+
+export type TutorServerMessage =
+  /** The call is connected. `maxSeconds`: when the server will end it. */
+  | { type: "ready"; callId: string; maxSeconds: number; tutor: string; topic: string; focus: string; tip: string }
+  /** A tutor line so far (`done` once it's complete). Its voice follows as binary messages tagged with `id`. */
+  | { type: "tutor"; id: number; text: string; done: boolean }
+  /** All of line `id`'s voice has been sent (reply `played` once it has finished playing). */
+  | { type: "spoken"; id: number }
+  /** The learner interrupted: stop playing line `id` now (if none of it was played, drop it). */
+  | { type: "stop-audio"; id: number }
+  /** Live captions of the learner (`done` when the answer is complete). */
+  | { type: "you"; turn: number; text: string; done: boolean }
+  /** The tutor is thinking about its reply. */
+  | { type: "thinking" }
+  | { type: "feedback"; feedback: TurnFeedback }
+  /** Ideas for answering tutor line `id`. */
+  | { type: "hints"; id: number; hints: string[] }
+  /** Practising answer `turn`: say `target` now. `sound`: a sound drill (say these words). */
+  | { type: "practice"; turn: number; target: string; sound?: DrillPlan }
+  /** Accent coaching: on or off, today's sounds and how they're going in this call. */
+  | { type: "coach"; coach: CoachView }
+  /** How the practice attempt went (`result` null: stopped, or nothing was said). */
+  | { type: "practiced"; turn: number; result: PracticeResult | null }
+  /** The call is over. `report`: a report is being written (GET /v1/tutor/calls/{callId}). */
+  | { type: "ended"; callId: string; reason: "you" | "time" | "idle" | "error"; report: boolean }
+  | { type: "error"; error: TutorErrorCode; message: string };
+
+/** A correction: what was said, the better way, and why (one short line). */
+export interface TurnFix {
+  wrong: string;
+  right: string;
+  why: string;
+  kind: "grammar" | "word" | "phrasing";
+}
+
+/** Feedback on one answer in a call, measured from the audio plus the tutor's corrections. */
+export interface TurnFeedback {
+  /** Which answer (0 = the first). */
+  turn: number;
+  /** What the learner said, word for word when `verbatim` (fillers kept). */
+  said: string;
+  verbatim: boolean;
+  /** `said` split for highlighting fillers and softeners. */
+  marks: { text: string; tag: "filler" | "hedge" | null }[];
+  /** How a fluent speaker would say the same thing (null when it was already natural). */
+  better: string | null;
+  fixes: TurnFix[];
+  /** One specific thing done well. */
+  good: string | null;
+  /** Azure pronunciation score for this answer, and the words that came out unclearly. */
+  pronunciation: number | null;
+  weak: { word: string; score: number; sound: string | null; heard: string | null; target: string | null }[];
+  wpm: number | null;
+  fillers: string[];
+  hedges: string[];
+  /** Clear & Confident area scores (point first, fillers, pace…). */
+  areas: Record<string, number>;
+  /** The single most useful thing to try next. */
+  tip: string | null;
+  /** False when the audio was too noisy or unclear to judge: no corrections or sound advice then. */
+  clear: boolean;
+  /** Accent coaching: how today's sounds came out in this answer. */
+  sounds?: SoundCheck[];
+}
+
+/** PUT /v1/tutor/goal: what the learner is practising for ("" clears it). */
+export const TutorGoalSchema = z.object({
+  text: z.string().trim().max(200),
+  date: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/)
+    .nullable()
+    .default(null),
+});
+
+/** PUT /v1/tutor/settings: how calls go (tutor.ts TutorSettings). Missing fields stay as they are. */
+export const TutorSettingsSchema = z.object({
+  corrections: z.enum(["gentle", "direct", "screen"]).optional(),
+  pace: z.enum(["normal", "slow"]).optional(),
+  liveFeedback: z.boolean().optional(),
+  accent: z.boolean().optional(),
+});
+
+/** POST /v1/tutor/course: follow a course ("" stops following one). */
+export const TutorCourseSchema = z.object({ course: z.string().max(40) });
+
+/** POST /v1/tutor/phrases/{id}/review: how clearly the learner said a saved phrase. */
+export const PhraseReviewSchema = z.object({ score: z.number().min(0).max(100) });

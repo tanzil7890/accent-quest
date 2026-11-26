@@ -1,0 +1,125 @@
+[
+  {
+    "type": "ready",
+    "callId": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+    "maxSeconds": 900,
+    "tutor": "Pip",
+    "topic": "daily",
+    "focus": "Grammar",
+    "tip": "Watch the mistakes from last time."
+  },
+  {
+    "type": "tutor",
+    "id": 1,
+    "text": "Hi Sam! What did you work on this week?",
+    "done": true
+  },
+  {
+    "type": "you",
+    "turn": 0,
+    "text": "Yesterday I go to",
+    "done": false
+  },
+  {
+    "type": "thinking"
+  },
+  {
+    "type": "feedback",
+    "feedback": {
+      "turn": 0,
+      "said": "So, um, yesterday I go to meet a new clinic in my city and we talk about how they book patients today. They still use paper and phone calls, and it takes very much time for the front desk, so I think our product can really help them a lot.",
+      "verbatim": true,
+      "marks": [
+        {
+          "text": "So,",
+          "tag": null
+        },
+        {
+          "text": "um,",
+          "tag": "filler"
+        },
+        {
+          "text": "yesterday I go to meet a new clinic in my city and we talk about how they book patients today. They still use paper and phone calls, and it takes very much time for the front desk, so",
+          "tag": null
+        },
+        {
+          "text": "I think",
+          "tag": "hedge"
+        },
+        {
+          "text": "our product can really help them a lot.",
+          "tag": null
+        }
+      ],
+      "better": "Yesterday I met a new clinic in my city. They still book patients on paper and by phone, which takes up a lot of the front desk's time — our product can really help.",
+      "fixes": [
+        {
+          "wrong": "yesterday I go",
+          "right": "yesterday I went",
+          "why": "Past event: use the past form.",
+          "kind": "grammar"
+        },
+        {
+          "wrong": "it takes very much time",
+          "right": "it takes a lot of time",
+          "why": "We say “a lot of time”, not “very much time”.",
+          "kind": "word"
+        }
+      ],
+      "good": "Clear example of the problem you solve.",
+      "pronunciation": 76,
+      "weak": [
+        {
+          "word": "three",
+          "score": 41,
+          "sound": "θ",
+          "heard": "t",
+          "target": "th-sounds"
+        }
+      ],
+      "wpm": 128,
+      "fillers": [
+        "um"
+      ],
+      "hedges": [
+        "I think"
+      ],
+      "areas": {
+        "cc-fillers": 85,
+        "cc-hedges": 82,
+        "cc-pace": 90,
+        "cc-point": 65,
+        "cc-concise": 70
+      },
+      "tip": "Say “yesterday I went”, not “yesterday I go”.",
+      "clear": true
+    }
+  },
+  {
+    "type": "hints",
+    "id": 1,
+    "hints": [
+      "This week I mostly worked on…",
+      "The biggest thing was…"
+    ]
+  },
+  {
+    "type": "spoken",
+    "id": 1
+  },
+  {
+    "type": "stop-audio",
+    "id": 2
+  },
+  {
+    "type": "ended",
+    "callId": "6f9619ff-8b86-d011-b42d-00c04fc964ff",
+    "reason": "you",
+    "report": true
+  },
+  {
+    "type": "error",
+    "error": "limit",
+    "message": "You've used today's call time."
+  }
+]

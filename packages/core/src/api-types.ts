@@ -17,7 +17,10 @@ export type { WeeklyReport } from "./report";
 export type { SpeechScore } from "./scoring";
 export type { ApiError, Features, NextLine, SpeechServerMessage, SpokenAnswer } from "./contract";
 export type { Lesson, LessonBlocked, LessonItem } from "./lessons";
-export type { HomeView, LevelView, Options, PlanView, ProgressView, RoleplayList } from "./views";
+export type { HomeView, LevelView, Options, PlanView, PracticeView, ProgressView, RoleplayList } from "./views";
+export type { TurnFeedback, TutorServerMessage } from "./contract";
+export type { CallList, CallReport, Deleted, PhraseList, PhraseView, TutorHomeView, TutorMemoryView } from "./tutor-views";
+export type { TutorSettings } from "./tutor";
 
 /** POST /v1/sessions. */
 export interface SessionSaved {
@@ -74,8 +77,19 @@ export const API_TYPES = [
   "ProgressView",
   "PlanView",
   "RoleplayList",
+  "PracticeView",
   "Options",
   "AudioClips",
   "AccountDeleted",
   "Health",
+  "TutorHomeView",
+  "CallList",
+  "CallReport",
+  "PhraseList",
+  "PhraseView",
+  "TutorMemoryView",
+  "Deleted",
+  "TurnFeedback",
+  "TutorServerMessage",
+  "TutorSettings",
 ] as const;

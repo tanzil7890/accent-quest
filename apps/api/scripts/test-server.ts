@@ -15,6 +15,7 @@ import { eq } from "drizzle-orm";
 import { WebSocketServer } from "ws";
 import { createApp } from "../src/app";
 import { getDb, schema } from "../src/server/db";
+import { warmUp } from "../src/server/tutor-ai";
 
 try {
   process.loadEnvFile(".env.local");
@@ -37,9 +38,10 @@ const app = createApp({
   // The learner isn't a Clerk user: "delete account" only removes its saved data.
   deleteSignIn: async () => {},
 });
-const server = serve({ fetch: app.fetch, port, websocket: { server: new WebSocketServer({ noServer: true, maxPayload: 256 * 1024 }) } }, () =>
-  console.log(`Test API on http://localhost:${port}/v1 for a temporary learner (${userId}). Ctrl+C deletes it.`),
-);
+const server = serve({ fetch: app.fetch, port, websocket: { server: new WebSocketServer({ noServer: true, maxPayload: 256 * 1024 }) } }, () => {
+  console.log(`Test API on http://localhost:${port}/v1 for a temporary learner (${userId}). Ctrl+C deletes it.`);
+  void warmUp().catch(() => {});
+});
 
 let stopping = false;
 async function stop() {

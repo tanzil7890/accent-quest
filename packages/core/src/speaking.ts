@@ -1,6 +1,7 @@
 import type { SpeechMetrics } from "./types";
 import { analyzeContour, type PitchPoint } from "./pitch";
 import type { WordResult } from "./assessment";
+import { alignWords } from "./scoring";
 
 /*
  * Clear & Confident scoring. Pure functions, so the same answer always gets the same
@@ -104,6 +105,36 @@ export interface Found {
   len: number;
   text: string;
   tag: "filler" | "hedge";
+}
+
+/**
+ * One transcript from two recognizers that are each wrong in their own way. `exact` gets the words
+ * right but leaves out hesitations; `verbatim` keeps every "um" but quietly fixes grammar ("we launch"
+ * comes out "we launched"). The result is exact's words, with verbatim's punctuation where they agree
+ * and its hesitation sounds (and comma-marked "like") added where exact left them out.
+ */
+export function mergeTranscripts(exact: string, verbatim: string): string {
+  const key = (t: string) => t.toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9']/g, "");
+  const ex = exact.split(/\s+/).filter((t) => key(t));
+  const vb = verbatim.split(/\s+/).filter((t) => key(t));
+  const ops = alignWords(ex.map(key), vb.map(key));
+  const out: string[] = [];
+  let i = 0;
+  let j = 0;
+  for (const op of ops) {
+    if (op.type === "match") out.push(vb[j++]), i++;
+    else if (op.type === "sub") {
+      // Exact's word, in the place (and with the punctuation) verbatim gave it.
+      const word = ex[i++].replace(/^[^A-Za-z0-9']+|[^A-Za-z0-9']+$/g, "");
+      const v = vb[j++];
+      out.push((v.match(/^[^A-Za-z0-9']*/)?.[0] ?? "") + word + (v.match(/[^A-Za-z0-9']*$/)?.[0] ?? ""));
+    } else if (op.type === "del") out.push(ex[i++]);
+    else {
+      const v = vb[j++];
+      if (SOUNDS.has(key(v)) || (key(v) === "like" && /,$/.test(v))) out.push(v);
+    }
+  }
+  return out.join(" ");
 }
 
 /** Every filler and hedge in a transcript, in order. */

@@ -8,6 +8,7 @@ struct SpeakItemView: View {
     let mode: String
     let done: (ItemResult) -> Void
     @Environment(AppSession.self) private var session
+    @Environment(LessonRun.self) private var run
     @State private var attempts: [Attempt] = []
     @State private var error: String?
 
@@ -41,7 +42,7 @@ struct SpeakItemView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
-            Text(instruction).font(.title2.bold())
+            ExerciseTitle(instruction)
             Card(padding: 20) {
                 Text(text)
                     .font(text.count < 18 ? .system(size: 40, weight: .heavy, design: .rounded) : .title2.weight(.bold))
@@ -73,18 +74,7 @@ struct SpeakItemView: View {
                 MicButton { Task { await record() } }
                     .padding(.top, 8)
                 if !busy {
-                    Button("Can't speak now") { done(.skipped(item.ex.id)) }
-                        .font(.subheadline)
-                        .frame(maxWidth: .infinity)
-                }
-            } else {
-                HStack(spacing: 12) {
-                    if attempts.count < maxTries, (attempts.last?.score.score ?? 0) < 95 {
-                        BigButton(title: "Try again (−\(Int(retryPenalty)))", color: .gray, systemImage: "arrow.counterclockwise") {
-                            Task { await record() }
-                        }
-                    }
-                    BigButton(title: "Continue", color: Theme.good) { finish() }
+                    SkipButton { done(.skipped(item.ex.id)) }
                 }
             }
         }
@@ -92,6 +82,7 @@ struct SpeakItemView: View {
 
     private func record() async {
         error = nil
+        run.footer = nil
         session.voice.stop()
         guard let task = item.speech else { return }
         switch await session.recorder.record(task, backend: session.backend) {
@@ -102,6 +93,20 @@ struct SpeakItemView: View {
         case .failed(let message):
             error = message
         }
+        showFooter()
+    }
+
+    private func recordAgain() {
+        Task { await record() }
+    }
+
+    /// The result in the bottom bar: Continue, and Try again while tries are left.
+    private func showFooter() {
+        guard let last = attempts.last else { return }
+        let canRetry = attempts.count < maxTries && last.score.score < 95
+        var again: (@MainActor () -> Void)?
+        if canRetry { again = { recordAgain() } }
+        run.footer = LessonFooter.speech(score: last.score.score, seed: run.index, retry: again, onContinue: { finish() })
     }
 
     private func finish() {
@@ -168,7 +173,7 @@ struct FreeSpeechItemView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
-            Text(instruction).font(.title2.bold())
+            ExerciseTitle(instruction)
             prompt
             if let frame = item.frame, !frame.isEmpty {
                 Text(frame.joined(separator: " → ")).font(.subheadline.bold()).foregroundStyle(Theme.violet)
@@ -189,18 +194,7 @@ struct FreeSpeechItemView: View {
                 MicButton(start: { Task { await record() } }, disabled: question == nil && fallbackQuestion != nil)
                     .padding(.top, 8)
                 if !busy {
-                    Button("Can't speak now") { done(.skipped(item.ex.id)) }
-                        .font(.subheadline)
-                        .frame(maxWidth: .infinity)
-                }
-            } else {
-                HStack(spacing: 12) {
-                    if attempts.count < maxTries {
-                        BigButton(title: "Try again (−\(Int(retryPenalty)))", color: .gray, systemImage: "arrow.counterclockwise") {
-                            Task { await record() }
-                        }
-                    }
-                    BigButton(title: "Continue", color: Theme.good) { finish() }
+                    SkipButton { done(.skipped(item.ex.id)) }
                 }
             }
         }
@@ -285,6 +279,7 @@ struct FreeSpeechItemView: View {
 
     private func record() async {
         error = nil
+        run.footer = nil
         session.voice.stop()
         guard var task = item.speech else { return }
         // Answers are judged against the question actually asked.
@@ -300,6 +295,18 @@ struct FreeSpeechItemView: View {
         case .failed(let message):
             error = message
         }
+        showFooter()
+    }
+
+    private func recordAgain() {
+        Task { await record() }
+    }
+
+    private func showFooter() {
+        guard let last = attempts.last else { return }
+        var again: (@MainActor () -> Void)?
+        if attempts.count < maxTries { again = { recordAgain() } }
+        run.footer = LessonFooter.speech(score: last.score, seed: run.index, retry: again, onContinue: { finish() })
     }
 
     private func finish() {
@@ -371,6 +378,22 @@ struct SpokenAnswerCard: View {
             if let speech = answer.speech {
                 Text("\(Int(speech.wpm)) words a minute · \(Int(speech.seconds)) s").font(.caption).foregroundStyle(.secondary)
             }
+        }
+    }
+}
+
+/// "Can't speak now": skip a spoken item.
+struct SkipButton: View {
+    let action: () -> Void
+
+    var body: some View {
+        Button(action: action) {
+            Text("CAN'T SPEAK NOW")
+                .font(.system(.subheadline, design: .rounded).weight(.heavy))
+                .tracking(0.6)
+                .foregroundStyle(Theme.muted)
+                .padding(.vertical, 8)
+                .frame(maxWidth: .infinity)
         }
     }
 }

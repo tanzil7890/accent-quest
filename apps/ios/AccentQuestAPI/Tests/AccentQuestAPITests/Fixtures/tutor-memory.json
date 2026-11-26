@@ -1,0 +1,14 @@
+{
+  "tutor": "Pip",
+  "notes": [
+    {
+      "id": "n1",
+      "text": "Founder of a clinic booking startup.",
+      "at": "2026-09-08T10:00:00.000Z"
+    }
+  ],
+  "goal": {
+    "text": "Investor pitch",
+    "date": "2026-09-19"
+  }
+}
